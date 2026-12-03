@@ -1,0 +1,57 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Archives and backups
+*.zip
+backup*/
+*_backup/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Confidential research data
+private_evidence/
+private_reports/
+secrets/
+
+# Test coverage
+.coverage
+htmlcov/
