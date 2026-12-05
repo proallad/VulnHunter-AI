@@ -174,3 +174,50 @@ evidence and appropriate human verification.
 - Model accuracy evaluation is pending.
 - Free model availability may vary.
 - LLM-generated findings require human verification.
+
+## Integrated Agentic RAG Workflow — 06 December 2026
+
+### AI Tools and Technologies
+- ChatGPT
+- LangGraph
+- OpenRouter LLM API
+- TF-IDF Vectorization
+- Cosine Similarity
+- Retrieval-Augmented Generation (RAG)
+
+### Newly Implemented Components
+- Integrated LangGraph RAG workflow.
+- Evidence-based conditional routing.
+- Security knowledge retrieval.
+- Context-grounded LLM analysis.
+- Retrieval failure handling.
+- LLM failure handling.
+- Human review status.
+- Sensitive header exclusion from LLM prompts.
+
+### Actual Testing Results
+- Conditional routing test: Successful.
+- Incomplete evidence handling: Successful.
+- Unnecessary LLM calls: Skipped.
+- Live integrated RAG inference: Response received.
+- Reasoning tokens: 541.
+- Reported upstream completion cost: $0.
+- Review status: PENDING_HUMAN_REVIEW.
+
+### Developer Activities
+- Integrated existing AI components.
+- Implemented AI-assisted workflow code.
+- Executed local integration tests.
+- Tested live OpenRouter inference.
+- Reviewed agent decision-making output.
+- Removed temporary API credentials.
+
+### Current Limitations
+- Current evidence analysis covers three HTTP
+  security headers.
+- Structured AI output validation is pending.
+- Human approval interface is pending.
+- Model performance evaluation is pending.
+- Live inference testing used controlled sample evidence.
+- LLM output does not independently confirm
+  exploitable vulnerabilities.
