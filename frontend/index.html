@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | VulnHunter AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">AI-Powered Cybersecurity Intelligence</div>
+      <h1>Detect threats, explain risk, and strengthen web security from one <span>platform.</span></h1>
+      <p>VulnHunter AI combines website security scanning, threat simulation, AI-style guidance, dashboard reporting, and cybersecurity learning for students, developers, training centers, and small organizations.</p>
+      <div class="hero-actions">
+        <a href="scanner.html" class="btn btn-primary">Analyze a Website →</a>
+        <a href="platform.html" class="btn btn-ghost">Explore Platform</a>
+      </div>
+      <div class="trust-row">
+        <span>Concepts aligned with</span><strong>OWASP Top 10</strong><strong>NIST CSF</strong><strong>MITRE ATT&CK</strong><strong>Secure Headers</strong>
+      </div>
+    </div>
+    <div class="hero-panel glass">
+      <div class="panel-head"><span class="live"><i class="pulse"></i>Security Operations Overview</span><a href="dashboard.html">View →</a></div>
+      <div class="risk-card"><div><small>Website Security Posture</small><h2 id="homeScore">74</h2><p id="homeRiskLabel">Medium Risk</p></div><div class="ring" id="homeRing">74%</div></div>
+      <div class="signal-list" id="homeSignals">
+        <div><span><i class="dot critical"></i>Missing CSP Header</span><b>High</b></div>
+        <div><span><i class="dot warn"></i>HSTS Not Enforced</span><b>Medium</b></div>
+        <div><span><i class="dot good"></i>HTTPS Available</span><b>Passed</b></div>
+        <div><span><i class="dot warn"></i>Clickjacking Protection</span><b>Review</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container">
+  <div class="strip"><div><strong>5</strong><span>Core Modules</span></div><div><strong>4+</strong><span>Threat Categories</span></div><div><strong>12</strong><span>Learning Paths</span></div><div><strong>24/7</strong><span>Cloud-Ready Vision</span></div></div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-title"><span>Solutions</span><h2>Security intelligence built for action.</h2><p>Move from detection to understanding with integrated scanning, simulation, recommendation, and learning.</p></div>
+    <div class="solution-grid">
+      <article><div class="icon">🛡️</div><h3>Website Scanner</h3><p>Security header and HTTPS analysis with risk score.</p><a href="scanner.html">Explore →</a></article>
+      <article><div class="icon">⚡</div><h3>Threat Intelligence</h3><p>Understand SQLi, XSS, brute force, and misconfiguration.</p><a href="threat-intelligence.html">Explore →</a></article>
+      <article><div class="icon">🧪</div><h3>Security Lab</h3><p>Safe attack simulation for practical learning.</p><a href="lab.html">Explore →</a></article>
+      <article><div class="icon">📊</div><h3>Dashboard</h3><p>Track scan results, threat trends, and learning progress.</p><a href="dashboard.html">Explore →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-block">
+  <div class="container feature-row">
+    <div><span class="tag">Competitive Advantage</span><h3>Detect → Explain → Recommend → Teach</h3><p>Traditional tools mainly detect issues. VulnHunter AI adds explanation, business impact, recommended fixes, and learning guidance.</p></div>
+    <div class="table-card"><table><tr><th>Capability</th><th>Traditional Tools</th><th>VulnHunter AI</th></tr><tr><td>Threat Detection</td><td>Yes</td><td>Yes</td></tr><tr><td>Plain Explanation</td><td>Limited</td><td>Yes</td></tr><tr><td>Learning Lab</td><td>No</td><td>Yes</td></tr><tr><td>Safe Simulation</td><td>Rare</td><td>Yes</td></tr></table></div>
+  </div>
+</section>
+</main>
+
+
+<footer class="footer">
+  <div>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+      <span>VulnHunter<span>AI</span></span>
+    </a>
+    <p>Cyber threat intelligence, security awareness, and website protection for the next generation.</p>
+  </div>
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input placeholder="Enter your email">
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const token = localStorage.getItem("tg_token");
+    if (!token) return;
+    try {
+      const summary = await apiDashboardSummary();
+      const avgScore = Math.round(summary.average_score) || 0;
+      const scoreEl = document.getElementById("homeScore");
+      const ringEl = document.getElementById("homeRing");
+      const riskEl = document.getElementById("homeRiskLabel");
+      if (scoreEl) scoreEl.textContent = avgScore;
+      if (ringEl) {
+        ringEl.textContent = avgScore + "%";
+        ringEl.style.background = `conic-gradient(var(--green) ${avgScore}%, #24384e 0)`;
+      }
+      if (riskEl) {
+        riskEl.textContent = avgScore >= 80 ? "Low Risk" : avgScore >= 60 ? "Medium Risk" : "High Risk";
+      }
+      const signalsEl = document.getElementById("homeSignals");
+      if (signalsEl) {
+        const sc = summary.severity_counts;
+        signalsEl.innerHTML = `
+          <div><span><i class="dot critical"></i>High Severity Findings</span><b>${sc.HIGH}</b></div>
+          <div><span><i class="dot warn"></i>Medium Severity Findings</span><b>${sc.MEDIUM}</b></div>
+          <div><span><i class="dot good"></i>Low Severity Findings</span><b>${sc.LOW}</b></div>
+          <div><span><i class="dot info"></i>Total Scans Run</span><b>${summary.total_scans}</b></div>
+        `;
+      }
+    } catch (err) {
+      console.log("Home: not logged in or no scans yet");
+    }
+  });
+</script>
+</body>
+</html>

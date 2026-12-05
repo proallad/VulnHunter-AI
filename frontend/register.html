@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | VulnHunter AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <span class="badge">Get Started</span>
+    <h1>Create your account</h1>
+    <p style="color:var(--muted)">Start scanning websites and learning cybersecurity.</p>
+    <form class="auth-form" onsubmit="return false;">
+      <input type="text" id="regName" placeholder="Full name" autocomplete="name">
+      <input type="email" id="regEmail" placeholder="Email address" autocomplete="email">
+      <input type="password" id="regPassword" placeholder="Password (min 6 chars)" autocomplete="new-password">
+      <button type="button" id="registerBtn" class="btn btn-primary">Create Account</button>
+      <a href="login.html" style="color:var(--green)">Already have an account?</a>
+    </form>
+  </div>
+</main>
+
+
+<script src="assets/script.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("registerBtn");
+    const nameInput = document.getElementById("regName");
+    const emailInput = document.getElementById("regEmail");
+    const passwordInput = document.getElementById("regPassword");
+
+    async function doRegister() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!name || !email || !password) { alert("Please fill in all fields."); return; }
+      if (password.length < 6) { alert("Password must be at least 6 characters."); return; }
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+
+      try {
+        await apiRegister(name, email, password);
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        alert("Registration failed: " + err.message);
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    }
+
+    btn.addEventListener("click", doRegister);
+    [nameInput, emailInput, passwordInput].forEach((el) => {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); doRegister(); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

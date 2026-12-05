@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Threat Intelligence | VulnHunter AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    :root {
+      --bg: #060a12;
+      --card: #0c1424;
+      --card-hover: #111b30;
+      --border: #1a253c;
+      --border-hover: #00e5a0;
+      --accent: #00e5a0;
+      --accent-soft: rgba(0, 229, 160, 0.12);
+      --text: #eef3fb;
+      --muted: #8b9bb8;
+      --danger: #ff5c7a;
+      --warning: #ffb020;
+      --info: #3b82f6;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* ===== HERO ===== */
+    .page-head {
+      text-align: center;
+      padding: 5rem 1.5rem 3.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .page-head .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(0,229,160,0.25);
+    }
+    .page-head h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .page-head p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ===== THREAT GRID ===== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .intel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 5rem;
+    }
+    .intel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 168px;
+    }
+    .intel-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0, 229, 160, 0.1);
+    }
+    .intel-card .severity {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sev-critical { background: rgba(255,92,122,0.15); color: var(--danger); }
+    .sev-high     { background: rgba(255,176,32,0.15); color: var(--warning); }
+    .sev-medium   { background: rgba(59,130,246,0.15); color: var(--info); }
+    .sev-info     { background: rgba(0,229,160,0.12); color: var(--accent); }
+
+    .intel-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.55rem;
+      padding-right: 4.5rem;
+    }
+    .intel-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+      flex-grow: 1;
+    }
+    .intel-card .impact {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 0.9rem;
+    }
+
+    /* ===== DETAIL OVERLAY ===== */
+    .detail-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .detail-overlay.active { display: flex; }
+    .detail-panel {
+      background: #0a1220;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.4rem 2.2rem;
+      position: relative;
+      animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .detail-panel .close-btn {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .detail-panel .close-btn:hover {
+      background: var(--border);
+      color: white;
+    }
+    .detail-panel h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      padding-right: 2.5rem;
+    }
+    .tag-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .detail-section {
+      margin-bottom: 1.7rem;
+    }
+    .detail-section h3 {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    .detail-section p,
+    .detail-section li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .detail-section ul {
+      padding-left: 1.25rem;
+    }
+    .detail-section li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* ===== SECTION BLOCKS ===== */
+    .section-block {
+      max-width: 1140px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+    .section-block h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .section-block > p {
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      max-width: 620px;
+      font-size: 1.02rem;
+    }
+
+    /* ===== LIFECYCLE ===== */
+    .lifecycle {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lifecycle { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .lifecycle { grid-template-columns: 1fr 1fr; }
+    }
+    .life-step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.1rem;
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .life-step:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .life-step .num {
+      width: 34px;
+      height: 34px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin: 0 auto 0.9rem;
+    }
+    .life-step h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+    .life-step p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ===== MATRIX ===== */
+    .matrix-wrapper {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      min-width: 640px;
+    }
+    .matrix-table th,
+    .matrix-table td {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .matrix-table th {
+      background: #0e1729;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+    }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .matrix-table tr:hover td { background: rgba(0,229,160,0.03); }
+
+    /* ===== PLAYBOOK ===== */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .play-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+    .play-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,229,160,0.08);
+    }
+    .play-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      font-size: 1.02rem;
+      font-weight: 650;
+    }
+    .play-card .icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      background: var(--accent-soft);
+    }
+    .play-card ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .play-card li {
+      margin-bottom: 0.4rem;
+      line-height: 1.45;
+    }
+    .play-card .more {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* ===== STATS ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .stat-box:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .stat-box .value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* ===== CTA ===== */
+    .cta-banner {
+      background: linear-gradient(135deg, #0c1a2e 0%, #0a1424 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin: 0 1.5rem 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 60%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-banner h3 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+    .cta-banner p {
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+      font-size: 1.02rem;
+    }
+    .cta-banner .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #04120c;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: 11px;
+      text-decoration: none;
+      transition: all 0.22s;
+      font-size: 0.98rem;
+    }
+    .cta-banner .btn:hover {
+      background: #00ffb0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,229,160,0.25);
+    }
+
+    /* ===== FOOTER adjustments if needed ===== */
+    .footer { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html" class="active">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="page-head">
+    <span class="badge">Threat Intelligence</span>
+    <h1>Understand common web threats and their real-world impact.</h1>
+    <p>Threat intelligence connects technical attacks with business risk and clear prevention strategies. Click any threat or playbook card below to explore it in depth.</p>
+  </section>
+
+  <!-- THREAT CARDS -->
+  <section class="container">
+    <div class="intel-grid" id="threatGrid"></div>
+  </section>
+
+  <!-- ATTACK LIFECYCLE -->
+  <section class="section-block">
+    <h2>The Attack Lifecycle</h2>
+    <p>Most successful attacks follow the same pattern. Understanding each stage helps you break the chain early.</p>
+    <div class="lifecycle">
+      <div class="life-step">
+        <div class="num">1</div>
+        <h4>Reconnaissance</h4>
+        <p>Attacker maps your attack surface, technologies, and weak points.</p>
+      </div>
+      <div class="life-step">
+        <div class="num">2</div>
+        <h4>Weaponization</h4>
+        <p>Malicious payload or exploit is prepared for the specific vulnerability.</p>
+      </div>
+      <div class="life-step">
+        <div class="num">3</div>
+        <h4>Delivery</h4>
+        <p>Payload is sent via phishing, malicious link, or direct exploit attempt.</p>
+      </div>
+      <div class="life-step">
+        <div class="num">4</div>
+        <h4>Exploitation</h4>
+        <p>Vulnerability is triggered and the attacker gains a foothold.</p>
+      </div>
+      <div class="life-step">
+        <div class="num">5</div>
+        <h4>Action on Objectives</h4>
+        <p>Data theft, ransomware, account takeover, or lateral movement begins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEVERITY MATRIX -->
+  <section class="section-block">
+    <h2>Severity & Business Impact Matrix</h2>
+    <p>Not every finding is equal. Prioritize based on both technical severity and business consequence.</p>
+    <div class="matrix-wrapper">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Threat</th>
+            <th>Technical Severity</th>
+            <th>Business Impact</th>
+            <th>Typical Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SQL Injection</td>
+            <td><span class="tag sev-critical">Critical</span></td>
+            <td>Data breach, compliance fines</td>
+            <td>Full database dump</td>
+          </tr>
+          <tr>
+            <td>Cross-Site Scripting (XSS)</td>
+            <td><span class="tag sev-high">High</span></td>
+            <td>Session hijacking, malware distribution</td>
+            <td>Account takeover</td>
+          </tr>
+          <tr>
+            <td>Brute Force / Credential Stuffing</td>
+            <td><span class="tag sev-high">High</span></td>
+            <td>Unauthorized access</td>
+            <td>Compromised user accounts</td>
+          </tr>
+          <tr>
+            <td>Missing Security Headers</td>
+            <td><span class="tag sev-medium">Medium</span></td>
+            <td>Enables other attacks</td>
+            <td>Clickjacking / XSS easier</td>
+          </tr>
+          <tr>
+            <td>Security Misconfiguration</td>
+            <td><span class="tag sev-high">High</span></td>
+            <td>Exposed admin panels, default creds</td>
+            <td>Easy initial access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PREVENTION PLAYBOOK (now clickable) -->
+  <section class="section-block">
+    <h2>Prevention Playbook</h2>
+    <p>Actionable controls you can implement today — ranked by effectiveness. Click any card for full guidance.</p>
+    <div class="playbook-grid" id="playbookGrid"></div>
+  </section>
+
+  <!-- WHY IT MATTERS -->
+  <section class="section-block">
+    <h2>Why This Matters</h2>
+    <p>Real numbers that show the cost of ignoring web threats.</p>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="value">43%</div>
+        <div class="label">of cyberattacks target small businesses</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">$4.45M</div>
+        <div class="label">average cost of a data breach (2023)</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">82%</div>
+        <div class="label">of breaches involve the human element</div>
+      </div>
+      <div class="stat-box">
+        <div class="value">14 days</div>
+        <div class="label">average time to detect a breach</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h3>Ready to see which threats exist on your site?</h3>
+    <p>Run a free scan and get a clear prioritized report in minutes.</p>
+    <a href="scanner.html" class="btn">Start Free Scan →</a>
+  </div>
+</main>
+
+<!-- DETAIL OVERLAY -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-panel" id="detailPanel">
+    <button class="close-btn" onclick="closeDetail()" aria-label="Close">×</button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+      <span>VulnHunter<span>AI</span></span>
+    </a>
+    <p>Cyber threat intelligence, security awareness, and website protection for the next generation.</p>
+  </div>
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input placeholder="Enter your email">
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script>
+  // ===================== THREAT DATA =====================
+  const threats = [
+    {
+      id: "sqli",
+      title: "SQL Injection",
+      short: "Malicious SQL payloads manipulate backend queries.",
+      impact: "database leakage",
+      severity: "critical",
+      what: "SQL Injection (SQLi) occurs when an attacker inserts malicious SQL code into input fields, URL parameters, or headers that are later used in database queries without proper sanitization or parameterization.",
+      how: "Attackers craft special input such as ' OR 1=1 -- or UNION SELECT statements that change the intended logic of a query. This can bypass authentication, extract entire tables, modify or delete records, and in some cases execute system commands on the database server.",
+      why: "Databases usually hold the most sensitive information: user credentials, personal data, financial records, and proprietary business data. A successful SQLi attack frequently leads to full data breaches, regulatory fines (GDPR, CCPA), loss of customer trust, and in severe cases complete system compromise.",
+      prevent: [
+        "Always use parameterized queries or prepared statements — never concatenate user input into SQL",
+        "Apply the principle of least privilege to every database account",
+        "Validate and sanitize all input using allow-lists where possible",
+        "Deploy a Web Application Firewall (WAF) with SQLi rules as an additional layer",
+        "Keep database software and drivers fully patched",
+        "Disable detailed error messages in production that can leak schema information"
+      ]
+    },
+    {
+      id: "xss",
+      title: "Cross-Site Scripting",
+      short: "Malicious scripts execute in a victim's browser.",
+      impact: "session theft",
+      severity: "high",
+      what: "Cross-Site Scripting (XSS) allows attackers to inject client-side scripts (usually JavaScript) into web pages viewed by other users. The malicious script runs with the full privileges of the victim’s browser session.",
+      how: "There are three main types: Stored XSS (payload saved in the database and served to every visitor), Reflected XSS (payload bounced off a vulnerable parameter in the response), and DOM-based XSS (the attack happens entirely in the browser by manipulating the DOM).",
+      why: "Successful XSS can steal session cookies, rewrite the page to phish credentials, redirect users to malware sites, perform actions on behalf of the logged-in user, or spread worms. It is one of the most common and impactful client-side vulnerabilities.",
+      prevent: [
+        "Encode all untrusted data before rendering it in HTML, JavaScript, CSS, or URL contexts",
+        "Implement a strong Content Security Policy (CSP) that blocks inline scripts by default",
+        "Use modern frameworks (React, Vue, Angular) that auto-escape by default",
+        "Set HttpOnly and Secure flags on all session cookies",
+        "Validate input on both client and server side",
+        "Avoid using innerHTML or document.write with untrusted data"
+      ]
+    },
+    {
+      id: "brute",
+      title: "Brute Force",
+      short: "Repeated login attempts guess credentials.",
+      impact: "account takeover",
+      severity: "high",
+      what: "Brute-force attacks systematically try many username/password combinations until the correct one is found. Credential stuffing is a related technique that uses previously leaked username/password pairs from other breaches.",
+      how: "Attackers use automated tools capable of thousands of attempts per minute. Without rate limiting, account lockout, or multi-factor authentication, even moderately strong passwords can eventually be cracked, especially if users reuse passwords across sites.",
+      why: "Account takeover gives the attacker the same privileges as the legitimate user — access to personal data, the ability to change settings, send messages, make purchases, or pivot deeper into internal systems. It is one of the most common initial access vectors.",
+      prevent: [
+        "Enforce multi-factor authentication (MFA) for all accounts, especially privileged ones",
+        "Implement progressive rate limiting and temporary account lockouts",
+        "Monitor and alert on unusual login patterns and impossible travel",
+        "Use CAPTCHA or proof-of-work challenges after several failed attempts",
+        "Encourage (or force) strong unique passwords and password managers",
+        "Block known malicious IP ranges and use threat intelligence feeds"
+      ]
+    },
+    {
+      id: "headers",
+      title: "Missing Headers",
+      short: "Absent browser security controls increase exposure.",
+      impact: "XSS / clickjacking",
+      severity: "medium",
+      what: "HTTP security headers instruct the browser how to behave when handling your content. When these headers are missing, important defense-in-depth protections are removed and several classes of attack become significantly easier.",
+      how: "Without X-Frame-Options or CSP frame-ancestors, your site can be embedded in a malicious iframe and used for clickjacking. Missing Content-Security-Policy makes XSS much easier to exploit. Missing HSTS allows SSL-stripping attacks on first visit.",
+      why: "These headers are free, easy to implement, and provide one of the highest returns on investment in web security. They raise the difficulty of multiple common attacks with almost no performance cost.",
+      prevent: [
+        "Add Strict-Transport-Security (HSTS) with a long max-age and includeSubDomains",
+        "Set a strong Content-Security-Policy that disables unsafe-inline by default",
+        "Use X-Frame-Options: DENY or the modern CSP frame-ancestors directive",
+        "Enable X-Content-Type-Options: nosniff",
+        "Add Referrer-Policy and Permissions-Policy headers",
+        "Test your headers regularly with tools like securityheaders.com"
+      ]
+    },
+    {
+      id: "misconfig",
+      title: "Security Misconfiguration",
+      short: "Unsafe defaults and weak server settings create avoidable risks.",
+      impact: "exploitable gaps",
+      severity: "high",
+      what: "Security Misconfiguration covers a wide range of issues: default passwords, open admin panels, verbose error messages, unnecessary services left running, directory listing enabled, debug mode in production, and unpatched software.",
+      how: "Attackers use automated scanners to look for common misconfigurations such as default credentials, exposed .git or .env files, open cloud storage buckets, and outdated software with known vulnerabilities. These findings often provide the initial foothold.",
+      why: "A large percentage of real-world breaches begin with a simple misconfiguration rather than a sophisticated zero-day exploit. These issues are entirely preventable with proper hardening and continuous configuration monitoring.",
+      prevent: [
+        "Disable or remove all default accounts and sample applications",
+        "Turn off directory listing, debug modes, and detailed error pages in production",
+        "Apply the principle of least privilege to every service and user account",
+        "Keep operating systems, frameworks, and dependencies fully patched",
+        "Scan regularly for configuration drift and exposed sensitive files",
+        "Use infrastructure-as-code with security baselines"
+      ]
+    },
+    {
+      id: "owasp",
+      title: "OWASP Top 10",
+      short: "Critical categories of web application risk.",
+      impact: "secure development guide",
+      severity: "info",
+      what: "The OWASP Top 10 is a consensus list of the most critical web application security risks, maintained by the Open Worldwide Application Security Project and updated periodically based on real-world data.",
+      how: "The current list covers Broken Access Control, Cryptographic Failures, Injection, Insecure Design, Security Misconfiguration, Vulnerable and Outdated Components, Identification and Authentication Failures, Software and Data Integrity Failures, Security Logging and Monitoring Failures, and Server-Side Request Forgery.",
+      why: "Following the OWASP Top 10 gives development and security teams a prioritized, industry-recognized roadmap. It is widely used in training, code reviews, threat modeling, and compliance discussions.",
+      prevent: [
+        "Use the OWASP Top 10 as a living checklist during design and code review",
+        "Integrate SAST and DAST tools that map findings directly to OWASP categories",
+        "Train every developer on the most common pitfalls in the list",
+        "Include OWASP risks explicitly in threat modeling sessions",
+        "Track remediation progress and residual risk against the Top 10",
+        "Combine it with the OWASP ASVS for more detailed requirements"
+      ]
+    },
+    {
+      id: "feed",
+      title: "Threat Intelligence Feed",
+      short: "Future module for real-time vulnerabilities and indicators.",
+      impact: "proactive monitoring",
+      severity: "info",
+      what: "A threat intelligence feed continuously delivers indicators of compromise (IOCs), vulnerability alerts, emerging attack patterns, and context relevant to your specific technology stack and industry.",
+      how: "Feeds aggregate data from vulnerability databases, malware analysis, dark-web monitoring, honeypots, and community reports. High-quality feeds deliver this information in machine-readable formats (STIX/TAXII, JSON) that can be automatically consumed by security tools.",
+      why: "Knowing about a new exploit the same day it appears gives you a critical window to patch, apply compensating controls, or increase monitoring before attackers weaponize it at scale. It turns reactive security into proactive defense.",
+      prevent: [
+        "Subscribe to both commercial and high-quality open-source threat feeds",
+        "Automate ingestion of IOCs into your SIEM, WAF, and endpoint tools",
+        "Map incoming intelligence to your own asset inventory",
+        "Create playbooks for rapid response to high-severity alerts",
+        "Combine external intelligence with internal telemetry for better context",
+        "Regularly review feed quality and false-positive rates"
+      ]
+    },
+    {
+      id: "scoring",
+      title: "Risk Scoring",
+      short: "Prioritizes findings based on severity and business impact.",
+      impact: "faster remediation",
+      severity: "info",
+      what: "Risk scoring combines technical severity (usually CVSS), asset criticality, exploitability in the wild, and business context into a single prioritized score that security teams can act on.",
+      how: "Instead of treating every critical finding equally, a good risk engine weighs whether the asset is internet-facing, contains sensitive data, is part of a critical business process, or has known active exploits. The result is a ranked list that reflects real risk.",
+      why: "Security teams are overwhelmed by alerts. Smart prioritization ensures limited resources are spent on the issues that actually reduce the most risk, dramatically improving mean-time-to-remediate for the most important findings.",
+      prevent: [
+        "Define clear asset criticality tiers in your inventory",
+        "Combine CVSS base scores with environmental and business factors",
+        "Surface the top risks clearly on the main dashboard",
+        "Track mean-time-to-remediate broken down by risk score",
+        "Re-score automatically when new context or exploits appear",
+        "Involve business owners in defining what “critical” means for them"
+      ]
+    }
+  ];
+
+  // ===================== PLAYBOOK DATA =====================
+  const playbooks = [
+    {
+      id: "input",
+      title: "Input & Output",
+      icon: "🛡️",
+      shortList: [
+        "Parameterized queries / prepared statements",
+        "Strict output encoding (context-aware)",
+        "Content Security Policy (CSP)",
+        "Input validation + allow-lists"
+      ],
+      what: "Most injection and XSS attacks succeed because untrusted data is treated as code. Proper input validation and output encoding form the foundation of secure data handling.",
+      deep: [
+        "Never trust any data that comes from the client — query parameters, headers, cookies, or body",
+        "Use prepared statements for every database query",
+        "Apply context-aware encoding: HTML encoding for HTML context, JavaScript encoding for JS context, etc.",
+        "Implement a strict Content Security Policy that blocks inline scripts and unauthorized sources",
+        "Prefer allow-list validation over block-list approaches",
+        "Log and monitor rejected inputs for attack patterns"
+      ]
+    },
+    {
+      id: "auth",
+      title: "Authentication",
+      icon: "🔐",
+      shortList: [
+        "Multi-factor authentication (MFA)",
+        "Rate limiting + account lockout",
+        "Passwordless or strong password policies",
+        "Credential stuffing protection"
+      ],
+      what: "Authentication is the gatekeeper. Weak or poorly protected authentication is one of the most common ways attackers gain initial access.",
+      deep: [
+        "Require MFA for every account, especially administrators and high-value users",
+        "Implement progressive delays and temporary lockouts after failed attempts",
+        "Support modern passwordless options (passkeys, WebAuthn) where possible",
+        "Detect and block credential stuffing using known breach databases and behavioral signals",
+        "Never store passwords in plain text or reversible encryption — use strong adaptive hashing (Argon2, bcrypt)",
+        "Monitor for impossible travel and anomalous login locations"
+      ]
+    },
+    {
+      id: "config",
+      title: "Configuration",
+      icon: "⚙️",
+      shortList: [
+        "Security headers (HSTS, X-Frame-Options, etc.)",
+        "Remove default accounts & debug modes",
+        "Least-privilege database users",
+        "Regular dependency & server patching"
+      ],
+      what: "Many breaches start with simple configuration mistakes. Hardening the environment removes entire classes of easy attacks.",
+      deep: [
+        "Apply a hardened baseline to every server, container, and cloud resource",
+        "Disable or remove all default accounts, sample applications, and unnecessary services",
+        "Set all recommended security headers and verify them continuously",
+        "Run database and application processes with the least privileges required",
+        "Keep the entire stack patched — OS, runtime, frameworks, and third-party libraries",
+        "Use infrastructure-as-code so secure configurations are versioned and repeatable"
+      ]
+    },
+    {
+      id: "monitor",
+      title: "Monitoring",
+      icon: "📡",
+      shortList: [
+        "Real-time anomaly detection",
+        "WAF with custom rules",
+        "Failed login alerting",
+        "Threat intelligence feeds"
+      ],
+      what: "You cannot protect what you cannot see. Continuous monitoring and rapid detection dramatically reduce the impact of successful attacks.",
+      deep: [
+        "Collect and centralize logs from applications, web servers, databases, and authentication systems",
+        "Deploy a Web Application Firewall and tune it with custom rules for your application",
+        "Alert on failed login spikes, unusual admin actions, and data exfiltration patterns",
+        "Ingest threat intelligence feeds and automatically block known malicious indicators",
+        "Define clear incident response playbooks and practice them",
+        "Measure and improve mean-time-to-detect and mean-time-to-respond"
+      ]
+    }
+  ];
+
+  // ===================== RENDER THREAT CARDS =====================
+  const grid = document.getElementById("threatGrid");
+  threats.forEach(t => {
+    const card = document.createElement("div");
+    card.className = "intel-card";
+    card.onclick = () => openDetail("threat", t.id);
+    card.innerHTML = `
+      <span class="severity sev-${t.severity}">${t.severity}</span>
+      <strong>${t.title}</strong>
+      <p>${t.short}</p>
+      <span class="impact">Impact: ${t.impact}</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  // ===================== RENDER PLAYBOOK CARDS =====================
+  const playGrid = document.getElementById("playbookGrid");
+  playbooks.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "play-card";
+    card.onclick = () => openDetail("playbook", p.id);
+    card.innerHTML = `
+      <h4><span class="icon">${p.icon}</span> ${p.title}</h4>
+      <ul>
+        ${p.shortList.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="more">View full guidance →</div>
+    `;
+    playGrid.appendChild(card);
+  });
+
+  // ===================== DETAIL PANEL =====================
+  function openDetail(type, id) {
+    let content = "";
+
+    if (type === "threat") {
+      const t = threats.find(x => x.id === id);
+      if (!t) return;
+      content = `
+        <h2>${t.title}</h2>
+        <div class="tag-row">
+          <span class="tag sev-${t.severity}">${t.severity}</span>
+          <span class="tag" style="background:var(--accent-soft);color:var(--accent)">Impact: ${t.impact}</span>
+        </div>
+        <div class="detail-section">
+          <h3>What is it?</h3>
+          <p>${t.what}</p>
+        </div>
+        <div class="detail-section">
+          <h3>How it works</h3>
+          <p>${t.how}</p>
+        </div>
+        <div class="detail-section">
+          <h3>Why it matters</h3>
+          <p>${t.why}</p>
+        </div>
+        <div class="detail-section">
+          <h3>How to prevent it</h3>
+          <ul>${t.prevent.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    if (type === "playbook") {
+      const p = playbooks.find(x => x.id === id);
+      if (!p) return;
+      content = `
+        <h2>${p.icon} ${p.title}</h2>
+        <div class="tag-row">
+          <span class="tag" style="background:var(--accent-soft);color:var(--accent)">Prevention Playbook</span>
+        </div>
+        <div class="detail-section">
+          <h3>Why this area matters</h3>
+          <p>${p.what}</p>
+        </div>
+        <div class="detail-section">
+          <h3>Detailed recommendations</h3>
+          <ul>${p.deep.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+      `;
+    }
+
+    document.getElementById("detailContent").innerHTML = content;
+    document.getElementById("detailOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDetail() {
+    document.getElementById("detailOverlay").classList.remove("active");
+    document.body.style.overflow = "";
+  }
+
+  // Close when clicking outside the panel
+  document.getElementById("detailOverlay").addEventListener("click", e => {
+    if (e.target.id === "detailOverlay") closeDetail();
+  });
+
+  // Close on Escape key
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeDetail();
+  });
+</script>
+</body>
+</html>

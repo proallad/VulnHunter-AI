@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | VulnHunter AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    /* ===== ড্যাশবোর্ডের কাস্টম স্টাইল ===== */
+    
+    /* ক্লিকেবল মেট্রিক কার্ড */
+    .metric-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      cursor: pointer;
+    }
+    .metric-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,245,155,0.15);
+      border-color: rgba(0,245,155,0.4);
+    }
+    .metric-card.active-card {
+      border-color: #00f59a;
+      box-shadow: 0 0 20px rgba(0,245,155,0.2);
+    }
+
+    /* টেবিল স্টাইল */
+    .table-card tr { transition: background 0.2s ease; }
+    .table-card tbody tr:hover { background: rgba(255,255,255,0.05); }
+    .clickable-row { cursor: pointer; }
+
+    /* স্কোর ব্যাজ */
+    .score-badge { font-weight: 900; padding: 4px 10px; border-radius: 6px; display: inline-block; }
+    .score-high { color: #ff4d6d; background: rgba(255,77,109,0.1); border: 1px solid rgba(255,77,109,0.2); }
+    .score-medium { color: #ffd166; background: rgba(255,209,102,0.1); border: 1px solid rgba(255,209,102,0.2); }
+    .score-low { color: #00f59a; background: rgba(0,245,155,0.1); border: 1px solid rgba(0,245,155,0.2); }
+
+    /* ডিটেইলস বক্স */
+    #insightBox, #scanDetailsBox {
+      margin-top: 30px;
+      animation: slideUp 0.4s ease-out;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* চার্ট স্টাইল */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    
+    .chart-card {
+      background: linear-gradient(180deg, rgba(16,42,70,0.4), rgba(7,20,35,0.8));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(10px);
+      position: relative;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(0,245,155,0.1), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .chart-card canvas {
+      position: relative;
+      z-index: 1;
+      max-height: 300px;
+      width: 100% !important;
+    }
+
+    /* রেসপন্সিভ */
+    @media (max-width: 992px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .chart-card { height: 350px; }
+    }
+    @media (max-width: 768px) {
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .metric-grid { grid-template-columns: 1fr; }
+      .chart-card { height: 320px; }
+    }
+
+    .loader { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #00f59a; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+
+<main>
+<section class="page-head container"><span class="badge">Dashboard</span><h1>Security posture and threat activity at a glance.</h1><p>Professional view for scan history, alert overview, and learning progress.</p></section>
+<section class="section dark-block"><div class="container">
+  
+  <!-- Metric Cards (ক্লিকেবল) -->
+  <div class="metric-grid">
+    <div class="metric-card" onclick="showInsight('total_scans')">
+      <small>Total Scans</small><strong id="mTotalScans">0</strong><span id="mTotalScansSub">Loading...</span>
+    </div>
+    <div class="metric-card" onclick="showInsight('open_findings')">
+      <small>Open Findings</small><strong id="mOpenFindings">0</strong><span id="mOpenFindingsSub">Loading...</span>
+    </div>
+    <div class="metric-card" onclick="showInsight('avg_score')">
+      <small>Average Score</small><strong id="mAvgScore">0%</strong><span id="mAvgScoreSub">Loading...</span>
+    </div>
+    <div class="metric-card" onclick="showInsight('completed')">
+      <small>Completed Scans</small><strong id="mCompleted">0</strong><span id="mCompletedSub">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Insight Box (কার্ডে ক্লিক করলে এখানে ডিটেইলস আসবে) -->
+  <div id="insightBox" style="display: none;"></div>
+
+  <!-- Charts -->
+  <div class="dashboard-layout">
+    <div class="chart-card"><canvas id="threatChart"></canvas></div>
+    <div class="chart-card"><canvas id="riskChart"></canvas></div>
+  </div>
+  
+  <!-- Recent Scans Table -->
+  <div class="table-card">
+    <h3 style="color: #eef7ff; margin-bottom: 15px;">Recent Scan History</h3>
+    <div style="overflow-x: auto;">
+      <table id="recentScansTable" style="min-width: 600px;">
+        <thead><tr><th>URL</th><th>Status</th><th>Score</th><th>Risk</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td colspan="5" style="text-align:center; color:var(--muted); padding: 20px;">Loading history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scan Details Container -->
+  <div id="scanDetailsBox" style="display: none;"></div>
+
+</div></section>
+</main>
+
+
+<footer class="footer">
+  <div>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+      <span>VulnHunter<span>AI</span></span>
+    </a>
+    <p>Cyber threat intelligence, security awareness, and website protection for the next generation.</p>
+  </div>
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input placeholder="Enter your email">
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script>
+  let globalSummary = null; // সামারি ডেটা গ্লোবালি সেভ থাকবে যাতে ক্লিকে কাজে লাগে
+
+  function getScoreColor(score) {
+    if (score >= 80) return "score-low"; 
+    if (score >= 60) return "score-medium"; 
+    return "score-high"; 
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const token = localStorage.getItem("tg_token");
+    if (!token) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    try {
+      const summary = await apiDashboardSummary();
+      globalSummary = summary;
+      const recent = await apiDashboardRecent();
+
+      // মেট্রিক আপডেট
+      document.getElementById("mTotalScans").textContent = summary.total_scans;
+      document.getElementById("mTotalScansSub").textContent = `${summary.completed} completed, ${summary.failed} failed`;
+
+      const openFindings = summary.severity_counts.HIGH + summary.severity_counts.MEDIUM + summary.severity_counts.LOW;
+      document.getElementById("mOpenFindings").textContent = openFindings;
+      document.getElementById("mOpenFindingsSub").textContent = `${summary.severity_counts.HIGH} high severity`;
+
+      document.getElementById("mAvgScore").textContent = summary.average_score + "%";
+      document.getElementById("mAvgScoreSub").textContent = summary.average_score >= 80 ? "Good posture" : summary.average_score >= 60 ? "Medium posture" : "High risk";
+
+      document.getElementById("mCompleted").textContent = summary.completed;
+      document.getElementById("mCompletedSub").textContent = `${summary.completed} of ${summary.total_scans}`;
+
+      // টেবিল আপডেট
+      const tbody = document.querySelector("#recentScansTable tbody");
+      if (recent.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding: 20px;">No scans yet. Run your first scan!</td></tr>`;
+      } else {
+        let rows = "";
+        recent.forEach((s) => {
+          const riskClass = (s.risk || "low").toLowerCase();
+          const date = s.created_at ? new Date(s.created_at).toLocaleDateString() : "—";
+          const scoreClass = getScoreColor(s.score);
+          
+          rows += `<tr class="clickable-row" onclick="loadScanDetails(${s.id})">
+            <td><b>${s.url}</b></td>
+            <td><span class="status ${s.status === 'COMPLETED' ? 'low' : 'high'}">${s.status}</span></td>
+            <td><span class="score-badge ${scoreClass}">${s.score ?? "—"}</span></td>
+            <td><span class="status ${riskClass}">${s.risk || "—"}</span></td>
+            <td>${date}</td>
+          </tr>`;
+        });
+        tbody.innerHTML = rows;
+      }
+
+      // === চার্ট ১: Threat Activity ===
+      const ctx = document.getElementById("threatChart");
+      if (ctx) {
+        const gradient1 = ctx.getContext('2d').createLinearGradient(0, 0, 0, 400);
+        gradient1.addColorStop(0, 'rgba(36, 216, 255, 0.4)');
+        gradient1.addColorStop(1, 'rgba(36, 216, 255, 0)');
+
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [
+              { label: "Threat Alerts", data: [6, 9, 5, 12, 8, 11, 7], borderColor: "#24d8ff", backgroundColor: gradient1, fill: true, tension: 0.4, borderWidth: 3, pointBackgroundColor: "#24d8ff", pointBorderColor: "#fff", pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6 },
+              { label: "Resolved Findings", data: [3, 4, 6, 7, 5, 9, 6], borderColor: "#ff4d6d", fill: false, tension: 0.4, borderWidth: 3, pointBackgroundColor: "#ff4d6d", pointBorderColor: "#fff", pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6 }
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: { 
+              legend: { labels: { color: "#eef7ff", usePointStyle: true, boxWidth: 8, padding: 20, font: { size: 13, weight: 'bold' } }, position: 'top' },
+              tooltip: { backgroundColor: 'rgba(12, 27, 48, 0.9)', titleColor: '#00f59a', bodyColor: '#eef7ff', borderColor: 'rgba(0,245,155,0.3)', borderWidth: 1, padding: 12 }
+            },
+            scales: {
+              x: { ticks: { color: "#9db4ca", font: { size: 12 } }, grid: { color: "rgba(255,255,255,.05)" } },
+              y: { ticks: { color: "#9db4ca", font: { size: 12 } }, grid: { color: "rgba(255,255,255,.05)" } },
+            },
+          },
+        });
+      }
+
+      // === চার্ট ২: Risk Distribution ===
+      const donut = document.getElementById("riskChart");
+      if (donut) {
+        new Chart(donut, {
+          type: "doughnut",
+          data: {
+            labels: ["High", "Medium", "Low", "Info"],
+            datasets: [{
+              data: [summary.severity_counts.HIGH, summary.severity_counts.MEDIUM, summary.severity_counts.LOW, summary.severity_counts.INFO],
+              backgroundColor: ["#ff4d6d", "#ffd166", "#00f59a", "#4da3ff"],
+              borderWidth: 2,
+              borderColor: '#0f172a',
+              hoverOffset: 8
+            }],
+          },
+          options: { 
+            responsive: true, maintainAspectRatio: false, cutout: '75%',
+            plugins: { 
+              legend: { position: 'right', labels: { color: "#eef7ff", usePointStyle: true, boxWidth: 8, padding: 20, font: { size: 13, weight: 'bold' } } },
+              tooltip: { backgroundColor: 'rgba(12, 27, 48, 0.9)', titleColor: '#00f59a', bodyColor: '#eef7ff', borderColor: 'rgba(0,245,155,0.3)', borderWidth: 1, padding: 12 }
+            } 
+          },
+        });
+      }
+
+    } catch (err) {
+      console.error("Dashboard error:", err);
+      if (err.message.includes("401") || err.message.includes("Failed to load")) {
+        window.location.href = "login.html";
+      }
+    }
+  });
+
+  // === ১. মেট্রিক কার্ডে ক্লিক করলে ইনসাইট দেখানো ===
+  function showInsight(type) {
+    if (!globalSummary) return;
+    const box = document.getElementById("insightBox");
+    const s = globalSummary;
+    box.style.display = "block";
+    box.scrollIntoView({ behavior: 'smooth' });
+
+    // আগের অ্যাক্টিভ কার্ড থেকে ক্লাস সরানো
+    document.querySelectorAll('.metric-card').forEach(c => c.classList.remove('active-card'));
+
+    let content = "";
+    if (type === 'total_scans') {
+      content = `
+        <h3 style="color: #00f59a; margin-bottom: 15px;">Total Scan Insights</h3>
+        <p style="color: var(--muted); margin-bottom: 10px;">Here is the breakdown of all your scans:</p>
+        <div style="display: flex; gap: 20px;">
+          <div style="background: rgba(0,245,155,0.1); padding: 15px; border-radius: 10px; flex: 1;">
+            <b style="color: #eef7ff; font-size: 24px;">${s.completed}</b> <br><span style="color: var(--muted)">Completed Successfully</span>
+          </div>
+          <div style="background: rgba(255,77,109,0.1); padding: 15px; border-radius: 10px; flex: 1;">
+            <b style="color: #eef7ff; font-size: 24px;">${s.failed}</b> <br><span style="color: var(--muted)">Failed Scans</span>
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.metric-card')[0].classList.add('active-card');
+    } else if (type === 'open_findings') {
+      content = `
+        <h3 style="color: #ffd166; margin-bottom: 15px;">Findings Breakdown</h3>
+        <p style="color: var(--muted); margin-bottom: 10px;">Severity distribution across all your scans:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; justify-content: space-between; background: rgba(255,77,109,0.1); padding: 10px; border-radius: 8px;"><b style="color: #ff4d6d;">High Severity</b> <span>${s.severity_counts.HIGH}</span></div>
+          <div style="display: flex; justify-content: space-between; background: rgba(255,209,102,0.1); padding: 10px; border-radius: 8px;"><b style="color: #ffd166;">Medium Severity</b> <span>${s.severity_counts.MEDIUM}</span></div>
+          <div style="display: flex; justify-content: space-between; background: rgba(0,245,155,0.1); padding: 10px; border-radius: 8px;"><b style="color: #00f59a;">Low Severity</b> <span>${s.severity_counts.LOW}</span></div>
+        </div>
+      `;
+      document.querySelectorAll('.metric-card')[1].classList.add('active-card');
+    } else if (type === 'avg_score') {
+      content = `
+        <h3 style="color: #24d8ff; margin-bottom: 15px;">Average Security Score</h3>
+        <p style="color: var(--muted); margin-bottom: 10px;">Your overall security posture based on all scans:</p>
+        <div style="text-align: center; margin: 20px 0;">
+          <span style="font-size: 48px; font-weight: 900; color: #24d8ff;">${s.average_score}%</span>
+        </div>
+        <p style="color: var(--muted); text-align: center;">Scores above 80% indicate a strong security posture.</p>
+      `;
+      document.querySelectorAll('.metric-card')[2].classList.add('active-card');
+    } else if (type === 'completed') {
+      content = `
+        <h3 style="color: #a855f7; margin-bottom: 15px;">Completion Rate</h3>
+        <p style="color: var(--muted); margin-bottom: 10px;">Ratio of successful scans:</p>
+        <div style="text-align: center; margin: 20px 0;">
+          <span style="font-size: 48px; font-weight: 900; color: #a855f7;">${s.completed} / ${s.total_scans}</span>
+        </div>
+        <p style="color: var(--muted); text-align: center;">The closer this is to 100%, the better your scan success rate.</p>
+      `;
+      document.querySelectorAll('.metric-card')[3].classList.add('active-card');
+    }
+
+    box.innerHTML = `
+      <div class="table-card" style="padding: 25px; border-color: rgba(0,245,155,0.3); background: #0f172a;">
+        ${content}
+        <button onclick="document.getElementById('insightBox').style.display='none'; document.querySelectorAll('.metric-card').forEach(c=>c.classList.remove('active-card'));" class="btn btn-ghost" style="margin-top: 15px; width: 100%;">Close Insights</button>
+      </div>
+    `;
+    
+    // স্ক্যান ডিটেইলস লুকানো
+    document.getElementById("scanDetailsBox").style.display = "none";
+  }
+
+  // === ২. টেবিলে ক্লিক করলে স্ক্যান ডিটেইলস ===
+  async function loadScanDetails(scanId) {
+    // ইনসাইট বক্স লুকানো
+    document.getElementById("insightBox").style.display = "none";
+    document.querySelectorAll('.metric-card').forEach(c => c.classList.remove('active-card'));
+
+    const detailsBox = document.getElementById("scanDetailsBox");
+    detailsBox.style.display = "block";
+    
+    detailsBox.innerHTML = `
+      <div class="table-card" style="text-align:center; padding: 30px;">
+        <div class="loader"></div>
+        <p style="color: #00f59a; margin-top: 10px;">Loading Scan Details...</p>
+      </div>
+    `;
+    detailsBox.scrollIntoView({ behavior: 'smooth' });
+
+    try {
+      const scan = await apiGetScan(scanId);
+      
+      if (scan.status === "FAILED") {
+        detailsBox.innerHTML = `<div class="table-card" style="padding: 20px; color: #ff4d6d;">
+          <h3>Scan Failed</h3><p>${scan.error || "Unknown error"}</p>
+        </div>`;
+        return;
+      }
+
+      const findings = scan.findings || [];
+      const score = scan.score ?? 0;
+      const risk = scan.risk || "Unknown";
+      const scoreClass = getScoreColor(score);
+
+      let findingsHtml = "";
+      if (findings.length === 0) {
+        findingsHtml = `<div style="color: #00f59a; font-weight: bold; padding: 10px;">No vulnerabilities found. Target is secure.</div>`;
+      } else {
+        findingsHtml = findings.map(f => `
+          <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 8px;">
+              <b style="color: #eef7ff;">${f.title}</b>
+              <span class="status ${f.severity.toLowerCase()}">${f.severity}</span>
+            </div>
+            <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">${f.evidence || ""}</p>
+            <span style="color: var(--green); font-size: 14px;">Fix: ${f.recommendation || ""}</span>
+          </div>
+        `).join("");
+      }
+
+      detailsBox.innerHTML = `
+        <div class="table-card" style="padding: 25px; border-color: rgba(0,245,155,0.3);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">
+            <div>
+              <small style="color: var(--muted);">Analyzed Target</small>
+              <h3 style="color: #eef7ff; margin: 0; word-break: break-all;">${scan.url}</h3>
+            </div>
+            <div style="text-align:right;">
+              <div class="score-badge ${scoreClass}" style="font-size: 24px; padding: 10px 20px;">${score}%</div>
+              <div style="color: var(--muted); font-size: 12px; margin-top: 5px;">${risk} Risk</div>
+            </div>
+          </div>
+
+          <h4 style="color: #eef7ff; margin-bottom: 15px;">Vulnerabilities Found (${findings.length})</h4>
+          <div style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+            ${findingsHtml}
+          </div>
+        </div>
+      `;
+
+    } catch (err) {
+      detailsBox.innerHTML = `<div class="table-card" style="padding: 20px; color: #ff4d6d;">
+        <p>Failed to load details: ${err.message}</p>
+      </div>`;
+    }
+  }
+</script>
+</body>
+</html>

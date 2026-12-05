@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Control Center | VulnHunter AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d19;
+      --sidebar: #0c1525;
+      --card: #101d30;
+      --card2: #14243a;
+      --border: #25364d;
+      --text: #ecf5ff;
+      --muted: #91a7bf;
+      --green: #00e6a1;
+      --blue: #54a9ff;
+      --purple: #ae8bff;
+      --red: #ff6d87;
+      --yellow: #ffc46b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, #102d38 0%, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font: 14px/1.55 Inter, system-ui, Arial, sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+
+    button { cursor: pointer; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 27px 16px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 850;
+      padding: 4px 12px 30px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #087c64;
+      border-radius: 11px;
+      color: var(--green);
+      background: #06382f;
+    }
+
+    .brand span span { color: var(--green); }
+
+    .side-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      padding: 10px 14px;
+      font-weight: 800;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 14px;
+      margin: 3px 0;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
+      color: #b6c7d9;
+      text-align: left;
+      transition: .18s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #12362f;
+      color: var(--green);
+      border-color: #1d6150;
+    }
+
+    .nav-item .symbol { width: 22px; text-align: center; }
+
+    .side-bottom {
+      margin-top: 35px;
+      padding: 16px 12px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    main {
+      width: 100%;
+      min-width: 0;
+      max-width: 1750px;
+      margin: 0 auto;
+      padding: 28px 35px 60px;
+    }
+
+    .topline, .section-heading, .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(25px, 3vw, 38px);
+      letter-spacing: -.8px;
+      margin: 5px 0;
+    }
+
+    h2 { font-size: 19px; margin: 0 0 6px; }
+    h3 { font-size: 15px; margin: 0 0 12px; }
+
+    .muted { color: var(--muted); }
+
+    .btn {
+      background: var(--card2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-weight: 700;
+    }
+
+    .btn:hover { border-color: var(--green); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #06251d;
+    }
+
+    .btn-danger { color: var(--red); }
+    .btn-small { padding: 6px 10px; font-size: 12px; }
+
+    .hero {
+      background: linear-gradient(115deg, #123a38, #14233d 75%);
+      border: 1px solid #28554e;
+      border-radius: 20px;
+      padding: 26px;
+      margin: 25px 0;
+    }
+
+    .hero p { color: #b6cfce; margin: 7px 0 0; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 21px;
+      text-align: left;
+      color: var(--text);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      border-color: var(--green);
+    }
+
+    .stat-icon {
+      font-size: 21px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .stat-label { color: var(--muted); font-size: 12px; }
+
+    .stat-number {
+      display: block;
+      font-size: 29px;
+      font-weight: 850;
+      color: var(--green);
+      margin: 4px 0;
+    }
+
+    .stat-hint { color: var(--muted); font-size: 11px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .toolbar { margin: 15px 0 20px; }
+
+    input, select {
+      color: var(--text);
+      background: #091525;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      outline: none;
+      max-width: 100%;
+    }
+
+    input:focus, select:focus { border-color: var(--green); }
+
+    .search { width: min(370px, 100%); }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 720px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    td { font-size: 12px; }
+
+    tr:hover td { background: #16283e; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #26384d;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pill.green { background: #0b4035; color: var(--green); }
+    .pill.red { background: #452334; color: var(--red); }
+    .pill.purple { background: #33294e; color: var(--purple); }
+    .pill.blue { background: #193750; color: var(--blue); }
+
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .detail-item {
+      background: #0b1829;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .detail-item small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .detail-item strong { font-size: 13px; }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      z-index: 100;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      width: min(800px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      background: #101e31;
+      border: 1px solid #36526a;
+      border-radius: 19px;
+      padding: 25px;
+    }
+
+    .notice {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 15px 0;
+      background: #12283a;
+    }
+
+    .notice.error { border-color: var(--red); }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 25px;
+    }
+
+    .loading {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font-size: 18px;
+      color: var(--green);
+    }
+
+    #app { display: none; }
+
+    @media (max-width: 1100px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: 210px minmax(0, 1fr); }
+      main { padding: 25px 20px; }
+    }
+
+    @media (max-width: 700px) {
+      .layout { display: block; }
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 12px;
+      }
+      .brand { padding-bottom: 10px; }
+      .side-label, .side-bottom { display: none; }
+      #sidebarNav {
+        display: flex;
+        overflow-x: auto;
+        gap: 7px;
+      }
+      .nav-item {
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+      }
+      main { padding: 18px 12px; }
+      .stats { gap: 10px; }
+      .stat { padding: 14px; }
+      .stat-number { font-size: 23px; }
+      .grid-two, .detail-grid { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loading" class="loading">
+    Verifying administrator access...
+  </div>
+
+  <div class="layout" id="app">
+    <aside>
+      <a href="index.html" class="brand">
+        <span class="brand-mark">⬡</span>
+        <span>VulnHunter<span>AI</span></span>
+      </a>
+
+      <div class="side-label">ADMINISTRATION</div>
+
+      <nav id="sidebarNav">
+        <button class="nav-item active" data-section="overview">
+          <span class="symbol">◈</span> Overview
+        </button>
+        <button class="nav-item" data-section="users">
+          <span class="symbol">♙</span> User Management
+        </button>
+        <button class="nav-item" data-section="admins">
+          <span class="symbol">◆</span> Administrators
+        </button>
+        <button class="nav-item" data-section="scans">
+          <span class="symbol">◎</span> Scan Explorer
+        </button>
+        <button class="nav-item" data-section="logins">
+          <span class="symbol">◷</span> Login History
+        </button>
+        <button class="nav-item" data-section="audit">
+          <span class="symbol">☷</span> Audit Trail
+        </button>
+        <button class="nav-item" data-section="system">
+          <span class="symbol">⚙</span> System Health
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <div>SECURE OWNER CONSOLE</div>
+        <div id="adminIdentity">Administrator</div>
+        <p>VulnHunter AI v1.0</p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topline">
+        <div>
+          <div class="eyebrow">VulnHunter AI / ADMIN</div>
+          <h1 id="pageTitle">Overview</h1>
+          <div class="muted" id="pageDescription">
+            Platform operations and security monitoring
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="dashboard.html">User Dashboard</a>
+          <button class="btn btn-primary" id="refreshBtn">↻ Refresh</button>
+          <button class="btn" id="logoutBtn">Log Out</button>
+        </div>
+      </div>
+
+      <div id="notice" class="notice" role="status"></div>
+
+      <section class="section active" id="section-overview">
+        <div class="hero">
+          <div class="eyebrow">OWNER CONTROL CENTER</div>
+          <h2>Welcome back, <span id="welcomeName">Admin</span></h2>
+          <p>
+            Monitor registered accounts, scan operations,
+            authentication events and security administration.
+          </p>
+        </div>
+
+        <div class="stats">
+          <button class="stat" data-go="users">
+            <span class="stat-icon">♙</span>
+            <span class="stat-label">Registered Accounts</span>
+            <span class="stat-number" id="statUsers">—</span>
+            <span class="stat-hint">View user directory →</span>
+          </button>
+
+          <button class="stat" data-go="users">
+            <span class="stat-icon">✓</span>
+            <span class="stat-label">Active Accounts</span>
+            <span class="stat-number" id="statActive">—</span>
+            <span class="stat-hint">Manage account status →</span>
+          </button>
+
+          <button class="stat" data-go="scans">
+            <span class="stat-icon">◎</span>
+            <span class="stat-label">Total Scans</span>
+            <span class="stat-number" id="statScans">—</span>
+            <span class="stat-hint">Explore scan history →</span>
+          </button>
+
+          <button class="stat" data-go="scans">
+            <span class="stat-icon">◉</span>
+            <span class="stat-label">Completed Scans</span>
+            <span class="stat-number" id="statCompleted">—</span>
+            <span class="stat-hint">Inspect completed scans →</span>
+          </button>
+
+          <button class="stat" data-go="users">
+            <span class="stat-icon">✦</span>
+            <span class="stat-label">Premium Accounts</span>
+            <span class="stat-number" id="statPremium">—</span>
+            <span class="stat-hint">View subscription plans →</span>
+          </button>
+
+          <button class="stat" data-go="logins">
+            <span class="stat-icon">↪</span>
+            <span class="stat-label">Logins (24 hours)</span>
+            <span class="stat-number" id="statLogins">—</span>
+            <span class="stat-hint">View login events →</span>
+          </button>
+
+          <button class="stat" data-go="logins">
+            <span class="stat-icon">!</span>
+            <span class="stat-label">Failed Logins (24 hours)</span>
+            <span class="stat-number" id="statFailed">—</span>
+            <span class="stat-hint">Review authentication failures →</span>
+          </button>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Platform Summary</h3>
+            <p class="muted">
+              Statistics reflect stored backend records.
+              Login counts are events, not live online sessions.
+            </p>
+            <button class="btn" data-go="users">Explore Users →</button>
+          </div>
+          <div class="panel">
+            <h3>Security Monitoring</h3>
+            <p class="muted">
+              Review account access, administrator actions,
+              and recorded scan history.
+            </p>
+            <button class="btn" data-go="audit">Open Audit Trail →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-users">
+        <div class="panel">
+          <div class="section-heading">
+            <div>
+              <h2>Regular User Management</h2>
+              <p class="muted">View profiles and manage eligible accounts</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <input class="search" id="userSearch"
+                   placeholder="Search name, email or ID">
+            <select id="userPlan">
+              <option value="ALL">All plans</option>
+              <option value="FREE">Free</option>
+              <option value="PREMIUM">Premium</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Email</th>
+                  <th>Plan</th><th>Status</th><th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+          <p class="muted" id="usersCount"></p>
+        </div>
+      </section>
+
+      <section class="section" id="section-admins">
+        <div class="panel">
+          <h2>Administrator Accounts</h2>
+          <p class="muted">
+            Administrators are stored in the same users table,
+            but displayed separately here.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Name</th><th>Email</th>
+                  <th>Role</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-scans">
+        <div class="panel">
+          <h2>Global Scan Explorer</h2>
+          <p class="muted">
+            Browse stored scan records from all accounts.
+          </p>
+          <div class="toolbar">
+            <input class="search" id="scanSearch"
+                   placeholder="Search target, user or scan ID">
+            <select id="scanStatus">
+              <option value="ALL">All statuses</option>
+              <option value="COMPLETED">Completed</option>
+              <option value="PENDING">Pending</option>
+              <option value="RUNNING">Running</option>
+              <option value="FAILED">Failed</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scan ID</th><th>User</th><th>Target</th>
+                  <th>Status</th><th>Score</th><th>Risk</th>
+                  <th>Date</th><th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="scansBody"></tbody>
+            </table>
+          </div>
+          <p class="muted" id="scansCount"></p>
+        </div>
+      </section>
+
+      <section class="section" id="section-logins">
+        <div class="panel">
+          <h2>Authentication History</h2>
+          <p class="muted">
+            Recorded login attempts since audit logging was enabled.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event</th><th>User</th><th>Action</th>
+                  <th>Details</th><th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="loginsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-audit">
+        <div class="panel">
+          <h2>Security Audit Trail</h2>
+          <p class="muted">
+            Authentication, registration and administrator actions.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Event ID</th><th>User</th><th>Action</th>
+                  <th>Details</th><th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="auditBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-system">
+        <div class="panel">
+          <h2>System Health</h2>
+          <p class="muted">
+            Live health endpoint response from FastAPI.
+          </p>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <small>Backend Status</small>
+              <strong id="healthStatus">Checking...</strong>
+            </div>
+            <div class="detail-item">
+              <small>API Address</small>
+              <strong>http://127.0.0.1:8001</strong>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="checkHealth">
+            Check API Health
+          </button>
+          <p class="muted">
+            This is an API availability check, not a full
+            database, AI-provider or scanner health test.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="detailOverlay">
+    <div class="modal" role="dialog" aria-modal="true"
+         aria-labelledby="modalTitle">
+      <div class="section-heading">
+        <h2 id="modalTitle">Details</h2>
+        <button class="btn" id="closeModal">✕ Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const API = "http://127.0.0.1:8001";
+    const $ = id => document.getElementById(id);
+
+    const state = {
+      admin: null,
+      users: [],
+      scans: [],
+      logs: []
+    };
+
+    function token() {
+      return localStorage.getItem("tg_token");
+    }
+
+    function clearSession() {
+      localStorage.removeItem("tg_token");
+      localStorage.removeItem("tg_user");
+    }
+
+    function dateText(value) {
+      if (!value) return "—";
+      return String(value).replace("T", " ").slice(0, 19);
+    }
+
+    function el(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined && text !== null) {
+        node.textContent = String(text);
+      }
+      if (className) node.className = className;
+      return node;
+    }
+
+    function td(text) {
+      return el("td", text == null ? "—" : text);
+    }
+
+    function badge(value, color) {
+      return el("span", value, "pill " + color);
+    }
+
+    function button(label, callback, className = "") {
+      const node = el("button", label, "btn btn-small " + className);
+      node.type = "button";
+      node.addEventListener("click", callback);
+      return node;
+    }
+
+    function emptyRow(body, columns, message) {
+      const tr = el("tr");
+      const cell = td(message);
+      cell.colSpan = columns;
+      cell.className = "empty";
+      tr.append(cell);
+      body.append(tr);
+    }
+
+    function notice(message, error = false) {
+      const box = $("notice");
+      box.textContent = message;
+      box.className = error ? "notice error" : "notice";
+      box.style.display = "block";
+    }
+
+    async function request(path, options = {}) {
+      const response = await fetch(API + path, {
+        ...options,
+        headers: {
+          Authorization: "Bearer " + token(),
+          ...(options.headers || {})
+        }
+      });
+
+      let data = {};
+      try { data = await response.json(); } catch {}
+
+      if (response.status === 401) {
+        clearSession();
+        location.replace("login.html");
+        throw new Error("Session expired");
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : "Request failed: HTTP " + response.status
+        );
+      }
+
+      return data;
+    }
+
+    const descriptions = {
+      overview: ["Overview", "Platform operations and security monitoring"],
+      users: ["User Management", "Regular accounts and detailed profiles"],
+      admins: ["Administrators", "Privileged account directory"],
+      scans: ["Scan Explorer", "Platform-wide scan records"],
+      logins: ["Login History", "Recorded authentication events"],
+      audit: ["Audit Trail", "Security and administration events"],
+      system: ["System Health", "Backend availability"]
+    };
+
+    function navigate(name) {
+      if (!descriptions[name]) return;
+
+      document.querySelectorAll(".section").forEach(node => {
+        node.classList.toggle(
+          "active", node.id === "section-" + name
+        );
+      });
+
+      document.querySelectorAll(".nav-item").forEach(node => {
+        node.classList.toggle(
+          "active", node.dataset.section === name
+        );
+      });
+
+      $("pageTitle").textContent = descriptions[name][0];
+      $("pageDescription").textContent = descriptions[name][1];
+      window.scrollTo(0, 0);
+
+      if (name === "system") checkHealth();
+    }
+
+    function addDetail(parent, label, value) {
+      const box = el("div", null, "detail-item");
+      box.append(el("small", label));
+      box.append(el("strong", value == null ? "—" : value));
+      parent.append(box);
+    }
+
+    function openModal(title) {
+      $("modalTitle").textContent = title;
+      $("modalContent").replaceChildren();
+      $("detailOverlay").classList.add("open");
+    }
+
+    function closeModal() {
+      $("detailOverlay").classList.remove("open");
+    }
+
+    function showScan(scan) {
+      openModal("Scan #" + scan.id);
+
+      const grid = el("div", null, "detail-grid");
+      addDetail(grid, "Scan ID", scan.id);
+      addDetail(grid, "User", scan.user_email || scan.user_id);
+      addDetail(grid, "Target (redacted)", scan.url);
+      addDetail(grid, "Status", scan.status);
+      addDetail(grid, "Score", scan.score);
+      addDetail(grid, "Risk", scan.risk);
+      addDetail(grid, "Created", dateText(scan.created_at));
+      addDetail(grid, "Completed", dateText(scan.completed_at));
+
+      $("modalContent").append(grid);
+      $("modalContent").append(el(
+        "p",
+        "This view displays metadata available through the Admin API. " +
+        "Full vulnerability evidence and report contents are not " +
+        "exposed by this endpoint.",
+        "muted"
+      ));
+    }
+
+    async function showUser(user) {
+      openModal("User Profile — " + user.name);
+
+      const content = $("modalContent");
+      const grid = el("div", null, "detail-grid");
+
+      addDetail(grid, "User ID", user.id);
+      addDetail(grid, "Full Name", user.name);
+      addDetail(grid, "Email", user.email);
+      addDetail(grid, "Role", user.role);
+      addDetail(grid, "Plan", user.plan);
+      addDetail(grid, "Account Status",
+        user.is_active ? "Active" : "Blocked");
+      addDetail(grid, "Registered", dateText(user.joined_at));
+
+      content.append(grid);
+
+      const userScans = state.scans.filter(
+        scan => Number(scan.user_id) === Number(user.id)
+      );
+
+      content.append(el(
+        "h3",
+        "Recent Scans (" + userScans.length + " in loaded records)"
+      ));
+
+      if (!userScans.length) {
+        content.append(el(
+          "p",
+          "No scans found in the currently loaded scan records.",
+          "muted"
+        ));
+      } else {
+        const wrap = el("div", null, "table-wrap");
+        const table = el("table");
+        const body = el("tbody");
+
+        userScans.slice(0, 15).forEach(scan => {
+          const tr = el("tr");
+          tr.append(
+            td(scan.id),
+            td(scan.url),
+            td(scan.status),
+            td(dateText(scan.created_at))
+          );
+          body.append(tr);
+        });
+
+        table.append(body);
+        wrap.append(table);
+        content.append(wrap);
+      }
+
+      content.append(el("h3", "Recorded Account Activity"));
+      const activity = el("div", "Loading activity...", "muted");
+      content.append(activity);
+
+      try {
+        const result = await request(
+          "/api/admin/users/" + encodeURIComponent(user.id) +
+          "/activity?limit=100"
+        );
+
+        // Avoid updating a different modal if the user closed it.
+        if (!activity.isConnected) return;
+
+        activity.replaceChildren();
+
+        if (!result.events || !result.events.length) {
+          activity.textContent = "No recorded events for this account.";
+        } else {
+          const wrap = el("div", null, "table-wrap");
+          const table = el("table");
+          const body = el("tbody");
+
+          result.events.forEach(event => {
+            const tr = el("tr");
+            tr.append(
+              td(event.action),
+              td(event.detail),
+              td(dateText(event.created_at))
+            );
+            body.append(tr);
+          });
+
+          table.append(body);
+          wrap.append(table);
+          activity.append(wrap);
+        }
+      } catch (error) {
+        if (activity.isConnected) {
+          activity.textContent = "Activity unavailable: " + error.message;
+        }
+      }
+    }
+
+    function renderUsers() {
+      const query = $("userSearch").value.trim().toLowerCase();
+      const plan = $("userPlan").value;
+      const body = $("usersBody");
+      body.replaceChildren();
+
+      const users = state.users.filter(user => {
+        if (user.role === "ADMIN") return false;
+        if (plan !== "ALL" && user.plan !== plan) return false;
+
+        const haystack = (
+          user.id + " " + user.name + " " + user.email
+        ).toLowerCase();
+
+        return haystack.includes(query);
+      });
+
+      users.forEach(user => {
+        const tr = el("tr");
+        tr.append(
+          td(user.id),
+          td(user.name),
+          td(user.email)
+        );
+
+        const planCell = td();
+        planCell.replaceChildren(badge(
+          user.plan,
+          user.plan === "PREMIUM" ? "purple" : "blue"
+        ));
+        tr.append(planCell);
+
+        const statusCell = td();
+        statusCell.replaceChildren(badge(
+          user.is_active ? "Active" : "Blocked",
+          user.is_active ? "green" : "red"
+        ));
+        tr.append(statusCell, td(dateText(user.joined_at)));
+
+        const actionCell = td();
+        const actions = el("div", null, "actions");
+
+        actions.append(button("View Details", () => showUser(user)));
+
+        const premium = button("Premium", () => manageUser(
+          user, "upgrade"
+        ));
+        premium.disabled = user.plan === "PREMIUM";
+        actions.append(premium);
+
+        actions.append(button(
+          user.is_active ? "Block" : "Unblock",
+          () => manageUser(user, "toggle"),
+          "btn-danger"
+        ));
+
+        actionCell.append(actions);
+        tr.append(actionCell);
+        body.append(tr);
+      });
+
+      if (!users.length) emptyRow(body, 7, "No matching users");
+      $("usersCount").textContent =
+        "Showing " + users.length + " regular users from loaded records.";
+    }
+
+    function renderAdmins() {
+      const body = $("adminsBody");
+      body.replaceChildren();
+
+      const admins = state.users.filter(
+        user => user.role === "ADMIN"
+      );
+
+      admins.forEach(user => {
+        const tr = el("tr");
+        tr.append(
+          td(user.id),
+          td(user.name),
+          td(user.email)
+        );
+
+        const roleCell = td();
+        roleCell.replaceChildren(badge("ADMIN", "purple"));
+        tr.append(roleCell);
+
+        const statusCell = td();
+        statusCell.replaceChildren(badge(
+          user.is_active ? "Active" : "Blocked",
+          user.is_active ? "green" : "red"
+        ));
+        tr.append(statusCell);
+
+        const actions = td();
+        actions.append(button("View Details", () => showUser(user)));
+        tr.append(actions);
+        body.append(tr);
+      });
+
+      if (!admins.length) emptyRow(body, 6, "No administrators found");
+    }
+
+    function renderScans() {
+      const query = $("scanSearch").value.trim().toLowerCase();
+      const status = $("scanStatus").value;
+      const body = $("scansBody");
+      body.replaceChildren();
+
+      const scans = state.scans.filter(scan => {
+        const haystack = (
+          scan.id + " " + scan.url + " " +
+          (scan.user_email || scan.user_id || "")
+        ).toLowerCase();
+
+        return haystack.includes(query) &&
+          (status === "ALL" || scan.status === status);
+      });
+
+      scans.forEach(scan => {
+        const tr = el("tr");
+        tr.append(
+          td(scan.id),
+          td(scan.user_email || scan.user_id),
+          td(scan.url)
+        );
+
+        const statusCell = td();
+        statusCell.replaceChildren(badge(
+          scan.status,
+          scan.status === "COMPLETED" ? "green" : "blue"
+        ));
+
+        tr.append(
+          statusCell,
+          td(scan.score),
+          td(scan.risk),
+          td(dateText(scan.created_at))
+        );
+
+        const actions = td();
+        actions.append(button("Inspect", () => showScan(scan)));
+        tr.append(actions);
+        body.append(tr);
+      });
+
+      if (!scans.length) emptyRow(body, 8, "No matching scans");
+      $("scansCount").textContent =
+        "Showing " + scans.length + " of " +
+        state.scans.length + " loaded scan records.";
+    }
+
+    function renderLogs(bodyId, logs) {
+      const body = $(bodyId);
+      body.replaceChildren();
+
+      logs.forEach(log => {
+        const tr = el("tr");
+        tr.append(
+          td(log.id),
+          td(log.email || log.user_id || "Unknown"),
+          td(log.action),
+          td(log.detail),
+          td(dateText(log.created_at))
+        );
+        body.append(tr);
+      });
+
+      if (!logs.length) emptyRow(body, 5, "No recorded events");
+    }
+
+    function renderAll() {
+      renderUsers();
+      renderAdmins();
+      renderScans();
+
+      renderLogs("auditBody", state.logs);
+
+      renderLogs(
+        "loginsBody",
+        state.logs.filter(log =>
+          String(log.action).startsWith("LOGIN")
+        )
+      );
+    }
+
+    async function manageUser(user, action) {
+      if (user.role === "ADMIN") {
+        notice("Administrator accounts cannot be modified here.", true);
+        return;
+      }
+
+      const message = action === "upgrade"
+        ? "Upgrade " + user.email + " to PREMIUM?"
+        : (user.is_active ? "Block " : "Unblock ") + user.email + "?";
+
+      if (!confirm(message)) return;
+
+      const endpoint = action === "upgrade"
+        ? "/upgrade"
+        : "/toggle-status";
+
+      try {
+        const result = await request(
+          "/api/admin/users/" + user.id + endpoint,
+          { method: "POST" }
+        );
+
+        notice(result.message || "Account updated.");
+        await refresh();
+      } catch (error) {
+        notice(error.message, true);
+      }
+    }
+
+    async function checkHealth() {
+      $("healthStatus").textContent = "Checking...";
+
+      try {
+        const response = await fetch(API + "/api/health");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const data = await response.json();
+        $("healthStatus").textContent =
+          data.status === "ok" ? "● API Online" : "Unexpected response";
+      } catch {
+        $("healthStatus").textContent = "● API Unavailable";
+      }
+    }
+
+    async function refresh() {
+      const refreshBtn = $("refreshBtn");
+      refreshBtn.disabled = true;
+
+      try {
+        const results = await Promise.allSettled([
+          request("/api/admin/stats"),
+          request("/api/admin/users?limit=500"),
+          request("/api/admin/scans?limit=500"),
+          request("/api/admin/activity?limit=500")
+        ]);
+
+        const [stats, users, scans, logs] = results;
+
+        if (stats.status === "fulfilled") {
+          const s = stats.value;
+          $("statUsers").textContent = s.total_users;
+          $("statActive").textContent = s.active_users;
+          $("statScans").textContent = s.total_scans;
+          $("statCompleted").textContent = s.completed_scans;
+          $("statPremium").textContent = s.premium_users;
+          $("statLogins").textContent = s.logins_24h;
+          $("statFailed").textContent = s.failed_logins_24h;
+        }
+
+        if (users.status === "fulfilled") state.users = users.value;
+        if (scans.status === "fulfilled") state.scans = scans.value;
+        if (logs.status === "fulfilled") state.logs = logs.value;
+
+        renderAll();
+
+        const failed = results.filter(
+          item => item.status === "rejected"
+        );
+
+        if (failed.length) {
+          notice(
+            failed.length + " section(s) failed to load: " +
+            failed.map(item => item.reason.message).join("; "),
+            true
+          );
+        } else {
+          notice("Dashboard synchronized with backend successfully.");
+        }
+
+      } catch (error) {
+        notice(error.message, true);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    async function initialize() {
+      if (!token()) {
+        location.replace("login.html");
+        return;
+      }
+
+      try {
+        const user = await request("/api/auth/me");
+
+        if (user.role !== "ADMIN") {
+          $("loading").textContent =
+            "Access denied. Administrator permission required.";
+          return;
+        }
+
+        state.admin = user;
+
+        $("welcomeName").textContent = user.name || "Administrator";
+        $("adminIdentity").textContent = user.email || "Administrator";
+
+        $("loading").style.display = "none";
+        $("app").style.display = "grid";
+
+        await refresh();
+      } catch (error) {
+        $("loading").textContent =
+          "Unable to load Admin Panel: " + error.message;
+      }
+    }
+
+    document.querySelectorAll("[data-section]").forEach(node => {
+      node.addEventListener("click", () => {
+        navigate(node.dataset.section);
+      });
+    });
+
+    document.querySelectorAll("[data-go]").forEach(node => {
+      node.addEventListener("click", () => {
+        navigate(node.dataset.go);
+      });
+    });
+
+    $("userSearch").addEventListener("input", renderUsers);
+    $("userPlan").addEventListener("change", renderUsers);
+    $("scanSearch").addEventListener("input", renderScans);
+    $("scanStatus").addEventListener("change", renderScans);
+
+    $("refreshBtn").addEventListener("click", refresh);
+    $("checkHealth").addEventListener("click", checkHealth);
+    $("closeModal").addEventListener("click", closeModal);
+
+    $("detailOverlay").addEventListener("click", event => {
+      if (event.target === $("detailOverlay")) closeModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+
+    $("logoutBtn").addEventListener("click", () => {
+      clearSession();
+      location.replace("login.html");
+    });
+
+    initialize();
+  </script>
+</body>
+</html>

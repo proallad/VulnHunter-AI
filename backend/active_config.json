@@ -1,0 +1,75 @@
+
+{
+  "enabled": false,
+  "authorized": false,
+  "target_url": "https://your-authorized-test.example",
+  "checks": {
+    "xss": {
+      "endpoint": "/search",
+      "parameter": "q"
+    },
+    "sqli": {
+      "endpoint": "/item",
+      "parameter": "id",
+      "baseline": "1"
+    },
+    "nosqli": {
+      "endpoint": "/api/search",
+      "parameter": "query",
+      "baseline": "test"
+    },
+    "ssrf": {
+      "endpoint": "/fetch",
+      "parameter": "url",
+      "owned_callback_url": "https://your-owned-callback.example/check"
+    },
+    "lfi": {
+      "endpoint": "/download",
+      "parameter": "file",
+      "fixture_path": "../tg-fixture.txt",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    },
+    "rfi": {
+      "endpoint": "/include",
+      "parameter": "template",
+      "owned_fixture_url": "https://your-owned-fixture.example/test.txt",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    },
+    "path_traversal": {
+      "endpoint": "/download",
+      "parameter": "file",
+      "fixture_path": "../tg-fixture.txt",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    },
+    "idor": {
+      "endpoint": "/api/fixture/123",
+      "owner_token_env": "TG_OWNER_TOKEN",
+      "other_token_env": "TG_OTHER_TOKEN",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    },
+    "bola": {
+      "endpoint": "/api/fixture/123",
+      "owner_token_env": "TG_OWNER_TOKEN",
+      "other_token_env": "TG_OTHER_TOKEN",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    },
+    "jwt": {
+      "token_env": "TG_JWT_TEST_TOKEN"
+    },
+    "cors": {
+      "endpoint": "/api/fixture/123"
+    },
+    "dom_xss": {
+      "endpoint": "/search",
+      "parameter": "q"
+    },
+    "clickjacking": {
+      "endpoint": "/"
+    },
+    "business_logic": {
+      "endpoint": "/api/test-workflow",
+      "method": "GET",
+      "expected_marker": "TG_FIXTURE_REPLACE"
+    }
+  }
+}

@@ -1,0 +1,1812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanner | VulnHunter AI</title>
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,.05);
+}
+::-webkit-scrollbar-thumb {
+  background: #00d995;
+  border-radius: 8px;
+}
+
+.custom-report-box {
+  max-height: 500px;
+  overflow: auto;
+  padding-right: 10px;
+}
+
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.scroll-animate.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tilt-card {
+  transition: transform .15s ease, box-shadow .3s ease;
+  transform-style: preserve-3d;
+}
+
+.intel-card.clickable { cursor: pointer; }
+.intel-card.clickable:hover {
+  border-color: rgba(0,245,155,.5);
+  box-shadow: 0 10px 30px rgba(0,245,155,.12);
+}
+
+.loader {
+  width: 40px;
+  height: 40px;
+  margin: 20px auto;
+  border: 4px solid rgba(255,255,255,.1);
+  border-top-color: #00f59a;
+  border-radius: 50%;
+  animation: tg-spin 1s linear infinite;
+}
+
+@keyframes tg-spin {
+  to { transform: rotate(360deg); }
+}
+
+#bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ===== NETWORK INTELLIGENCE STYLES ===== */
+
+.tg-ni-section {
+  padding: 75px 20px;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(0,245,154,.09),
+      transparent 65%
+    ),
+    #07111d;
+  color: #edf7ff;
+}
+
+.tg-ni-container {
+  max-width: 1180px;
+  margin: auto;
+}
+
+.tg-ni-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.tg-ni-badge {
+  display: inline-block;
+  border: 1px solid rgba(0,245,154,.3);
+  background: rgba(0,245,154,.07);
+  color: #00f59a;
+  padding: 7px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.tg-ni-header h2 {
+  color: #fff;
+  margin: 14px 0 10px;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.tg-ni-header p {
+  max-width: 680px;
+  margin: auto;
+  color: #9db1c6;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.tg-ni-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.tg-ni-search {
+  flex: 1;
+  min-width: 200px;
+  background: #101f31;
+  border: 1px solid #2a4159;
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.tg-ni-search:focus {
+  outline: none;
+  border-color: #00cf90;
+}
+
+.tg-ni-count {
+  color: #9db1c6;
+  font-size: 13px;
+}
+
+.tg-ni-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(235px, 1fr));
+  gap: 17px;
+}
+
+.tg-ni-card {
+  display: flex;
+  flex-direction: column;
+  padding: 21px;
+  min-height: 215px;
+  background:
+    linear-gradient(145deg, #112236, #0b1929);
+  border: 1px solid #294058;
+  border-radius: 14px;
+  transition:
+    transform .2s ease,
+    border-color .2s ease;
+}
+
+.tg-ni-card:hover {
+  transform: translateY(-4px);
+  border-color: #00bd86;
+}
+
+.tg-ni-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.tg-ni-card h3 {
+  color: #f0f8ff;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.tg-ni-card p {
+  color: #9db1c6;
+  font-size: 12px;
+  line-height: 1.6;
+  flex: 1;
+  margin: 0 0 16px;
+}
+
+.tg-ni-link {
+  display: block;
+  background: #078768;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tg-ni-link:hover {
+  background: #0aaa82;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .tg-ni-section { padding: 45px 15px; }
+  .tg-ni-grid { grid-template-columns: 1fr; }
+  .tg-ni-card { min-height: 185px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== EXISTING HEADER ===== -->
+
+<header class="topbar">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+
+  <button class="menu-btn" onclick="toggleMenu()">
+    ☰
+  </button>
+
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html" class="active">Scanner</a>
+    <a href="#network-intelligence">Network Intel</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">
+      Log In
+    </a>
+    <a class="nav-cta" href="#scanSection">
+      Start Scan
+    </a>
+  </div>
+
+</header>
+
+<main>
+
+<!-- ===== WEBSITE SCANNER ===== -->
+
+<section class="page-head container" id="scannerTop">
+
+  <span
+    class="badge scroll-animate"
+    style="cursor:pointer"
+    onclick="scrollToScan()"
+  >
+    Website Scanner
+  </span>
+
+  <h1 class="scroll-animate">
+    Scan security headers and generate a professional risk report.
+  </h1>
+
+  <p class="scroll-animate">
+    Analyze missing security headers, HTTPS posture,
+    and browser-level protection settings.
+  </p>
+
+</section>
+
+<!-- ===== BASIC SCANNER ===== -->
+
+<section class="section dark-block" id="scanSection">
+
+  <div class="container scanner-layout">
+
+    <div class="scroll-animate">
+
+      <span
+        class="tag"
+        style="cursor:pointer"
+        onclick="scrollToScan()"
+      >
+        Start Assessment
+      </span>
+
+      <h2>Enter a website URL</h2>
+
+      <p>
+        Analyze missing security headers, HTTPS posture,
+        and browser-level protection settings.
+      </p>
+
+      <div class="scan-box">
+
+        <span class="url-icon">🔗</span>
+
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="https://example.com"
+        >
+
+        <button
+          id="runScanBtn"
+          class="btn btn-primary"
+        >
+          Run Scan
+        </button>
+
+      </div>
+
+      <div class="scanner-notes">
+        <span>CSP</span>
+        <span>HSTS</span>
+        <span>Clickjacking</span>
+        <span>Privacy Headers</span>
+        <span>MIME Sniffing</span>
+      </div>
+
+    </div>
+
+    <div
+      id="scanResult"
+      class="report-card scroll-animate"
+    >
+      <div class="report-empty">
+
+        <h3>Security report will appear here</h3>
+
+        <p>
+          Risk score, missing headers, severity,
+          and recommendations.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== ADVANCED RECON MODULES ===== -->
+
+<section class="section" style="padding-top:20px">
+
+  <div class="container">
+
+    <div class="section-title scroll-animate">
+      <span>Advanced Modules</span>
+      <h2>Deep Reconnaissance & Scanning</h2>
+    </div>
+
+    <div class="solution-grid">
+
+      <article
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="runAdvancedScan('host','Target Host Discovery')"
+      >
+        <div class="icon">🖥️</div>
+        <strong>Target Host Discovery</strong>
+        <p>
+          Resolve target host and inspect available DNS information.
+        </p>
+      </article>
+
+      <article
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="runAdvancedScan('arch','System Architecture')"
+      >
+        <div class="icon">🏗️</div>
+        <strong>System Architecture</strong>
+        <p>
+          Inspect available HTTP technology indicators.
+        </p>
+      </article>
+
+      <article
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="runAdvancedScan('port','Port Scan')"
+      >
+        <div class="icon">🔌</div>
+        <strong>Port Scan</strong>
+        <p>
+          Check selected TCP ports on an authorized target.
+        </p>
+      </article>
+
+      <article
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="runAdvancedScan('subdomain','Subdomain Live Check')"
+      >
+        <div class="icon">🌐</div>
+        <strong>Subdomain Live Check</strong>
+        <p>
+          Check DNS resolution for a limited set of subdomain names.
+        </p>
+      </article>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== SECURITY HEADER COVERAGE ===== -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-title scroll-animate">
+      <span>What We Check</span>
+      <h2>Security header coverage</h2>
+    </div>
+
+    <div class="intel-grid">
+
+      <div
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="scrollToScan()"
+      >
+        <strong>CSP</strong>
+        <p>
+          Controls allowed scripts and resources
+          to reduce XSS risk.
+        </p>
+      </div>
+
+      <div
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="scrollToScan()"
+      >
+        <strong>HSTS</strong>
+        <p>
+          Forces HTTPS communication and prevents downgrade attacks.
+        </p>
+      </div>
+
+      <div
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="scrollToScan()"
+      >
+        <strong>X-Frame-Options</strong>
+        <p>
+          Protects pages from clickjacking inside malicious frames.
+        </p>
+      </div>
+
+      <div
+        class="intel-card clickable scroll-animate tilt-card"
+        onclick="scrollToScan()"
+      >
+        <strong>X-Content-Type-Options</strong>
+        <p>
+          Prevents MIME sniffing with nosniff protection.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== NETWORK INTELLIGENCE ===== -->
+
+<section
+  class="tg-ni-section"
+  id="network-intelligence"
+  aria-labelledby="tg-ni-title"
+>
+
+  <div class="tg-ni-container">
+
+    <div class="tg-ni-header">
+
+      <span class="tg-ni-badge">
+        NETWORK INTELLIGENCE SUITE
+      </span>
+
+      <h2 id="tg-ni-title">
+        6 Network & DNS Intelligence Tools
+      </h2>
+
+      <p>
+        Investigate DNS infrastructure, domain records,
+        reverse DNS, DNSSEC records, encoded URLs,
+        and IP address properties.
+      </p>
+
+    </div>
+
+    <div class="tg-ni-toolbar">
+
+      <input
+        id="tg-ni-search"
+        class="tg-ni-search"
+        type="search"
+        placeholder="Search DNS, Reverse DNS, IP, URL..."
+        aria-label="Search network intelligence tools"
+      >
+
+      <span
+        id="tg-ni-count"
+        class="tg-ni-count"
+      >
+        6 tools
+      </span>
+
+    </div>
+
+    <div
+      id="tg-ni-grid"
+      class="tg-ni-grid"
+    ></div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- ===== EXISTING FOOTER ===== -->
+
+<footer class="footer">
+
+  <div>
+
+    <a class="brand footer-brand" href="index.html">
+
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+
+      <span>VulnHunter<span>AI</span></span>
+
+    </a>
+
+    <p>
+      Cyber threat intelligence, security awareness,
+      and website protection for the next generation.
+    </p>
+
+  </div>
+
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="#network-intelligence">Network Intelligence</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input placeholder="Enter your email">
+  </div>
+
+</footer>
+
+<!-- ===== EXISTING JAVASCRIPT ===== -->
+
+<script src="assets/script.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/auth-ui.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const API_BASE = "http://127.0.0.1:8001";
+
+  const $ = id => document.getElementById(id);
+
+  let currentReport = null;
+  let activeScan = false;
+
+  /* ===== HELPERS ===== */
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]
+    );
+  }
+
+  function safeText(value, fallback = "N/A") {
+    return value === undefined ||
+      value === null ||
+      value === ""
+      ? fallback
+      : String(value);
+  }
+
+  function getToken() {
+    return localStorage.getItem("tg_token");
+  }
+
+  function requireLogin() {
+    if (getToken()) return true;
+
+    alert("Please log in to run a scan.");
+    window.location.href = "login.html";
+    return false;
+  }
+
+  function normalizeUrl(value) {
+    const raw = String(value || "").trim();
+
+    if (!raw) {
+      throw new Error("Enter a website URL.");
+    }
+
+    const url = /^https?:\/\//i.test(raw)
+      ? raw
+      : "https://" + raw;
+
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error(
+        "Only HTTP/HTTPS URLs are supported."
+      );
+    }
+
+    if (parsed.username || parsed.password) {
+      throw new Error(
+        "URLs with credentials are not allowed."
+      );
+    }
+
+    return parsed.href;
+  }
+
+  function showMessage(
+    title,
+    message,
+    isError = false
+  ) {
+    $("scanResult").innerHTML = `
+      <div class="report-empty" role="status">
+        <h3 style="color:${isError ? "#ff718b" : "#00f59a"}">
+          ${escapeHTML(title)}
+        </h3>
+        <p>${escapeHTML(message)}</p>
+      </div>
+    `;
+  }
+
+  function setBasicBusy(busy) {
+    activeScan = busy;
+
+    const button = $("runScanBtn");
+
+    button.disabled = busy;
+    button.textContent = busy
+      ? "Scanning..."
+      : "Run Scan";
+  }
+
+  /* ===== REPORT HELPERS ===== */
+
+  function severityBadge(severity) {
+    const value = safeText(
+      severity,
+      "INFO"
+    ).toUpperCase();
+
+    const klass = [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM",
+      "LOW",
+      "INFO"
+    ].includes(value)
+      ? value.toLowerCase()
+      : "";
+
+    return `
+      <span class="status ${klass}">
+        ${escapeHTML(value)}
+      </span>
+    `;
+  }
+
+  function cvssInfo(finding) {
+    const raw =
+      finding.cvss_score ??
+      finding.cvss?.score ??
+      null;
+
+    const vector =
+      finding.cvss_vector ??
+      finding.cvss?.vector ??
+      null;
+
+    const version =
+      finding.cvss_version ??
+      finding.cvss?.version ??
+      null;
+
+    const score =
+      raw === null || raw === ""
+        ? null
+        : Number(raw);
+
+    if (
+      score === null ||
+      !Number.isFinite(score) ||
+      score < 0 ||
+      score > 10
+    ) {
+      return "CVSS: N/A — not assessed";
+    }
+
+    return `
+      CVSS ${escapeHTML(version || "")}:
+      <b>${score.toFixed(1)}/10</b>
+      ${vector ? escapeHTML(vector) : ""}
+    `;
+  }
+
+  function findingCard(finding) {
+    const confidence = Number(finding.confidence);
+
+    const confidenceText =
+      finding.confidence == null ||
+      !Number.isFinite(confidence)
+        ? "N/A"
+        : `${Math.round(
+            (
+              confidence <= 1
+                ? confidence * 100
+                : confidence
+            )
+          )}%`;
+
+    return `
+      <article style="
+        margin-bottom:12px;
+        padding:15px;
+        background:rgba(255,255,255,.03);
+        border:1px solid rgba(255,255,255,.1);
+        border-radius:8px;
+        overflow-wrap:anywhere
+      ">
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:12px;
+          flex-wrap:wrap
+        ">
+          <b>
+            ${escapeHTML(
+              finding.title || "Untitled finding"
+            )}
+          </b>
+
+          ${severityBadge(finding.severity)}
+        </div>
+
+        <p style="color:#9db4ca;font-size:13px">
+          Status:
+          ${escapeHTML(
+            safeText(finding.status, "OBSERVED")
+          )}
+
+          · Confidence:
+          ${escapeHTML(confidenceText)}
+        </p>
+
+        <p style="color:#cbd5e1;font-size:13px">
+          ${cvssInfo(finding)}
+        </p>
+
+        <p style="
+          color:#9db4ca;
+          white-space:pre-wrap;
+          overflow-wrap:anywhere
+        ">
+          ${escapeHTML(
+            safeText(
+              finding.evidence,
+              "Evidence not provided"
+            )
+          )}
+        </p>
+
+        <p style="
+          color:#00f59a;
+          white-space:pre-wrap;
+          overflow-wrap:anywhere
+        ">
+          Fix:
+          ${escapeHTML(
+            safeText(
+              finding.recommendation,
+              "Review finding manually"
+            )
+          )}
+        </p>
+
+      </article>
+    `;
+  }
+
+  /* ===== BASIC SCAN REPORT ===== */
+
+  function renderReport(scan) {
+    const status = safeText(
+      scan.status,
+      "UNKNOWN"
+    ).toUpperCase();
+
+    if (status === "FAILED") {
+      showMessage(
+        "Scan Failed",
+        scan.error_message ||
+          scan.error ||
+          "Backend did not complete the scan.",
+        true
+      );
+      return;
+    }
+
+    const findings = Array.isArray(scan.findings)
+      ? scan.findings
+      : [];
+
+    const score =
+      scan.score == null
+        ? null
+        : Number(scan.score);
+
+    const validScore =
+      score !== null &&
+      Number.isFinite(score) &&
+      score >= 0 &&
+      score <= 100;
+
+    const risk =
+      scan.risk_level ??
+      scan.risk ??
+      "Unknown";
+
+    const target =
+      scan.target_url ??
+      scan.url ??
+      $("urlInput").value;
+
+    currentReport = {
+      type: "basic",
+      target,
+      scan
+    };
+
+    $("scanResult").innerHTML = `
+      <div class="report-score">
+
+        <div>
+
+          <small style="color:var(--muted)">
+            Analyzed Target
+          </small>
+
+          <h3 style="word-break:break-all">
+            ${escapeHTML(target)}
+          </h3>
+
+          <p style="color:var(--muted)">
+            Status: ${escapeHTML(status)}
+            · Header risk: ${escapeHTML(risk)}
+          </p>
+
+          <small style="color:#9db4ca">
+            Limited header assessment;
+            not a comprehensive vulnerability rating.
+          </small>
+
+        </div>
+
+        <div style="text-align:center">
+
+          <div class="ring">
+            ${validScore ? score + "%" : "N/A"}
+          </div>
+
+          <small>Header score</small>
+
+        </div>
+
+      </div>
+
+      <div class="findings" style="margin-top:20px">
+
+        ${
+          findings.length
+            ? findings.map(findingCard).join("")
+            : `
+              <p style="color:#9db4ca">
+                No findings reported by completed checks.
+                This does not prove the target is secure.
+              </p>
+            `
+        }
+
+      </div>
+
+      <button
+        id="printBasicBtn"
+        class="btn btn-ghost"
+        style="margin-top:15px"
+      >
+        Print / Save PDF
+      </button>
+
+      <div style="
+        margin-top:35px;
+        border-top:1px solid rgba(255,255,255,.15);
+        padding-top:25px
+      ">
+
+        <h3 style="color:#ffd166">
+          ⭐ Premium Deep Scan
+        </h3>
+
+        <p style="color:var(--muted);font-size:14px">
+          Additional automated checks and AI-assisted
+          interpretation. Results may require manual
+          verification. Scan only authorized targets.
+        </p>
+
+        <button
+          id="deepScanBtn"
+          class="btn"
+          style="
+            width:100%;
+            color:white;
+            background:linear-gradient(
+              90deg,#ff8a00,#e52e71
+            )
+          "
+        >
+          Run Deep Scan (AI)
+        </button>
+
+        <div
+          id="aiReportBox"
+          style="margin-top:20px"
+        ></div>
+
+      </div>
+    `;
+
+    $("printBasicBtn").addEventListener(
+      "click",
+      printReport
+    );
+
+    $("deepScanBtn").addEventListener(
+      "click",
+      () => runDeepScan(scan.id)
+    );
+  }
+
+  /* ===== WAIT FOR BACKEND SCAN ===== */
+
+  async function waitForScan(scanId) {
+    for (
+      let attempt = 0;
+      attempt < 30;
+      attempt++
+    ) {
+      const scan = await apiGetScan(scanId);
+
+      if (
+        ["COMPLETED", "FAILED"].includes(
+          String(scan.status).toUpperCase()
+        )
+      ) {
+        return scan;
+      }
+
+      showMessage(
+        "Scan in progress",
+        `Backend status: ${
+          safeText(scan.status, "QUEUED")
+        }`
+      );
+
+      await new Promise(resolve =>
+        setTimeout(resolve, 2000)
+      );
+    }
+
+    throw new Error(
+      "Scan is still processing after 60 seconds. " +
+      "Check Dashboard for its final status."
+    );
+  }
+
+  /* ===== RUN BASIC SCAN ===== */
+
+  async function runBasicScan() {
+    if (activeScan || !requireLogin()) return;
+
+    let url;
+
+    try {
+      url = normalizeUrl($("urlInput").value);
+    } catch (error) {
+      showMessage(
+        "Invalid URL",
+        error.message,
+        true
+      );
+      return;
+    }
+
+    setBasicBusy(true);
+
+    showMessage(
+      "Starting scan",
+      `Submitting ${url} to the backend...`
+    );
+
+    try {
+      const created = await apiCreateScan(url);
+
+      if (created.scan_id == null) {
+        throw new Error(
+          "Backend did not return a scan ID."
+        );
+      }
+
+      const result = await waitForScan(
+        created.scan_id
+      );
+
+      renderReport(result);
+
+    } catch (error) {
+      showMessage(
+        "Scan error",
+        error.message,
+        true
+      );
+
+    } finally {
+      setBasicBusy(false);
+    }
+  }
+
+  /* ===== BACKEND FETCH HELPER ===== */
+
+  async function fetchJson(url, options) {
+    const response = await fetch(url, options);
+
+    const data = await response.json().catch(
+      () => ({})
+    );
+
+    if (!response.ok) {
+      throw new Error(
+        typeof data.detail === "string"
+          ? data.detail
+          : `Request failed (HTTP ${response.status})`
+      );
+    }
+
+    return data;
+  }
+
+  /* ===== ADVANCED RECON ===== */
+
+  async function runAdvancedScan(type, title) {
+    if (!requireLogin()) return;
+
+    let url;
+
+    try {
+      url = normalizeUrl($("urlInput").value);
+    } catch (error) {
+      showMessage(
+        "Invalid URL",
+        error.message,
+        true
+      );
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      return;
+    }
+
+    window.scrollToScan();
+
+    showMessage(
+      `Running ${title}`,
+      "Waiting for the actual backend response."
+    );
+
+    try {
+      const data = await fetchJson(
+        `${API_BASE}/api/recon/scan`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${getToken()}`
+          },
+          body: JSON.stringify({url, type})
+        }
+      );
+
+      showAdvancedResult(
+        title,
+        url,
+        data.data
+      );
+
+    } catch (error) {
+      showMessage(
+        `${title} failed`,
+        error.message,
+        true
+      );
+    }
+  }
+
+  /* ===== ADVANCED RECON RESULTS ===== */
+
+  function showAdvancedResult(title, url, items) {
+    if (!Array.isArray(items)) {
+      showMessage(
+        "Unexpected response",
+        "Backend did not return a list of recon results.",
+        true
+      );
+      return;
+    }
+
+    currentReport = {
+      type: "recon",
+      title,
+      target: url,
+      items
+    };
+
+    const rows = items.map(item => `
+      <div style="
+        padding:12px;
+        border-bottom:1px solid #334155;
+        overflow-wrap:anywhere
+      ">
+        <b>
+          ${escapeHTML(safeText(item.label))}
+        </b>:
+
+        ${escapeHTML(safeText(item.value))}
+
+        ${
+          item.severity
+            ? severityBadge(item.severity)
+            : ""
+        }
+      </div>
+    `).join("");
+
+    $("scanResult").innerHTML = `
+      <div style="padding:20px">
+
+        <h3 style="color:#00f59a">
+          ${escapeHTML(title)} — Results
+        </h3>
+
+        <p style="
+          color:#9db4ca;
+          overflow-wrap:anywhere
+        ">
+          ${escapeHTML(url)}
+        </p>
+
+        <p style="
+          color:#9db4ca;
+          font-size:13px
+        ">
+          Observations are not automatically
+          confirmed vulnerabilities.
+        </p>
+
+        <div style="
+          max-height:400px;
+          overflow:auto;
+          border:1px solid #334155;
+          border-radius:10px
+        ">
+          ${rows || "<p>No observations returned.</p>"}
+        </div>
+
+        <button
+          id="printReconBtn"
+          class="btn btn-primary"
+          style="margin-top:20px"
+        >
+          Print / Save PDF
+        </button>
+
+      </div>
+    `;
+
+    $("printReconBtn").addEventListener(
+      "click",
+      printReport
+    );
+  }
+
+  /* ===== PREMIUM AI DEEP SCAN ===== */
+
+  async function runDeepScan(scanId) {
+    if (!requireLogin()) return;
+
+    const button = $("deepScanBtn");
+    const box = $("aiReportBox");
+
+    button.disabled = true;
+    button.textContent = "Deep scan running...";
+
+    box.innerHTML = `
+      <div class="report-empty">
+        <div class="loader"></div>
+        <p>
+          Waiting for security assessment
+          and AI report...
+        </p>
+      </div>
+    `;
+
+    try {
+      const data = await fetchJson(
+        `${API_BASE}/api/scans/${
+          encodeURIComponent(scanId)
+        }/deep-scan-ai`,
+        {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${getToken()}`
+          }
+        }
+      );
+
+      const report = safeText(
+        data.ai_report,
+        "Backend returned no AI report."
+      );
+
+      const technicalReport = safeText(
+        data.technical_report,
+        ""
+      );
+
+      const findings = Array.isArray(data.findings)
+        ? data.findings
+        : [];
+
+      currentReport = {
+        type: "deep",
+        target:
+          currentReport?.target ??
+          $("urlInput").value,
+        report,
+        technicalReport,
+        findings
+      };
+
+      box.innerHTML = `
+        <div style="
+          background:#0f172a;
+          padding:20px;
+          border-radius:12px;
+          border:1px solid #334155
+        ">
+
+          <h4 style="color:#00f59a">
+            Security Assessment Findings & AI Analysis
+          </h4>
+
+          <p style="
+            color:#9db4ca;
+            font-size:13px
+          ">
+            AI interpretation is not proof of exploitation.
+            Review technical evidence before confirming.
+          </p>
+
+          ${findings.map(findingCard).join("")}
+
+          <h4>AI Report</h4>
+
+          <pre
+            class="custom-report-box"
+            style="
+              white-space:pre-wrap;
+              overflow-wrap:anywhere;
+              color:#cbd5e1;
+              font:14px/1.8 Segoe UI,Arial,sans-serif
+            "
+          >${escapeHTML(report)}</pre>
+
+          ${
+            technicalReport
+              ? `
+                <h4>Technical Evidence Report</h4>
+
+                <pre
+                  class="custom-report-box"
+                  style="
+                    white-space:pre-wrap;
+                    overflow-wrap:anywhere;
+                    color:#cbd5e1
+                  "
+                >${escapeHTML(technicalReport)}</pre>
+              `
+              : ""
+          }
+
+          <button
+            id="printDeepBtn"
+            class="btn btn-primary"
+          >
+            Print / Save PDF
+          </button>
+
+        </div>
+      `;
+
+      $("printDeepBtn").addEventListener(
+        "click",
+        printReport
+      );
+
+    } catch (error) {
+      box.innerHTML = `
+        <p style="color:#ff718b">
+          ${escapeHTML(error.message)}
+        </p>
+      `;
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "Run Deep Scan (AI)";
+    }
+  }
+
+  /* ===== PRINT REPORT ===== */
+
+  function printReport() {
+    if (!currentReport) return;
+
+    const report = currentReport;
+    let content = "";
+
+    if (report.type === "basic") {
+      content = `
+        <p>
+          Header score:
+          ${escapeHTML(report.scan.score ?? "N/A")}
+        </p>
+
+        ${(report.scan.findings || [])
+          .map(findingCard)
+          .join("")}
+      `;
+
+    } else if (report.type === "recon") {
+      content = `
+        <h2>${escapeHTML(report.title)}</h2>
+
+        ${report.items.map(item => `
+          <p>
+            <b>${escapeHTML(item.label)}</b>:
+            ${escapeHTML(item.value)}
+          </p>
+        `).join("")}
+      `;
+
+    } else {
+      content = `
+        <h2>Security Assessment & AI Analysis</h2>
+
+        ${report.findings.map(findingCard).join("")}
+
+        <pre style="white-space:pre-wrap">
+          ${escapeHTML(report.report)}
+        </pre>
+
+        ${
+          report.technicalReport
+            ? `
+              <h2>Technical Evidence</h2>
+
+              <pre style="white-space:pre-wrap">
+                ${escapeHTML(report.technicalReport)}
+              </pre>
+            `
+            : ""
+        }
+      `;
+    }
+
+    const win = window.open(
+      "",
+      "_blank",
+      "width=900,height=800"
+    );
+
+    if (!win) {
+      alert(
+        "Allow pop-ups to print this report."
+      );
+      return;
+    }
+
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <title>VulnHunter AI Report</title>
+
+        <style>
+          body {
+            font-family:Arial,sans-serif;
+            padding:35px;
+            color:#111;
+            line-height:1.6;
+          }
+
+          article {
+            break-inside:avoid;
+          }
+
+          pre {
+            white-space:pre-wrap;
+          }
+
+          button {
+            display:none;
+          }
+        </style>
+      </head>
+
+      <body>
+        <h1>
+          VulnHunter AI — Security Assessment
+        </h1>
+
+        <p>
+          Target:
+          ${escapeHTML(report.target)}
+        </p>
+
+        <p>
+          Generated:
+          ${escapeHTML(new Date().toISOString())}
+        </p>
+
+        <p>
+          Results reflect backend observations.
+          Unverified findings require manual review.
+        </p>
+
+        <hr>
+
+        ${content}
+
+      </body>
+      </html>
+    `);
+
+    win.document.close();
+    win.focus();
+
+    setTimeout(
+      () => win.print(),
+      350
+    );
+  }
+
+  /* ===== EXISTING GLOBAL FUNCTIONS ===== */
+
+  window.scrollToScan = function () {
+    $("scanSection").scrollIntoView({
+      behavior: "smooth"
+    });
+
+    setTimeout(
+      () => $("urlInput").focus(),
+      400
+    );
+  };
+
+  window.runAdvancedScan = runAdvancedScan;
+  window.printPDF = printReport;
+  window.printAdvancedPDF = printReport;
+
+  /* ===== NETWORK INTELLIGENCE CATALOG ===== */
+
+  const networkTools = [
+    [
+      "DNS Report",
+      "🌐",
+      "dns",
+      "Inspect DNS records and mail configuration."
+    ],
+    [
+      "DNS Record Lookup",
+      "🧾",
+      "dns-record",
+      "Query individual DNS record types."
+    ],
+    [
+      "Reverse DNS Lookup",
+      "🔁",
+      "reverse-dns",
+      "Find PTR records for public IP addresses."
+    ],
+    [
+      "DNSSEC Record Inspection",
+      "🛡️",
+      "dnssec",
+      "Inspect DS and DNSKEY records."
+    ],
+    [
+      "URL Decode",
+      "🔗",
+      "url-decode",
+      "Decode percent-encoded URL text."
+    ],
+    [
+      "IP Information",
+      "💻",
+      "ip-info",
+      "Inspect IPv4 and IPv6 address properties."
+    ]
+  ];
+
+  function renderNetworkTools() {
+    const grid = $("tg-ni-grid");
+
+    const searchValue = $("tg-ni-search")
+      .value.trim().toLowerCase();
+
+    const visible = networkTools.filter(tool =>
+      tool[0].toLowerCase().includes(searchValue) ||
+      tool[3].toLowerCase().includes(searchValue)
+    );
+
+    grid.replaceChildren();
+
+    for (
+      const [name, icon, route, description]
+      of visible
+    ) {
+      const card = document.createElement("article");
+      card.className = "tg-ni-card";
+
+      const iconNode = document.createElement("div");
+      iconNode.className = "tg-ni-icon";
+      iconNode.textContent = icon;
+
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = description;
+
+      const link = document.createElement("a");
+      link.className = "tg-ni-link";
+      link.textContent = "Open Tool";
+
+      const params = new URLSearchParams({
+        tool: route,
+        name
+      });
+
+      const scannerInput = $("urlInput").value.trim();
+
+      if (scannerInput) {
+        try {
+          const parsed = new URL(
+            normalizeUrl(scannerInput)
+          );
+
+          params.set(
+            "target",
+            parsed.hostname
+          );
+
+        } catch {
+          // Invalid scanner input is not forwarded.
+        }
+      }
+
+      link.href =
+        "network-intelligence.html?" +
+        params.toString();
+
+      card.append(
+        iconNode,
+        heading,
+        paragraph,
+        link
+      );
+
+      grid.appendChild(card);
+    }
+
+    $("tg-ni-count").textContent =
+      `${visible.length} of ${networkTools.length} tools`;
+  }
+
+  /* ===== PAGE INITIALIZATION ===== */
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+      $("runScanBtn").addEventListener(
+        "click",
+        runBasicScan
+      );
+
+      $("urlInput").addEventListener(
+        "keydown",
+        event => {
+          if (event.key === "Enter") {
+            runBasicScan();
+          }
+        }
+      );
+
+      $("tg-ni-search").addEventListener(
+        "input",
+        renderNetworkTools
+      );
+
+      renderNetworkTools();
+
+      /* ===== BACKGROUND GLOW ===== */
+
+      const glow = document.createElement("div");
+      glow.id = "bg-glow";
+      document.body.appendChild(glow);
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const hue =
+            (180 + window.scrollY * .05) % 360;
+
+          glow.style.background = `
+            radial-gradient(
+              circle at 50% 0%,
+              hsla(${hue},100%,50%,.15),
+              transparent 60%
+            )
+          `;
+        },
+        {passive:true}
+      );
+
+      document.addEventListener(
+        "mousemove",
+        event => {
+          glow.style.backgroundImage = `
+            radial-gradient(
+              circle at ${
+                (event.clientX / innerWidth) * 100
+              }% ${
+                (event.clientY / innerHeight) * 100
+              }%,
+              rgba(36,216,255,.08),
+              transparent 40%
+            )
+          `;
+        },
+        {passive:true}
+      );
+
+      /* ===== SCROLL ANIMATION ===== */
+
+      const animated =
+        document.querySelectorAll(
+          ".scroll-animate"
+        );
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          entries => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add(
+                  "animate-in"
+                );
+
+                observer.unobserve(
+                  entry.target
+                );
+              }
+            }
+          },
+          {
+            threshold: .1,
+            rootMargin: "0px 0px -50px 0px"
+          }
+        );
+
+        animated.forEach(
+          el => observer.observe(el)
+        );
+
+      } else {
+        animated.forEach(
+          el => el.classList.add("animate-in")
+        );
+      }
+
+      /* ===== CARD TILT EFFECT ===== */
+
+      document.querySelectorAll(".tilt-card")
+        .forEach(card => {
+
+          card.addEventListener(
+            "mousemove",
+            event => {
+              const rect =
+                card.getBoundingClientRect();
+
+              const x =
+                event.clientX - rect.left;
+
+              const y =
+                event.clientY - rect.top;
+
+              card.style.transform = `
+                perspective(1000px)
+                rotateX(${
+                  (y - rect.height / 2) / 15
+                }deg)
+                rotateY(${
+                  (rect.width / 2 - x) / 15
+                }deg)
+                scale3d(1.02,1.02,1.02)
+              `;
+            }
+          );
+
+          card.addEventListener(
+            "mouseleave",
+            () => {
+              card.style.transform = "";
+            }
+          );
+
+        });
+
+    }
+  );
+
+})();
+</script>
+
+</body>
+</html>

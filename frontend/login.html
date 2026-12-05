@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Login | VulnHunter AI</title>
+
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+
+  <!-- Website Header -->
+  <header class="topbar">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path
+            d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"
+          />
+          <path
+            d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"
+          />
+        </svg>
+      </span>
+
+      <span>
+        VulnHunter<span>AI</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-btn"
+      type="button"
+      onclick="toggleMenu()"
+      aria-label="Toggle navigation"
+    >
+      ☰
+    </button>
+
+    <nav class="nav" id="mainNav">
+      <a href="platform.html">Platform</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="threat-intelligence.html">Threat Intel</a>
+      <a href="lab.html">Security Lab</a>
+      <a href="academy.html">Academy</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="login-link" href="login.html">
+        Log In
+      </a>
+
+      <a class="nav-cta" href="scanner.html">
+        Start Scan
+      </a>
+    </div>
+
+  </header>
+
+  <!-- Login Section -->
+  <main class="auth-wrap">
+
+    <div class="auth-card">
+
+      <span class="badge">
+        Secure Access
+      </span>
+
+      <h1>Log in to VulnHunter AI</h1>
+
+      <p style="color:var(--muted)">
+        Access your dashboard, scan history,
+        and administrator features when authorized.
+      </p>
+
+      <form class="auth-form" id="loginForm">
+
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="submit"
+          id="loginBtn"
+          class="btn btn-primary"
+        >
+          Log In
+        </button>
+
+        <p
+          id="loginMessage"
+          role="alert"
+          aria-live="polite"
+          style="display:none;color:#ff7788"
+        ></p>
+
+        <a
+          href="register.html"
+          style="color:var(--green)"
+        >
+          Create a new account
+        </a>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <!-- Existing Website Scripts -->
+  <script src="assets/script.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/auth-ui.js"></script>
+
+  <script>
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+        "use strict";
+
+        const form = document.getElementById("loginForm");
+        const button = document.getElementById("loginBtn");
+        const emailInput = document.getElementById("loginEmail");
+        const passwordInput = document.getElementById("loginPassword");
+        const message = document.getElementById("loginMessage");
+
+        function showError(text) {
+          message.textContent = text;
+          message.style.display = "block";
+        }
+
+        function clearError() {
+          message.textContent = "";
+          message.style.display = "none";
+        }
+
+        async function doLogin(event) {
+          event.preventDefault();
+
+          if (button.disabled) return;
+
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+
+          if (!email || !password) {
+            showError("Please enter your email and password.");
+            return;
+          }
+
+          clearError();
+
+          button.disabled = true;
+          button.textContent = "Logging in...";
+
+          try {
+            // Existing API helper saves tg_token and tg_user.
+            const loginResult = await apiLogin(
+              email,
+              password
+            );
+
+            // Prefer the user returned by login API.
+            let user = loginResult && loginResult.user;
+
+            // Fall back to the user stored by apiLogin.
+            if (!user) {
+              user = window.ThreatGuardAuth.getStoredUser();
+            }
+
+            // Verify the role against the backend, rather
+            // than trusting localStorage alone.
+            const token = localStorage.getItem("tg_token");
+
+            if (!token) {
+              throw new Error(
+                "Login token was not saved. Check assets/api.js."
+              );
+            }
+
+            const response = await fetch(
+              "http://127.0.0.1:8001/api/auth/me",
+              {
+                headers: {
+                  Authorization: "Bearer " + token
+                }
+              }
+            );
+
+            if (!response.ok) {
+              throw new Error(
+                "Unable to verify your account."
+              );
+            }
+
+            user = await response.json();
+
+            // Refresh stored user with verified server data.
+            localStorage.setItem(
+              "tg_user",
+              JSON.stringify(user)
+            );
+
+            // Clear password from the form.
+            passwordInput.value = "";
+
+            // ADMIN -> admin.html
+            // USER  -> dashboard.html
+            const destination =
+              window.ThreatGuardAuth.getLandingPage(user);
+
+            window.location.replace(destination);
+
+          } catch (error) {
+            showError(
+              "Login failed: " +
+              (error.message || "Please try again.")
+            );
+
+            button.disabled = false;
+            button.textContent = "Log In";
+          }
+        }
+
+        form.addEventListener("submit", doLogin);
+      }
+    );
+  </script>
+
+</body>
+</html>

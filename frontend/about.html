@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | VulnHunter AI</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ========== Enhanced About Page ========== */
+    :root {
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --sky: #38bdf8;
+      --card: rgba(15, 23, 42, 0.72);
+      --border: rgba(148, 163, 184, 0.12);
+    }
+
+    /* Smooth base */
+    .about-page * { box-sizing: border-box; }
+
+    /* ----- Hero ----- */
+    .about-hero {
+      text-align: center;
+      padding: 5.5rem 1.5rem 3.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(34, 211, 238, 0.22), transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 60%, rgba(167, 139, 250, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .about-hero .badge {
+      display: inline-block;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(34,211,238,0.15), rgba(167,139,250,0.15));
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(34,211,238,0); }
+    }
+    .about-hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 780px;
+      margin: 0 auto 1rem;
+      background: linear-gradient(135deg, #f8fafc 0%, #94a3b8 50%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-hero p.lead {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* ----- Reveal on scroll ----- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ----- Mission / Vision ----- */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 3.2rem;
+    }
+    @media (max-width: 768px) { .mv-grid { grid-template-columns: 1fr; } }
+
+    .mv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: default;
+    }
+    .mv-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 1.1rem 1.1rem 0 0;
+      transition: height 0.35s ease;
+    }
+    .mv-card.mission::before { background: linear-gradient(90deg, var(--cyan), var(--sky)); }
+    .mv-card.vision::before  { background: linear-gradient(90deg, var(--violet), var(--pink)); }
+
+    /* Fill-up glow on hover */
+    .mv-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      border-radius: 1.1rem;
+    }
+    .mv-card.mission::after {
+      background: radial-gradient(circle at 30% 20%, rgba(34,211,238,0.18), transparent 60%);
+    }
+    .mv-card.vision::after {
+      background: radial-gradient(circle at 70% 20%, rgba(167,139,250,0.18), transparent 60%);
+    }
+    .mv-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: transparent;
+    }
+    .mv-card.mission:hover {
+      box-shadow: 0 12px 40px rgba(34, 211, 238, 0.2), 0 0 0 1px rgba(34,211,238,0.3);
+    }
+    .mv-card.vision:hover {
+      box-shadow: 0 12px 40px rgba(167, 139, 250, 0.22), 0 0 0 1px rgba(167,139,250,0.35);
+    }
+    .mv-card:hover::before { height: 4px; }
+    .mv-card:hover::after { opacity: 1; }
+
+    .mv-card h3 {
+      font-size: 1.15rem;
+      margin: 0 0 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+    .mv-card.mission:hover h3 { color: var(--cyan); }
+    .mv-card.vision:hover h3  { color: var(--violet); }
+    .mv-card p { color: #94a3b8; margin: 0; line-height: 1.6; font-size: 0.95rem; }
+
+    /* ----- Section titles ----- */
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .section-title h2 {
+      font-size: 1.6rem;
+      margin: 0 0 0.45rem;
+      background: linear-gradient(90deg, #e2e8f0, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-title p {
+      color: #64748b;
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    /* ----- Audience cards ----- */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .audience-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.4rem 1.15rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
+                  border-color 0.35s, box-shadow 0.35s;
+      cursor: default;
+    }
+    .audience-card .fill {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0%;
+      transition: height 0.45s cubic-bezier(0.22,1,0.36,1);
+      z-index: 0;
+      border-radius: 0 0 1rem 1rem;
+    }
+    .audience-card:nth-child(1) .fill { background: linear-gradient(to top, rgba(34,211,238,0.15), transparent); }
+    .audience-card:nth-child(2) .fill { background: linear-gradient(to top, rgba(56,189,248,0.15), transparent); }
+    .audience-card:nth-child(3) .fill { background: linear-gradient(to top, rgba(167,139,250,0.18), transparent); }
+    .audience-card:nth-child(4) .fill { background: linear-gradient(to top, rgba(251,191,36,0.15), transparent); }
+    .audience-card:nth-child(5) .fill { background: linear-gradient(to top, rgba(52,211,153,0.15), transparent); }
+
+    .audience-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      border-color: rgba(255,255,255,0.12);
+    }
+    .audience-card:hover .fill { height: 100%; }
+    .audience-card:nth-child(1):hover { box-shadow: 0 14px 35px rgba(34,211,238,0.2); }
+    .audience-card:nth-child(2):hover { box-shadow: 0 14px 35px rgba(56,189,248,0.2); }
+    .audience-card:nth-child(3):hover { box-shadow: 0 14px 35px rgba(167,139,250,0.22); }
+    .audience-card:nth-child(4):hover { box-shadow: 0 14px 35px rgba(251,191,36,0.18); }
+    .audience-card:nth-child(5):hover { box-shadow: 0 14px 35px rgba(52,211,153,0.2); }
+
+    .audience-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.9rem;
+      font-size: 1.45rem;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), background 0.3s;
+    }
+    .audience-card:nth-child(1) .audience-icon { background: rgba(34,211,238,0.12); color: var(--cyan); }
+    .audience-card:nth-child(2) .audience-icon { background: rgba(56,189,248,0.12); color: var(--sky); }
+    .audience-card:nth-child(3) .audience-icon { background: rgba(167,139,250,0.14); color: var(--violet); }
+    .audience-card:nth-child(4) .audience-icon { background: rgba(251,191,36,0.12); color: var(--amber); }
+    .audience-card:nth-child(5) .audience-icon { background: rgba(52,211,153,0.12); color: var(--emerald); }
+
+    .audience-card:hover .audience-icon {
+      transform: scale(1.15) rotate(-6deg);
+    }
+    .audience-card h4, .audience-card p { position: relative; z-index: 1; }
+    .audience-card h4 { margin: 0 0 0.35rem; font-size: 0.95rem; transition: color 0.3s; }
+    .audience-card:hover h4 { color: #f1f5f9; }
+    .audience-card p { margin: 0; color: #64748b; font-size: 0.82rem; line-height: 1.45; }
+
+    /* ----- Feature cards ----- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 3.5rem;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1.1rem;
+      padding: 1.45rem;
+      display: flex;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1),
+                  border-color 0.35s, box-shadow 0.35s;
+      cursor: default;
+    }
+    /* Animated border gradient on hover */
+    .feature-card .border-glow {
+      position: absolute;
+      inset: -1px;
+      border-radius: 1.1rem;
+      padding: 1px;
+      background: linear-gradient(135deg, transparent, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.4s, background 0.4s;
+      pointer-events: none;
+    }
+    .feature-card:hover .border-glow {
+      opacity: 1;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink));
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+    .feature-icon {
+      flex-shrink: 0;
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(167,139,250,0.12));
+      color: var(--cyan);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), background 0.3s;
+    }
+    .feature-card:hover .feature-icon {
+      transform: scale(1.12) rotate(8deg);
+      background: linear-gradient(135deg, rgba(34,211,238,0.25), rgba(167,139,250,0.25));
+    }
+    .feature-card h4 { margin: 0 0 0.3rem; font-size: 0.95rem; transition: color 0.3s; }
+    .feature-card:hover h4 { color: #f1f5f9; }
+    .feature-card p { margin: 0; color: #94a3b8; font-size: 0.85rem; line-height: 1.5; }
+
+    /* ----- Roadmap ----- */
+    .roadmap {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto 3rem;
+      padding-left: 2rem;
+    }
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--cyan), var(--violet), var(--pink), transparent);
+      border-radius: 2px;
+    }
+    .phase {
+      position: relative;
+      padding: 0 0 1.65rem 1.75rem;
+    }
+    .phase:last-child { padding-bottom: 0; }
+    .phase::before {
+      content: "";
+      position: absolute;
+      left: -2rem;
+      top: 0.4rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .phase.done::before {
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+    .phase.active::before {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+      animation: pulseDot 2s infinite;
+    }
+    .phase.next::before {
+      background: #64748b;
+      box-shadow: 0 0 0 4px rgba(100, 116, 139, 0.2);
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(251,191,36,0.3); }
+      50% { box-shadow: 0 0 0 9px rgba(251,191,36,0.08); }
+    }
+    .phase:hover::before { transform: scale(1.25); }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1.15rem 1.35rem;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .phase-card:hover {
+      transform: translateX(6px);
+      border-color: rgba(34, 211, 238, 0.25);
+      box-shadow: -4px 0 20px rgba(34, 211, 238, 0.08);
+    }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+    .phase-header h3 { margin: 0; font-size: 1rem; }
+    .phase-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-done   { background: rgba(52,211,153,0.15); color: var(--emerald); }
+    .tag-active { background: rgba(251,191,36,0.15); color: var(--amber); }
+    .tag-next   { background: rgba(148,163,184,0.12); color: #94a3b8; }
+    .phase-card p { margin: 0; color: #94a3b8; font-size: 0.88rem; line-height: 1.5; }
+
+    /* ----- CTA ----- */
+    .about-cta {
+      text-align: center;
+      padding: 2.6rem 1.5rem;
+      background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(167,139,250,0.1), rgba(244,114,182,0.06));
+      border: 1px solid var(--border);
+      border-radius: 1.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(34,211,238,0.12), transparent 55%);
+      pointer-events: none;
+    }
+    .about-cta h2 { margin: 0 0 0.55rem; font-size: 1.4rem; position: relative; }
+    .about-cta p { color: #94a3b8; margin: 0 0 1.4rem; font-size: 0.95rem; position: relative; }
+    .cta-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #22d3ee, #818cf8);
+      color: #0f172a; font-weight: 700; font-size: 0.9rem;
+      border-radius: 0.65rem; text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.35);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center;
+      padding: 0.75rem 1.5rem;
+      border: 1px solid var(--border);
+      color: #e2e8f0; font-weight: 500; font-size: 0.9rem;
+      border-radius: 0.65rem; text-decoration: none;
+      transition: border-color 0.25s, background 0.25s, transform 0.25s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(167, 139, 250, 0.45);
+      background: rgba(167, 139, 250, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .section { padding: 2.4rem 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="mainNav">
+    <a href="platform.html">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html" class="active">About</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+<main class="about-page">
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <span class="badge">About VulnHunter AI</span>
+    <h1>Making cybersecurity accessible, practical, and educational.</h1>
+    <p class="lead">
+      VulnHunter AI is an automated, AI-driven platform that turns complex web security reconnaissance into clear insights — built for students, developers, universities, training centers, and small businesses.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Mission & Vision -->
+      <div class="mv-grid">
+        <div class="mv-card mission reveal">
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Mission
+          </h3>
+          <p>Help users detect and understand web security risks through automated scanning, safe simulation, AI-powered recommendations, and structured learning — without requiring expensive enterprise tools.</p>
+        </div>
+        <div class="mv-card vision reveal reveal-delay-1">
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            Vision
+          </h3>
+          <p>Become the most student-friendly and SME-focused cyber threat intelligence and security awareness platform — where anyone can learn, practice, and protect in one place.</p>
+        </div>
+      </div>
+
+      <!-- Who It's For -->
+      <div class="section-title reveal">
+        <h2>Who We Built This For</h2>
+        <p>Clear value for every type of user who needs practical security capability.</p>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card reveal reveal-delay-1">
+          <div class="fill"></div>
+          <div class="audience-icon">🎓</div>
+          <h4>Students & Beginners</h4>
+          <p>Safe hands-on lab + clear explanations of real vulnerabilities.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-2">
+          <div class="fill"></div>
+          <div class="audience-icon">💻</div>
+          <h4>Developers</h4>
+          <p>Quick security posture checks and actionable remediation guidance.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-3">
+          <div class="fill"></div>
+          <div class="audience-icon">🎯</div>
+          <h4>Bug Bounty Hunters</h4>
+          <p>Fast recon: ports, subdomains, tech stack, and risk signals.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-4">
+          <div class="fill"></div>
+          <div class="audience-icon">🏢</div>
+          <h4>Small Businesses</h4>
+          <p>Affordable continuous monitoring and professional VAPT-style reports.</p>
+        </div>
+        <div class="audience-card reveal reveal-delay-5">
+          <div class="fill"></div>
+          <div class="audience-icon">🏫</div>
+          <h4>Universities & Training</h4>
+          <p>Ready-made curriculum support and interactive security academy.</p>
+        </div>
+      </div>
+
+      <!-- Automation Features -->
+      <div class="section-title reveal">
+        <h2>What the Platform Automates</h2>
+        <p>Everything is designed to reduce manual effort while staying strictly non-destructive and policy-compliant.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="border-glow"></div>
+          <div class="feature-icon">🔍</div>
+          <div>
+            <h4>Automated Web Recon</h4>
+            <p>Headers, SSL/TLS, tech fingerprinting, live host checks, and Security Posture Score mapped to OWASP Top 10.</p>
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="border-glow"></div>
+          <div class="feature-icon">📡</div>
+          <div>
+            <h4>Deep Discovery Modules</h4>
+            <p>Async port scanning, subdomain enumeration, and high-risk exposure flagging (admin, api, staging, etc.).</p>
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="border-glow"></div>
+          <div class="feature-icon">🧠</div>
+          <div>
+            <h4>AI Security Expert</h4>
+            <p>Guardrailed LLM that only explains confirmed evidence — turns findings into business impact + remediation steps and PDF reports.</p>
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="border-glow"></div>
+          <div class="feature-icon">🛡️</div>
+          <div>
+            <h4>Built-in Safety Layer</h4>
+            <p>SSRF blocking, rate limiting, explicit authorization checkbox, and passive-first scanning so the platform itself stays secure and legal.</p>
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="border-glow"></div>
+          <div class="feature-icon">📊</div>
+          <div>
+            <h4>Live Dashboard</h4>
+            <p>Risk distribution charts, threat activity trends, metric cards, and full scan history in one place.</p>
+          </div>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="border-glow"></div>
+          <div class="feature-icon">🧪</div>
+          <div>
+            <h4>Interactive Security Lab</h4>
+            <p>20+ vulnerabilities (SQLi, XSS, CSRF, IDOR, SSRF…) with definitions, safe walkthroughs, and fixes — TryHackMe style.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="section-title reveal">
+        <h2>Development Roadmap</h2>
+        <p>Transparent plan from idea to production-ready platform.</p>
+      </div>
+      <div class="roadmap">
+        <div class="phase done reveal">
+          <div class="phase-card">
+            <div class="phase-header">
+              <h3>Phase 1 — Frontend & User Flow</h3>
+              <span class="phase-tag tag-done">Completed</span>
+            </div>
+            <p>Core pages, navigation, authentication UI, scanner interface, dashboard layout, Security Lab structure, and responsive design system.</p>
+          </div>
+        </div>
+        <div class="phase active reveal reveal-delay-1">
+          <div class="phase-card">
+            <div class="phase-header">
+              <h3>Phase 2 — Backend, Database & Scanner API</h3>
+              <span class="phase-tag tag-active">In Progress</span>
+            </div>
+            <p>FastAPI backend, modular analyzers (headers, ports, subdomains), JWT + RBAC, SQLite storage, SSRF protection, and rate limiting.</p>
+          </div>
+        </div>
+        <div class="phase next reveal reveal-delay-2">
+          <div class="phase-card">
+            <div class="phase-header">
+              <h3>Phase 3 — Dataset Preparation & ML / AI Layer</h3>
+              <span class="phase-tag tag-next">Next</span>
+            </div>
+            <p>Evidence packaging, OpenRouter / local LLM integration with strict guardrails, report generation pipeline, and early anomaly detection experiments.</p>
+          </div>
+        </div>
+        <div class="phase next reveal reveal-delay-3">
+          <div class="phase-card">
+            <div class="phase-header">
+              <h3>Phase 4 — Deployment, Testing & Documentation</h3>
+              <span class="phase-tag tag-next">Planned</span>
+            </div>
+            <p>Dockerization, cloud deployment (Vercel + Render/Railway), PostgreSQL migration, end-to-end testing, user docs, and public release.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="about-cta reveal">
+        <h2>Ready to see it in action?</h2>
+        <p>Run a free scan or explore the Security Lab — no enterprise budget required.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="scanner.html">Start a Free Scan →</a>
+          <a class="btn-ghost" href="lab.html">Explore Security Lab</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+      <span>VulnHunter<span>AI</span></span>
+    </a>
+    <p>Cyber threat intelligence, security awareness, and website protection for the next generation.</p>
+  </div>
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input placeholder="Enter your email">
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Optional: slight mouse-follow glow on feature cards
+  document.querySelectorAll('.feature-card, .mv-card, .audience-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', x + '%');
+      card.style.setProperty('--my', y + '%');
+    });
+  });
+</script>
+</body>
+</html>

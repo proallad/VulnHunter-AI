@@ -1,0 +1,2012 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Platform | VulnHunter AI</title>
+<meta name="description" content="Explore VulnHunter AI's cybersecurity platform, website security scanning, threat intelligence, ethical hacking simulations, and practical cybersecurity learning.">
+
+<link rel="stylesheet" href="assets/style.css">
+
+<style>
+/* =====================================================
+   VulnHunter AI — PREMIUM PLATFORM EXPERIENCE
+===================================================== */
+
+:root {
+  --accent: #00f5d4;
+  --accent-rgb: 0,245,212;
+  --accent2: #42a5ff;
+  --bg: #030912;
+  --surface: #081522;
+  --surface2: #0b1c2d;
+  --border: rgba(143,190,220,.15);
+  --text: #edf7ff;
+  --muted: #91a9bd;
+  --yellow: #ffe600;
+  --radius: 16px;
+  --glow: 0 0 30px rgba(var(--accent-rgb),.12);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.tg-platform {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.tg-platform::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(var(--accent-rgb),.09), transparent 35%),
+    radial-gradient(ellipse at 90% 22%, rgba(50,120,255,.08), transparent 30%),
+    linear-gradient(180deg,#030912,#050d17 45%,#030912);
+}
+
+.tg-platform .container {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.tg-platform section {
+  position: relative;
+}
+
+.tg-platform .section {
+  padding: 100px 0;
+}
+
+.tg-platform .section-head {
+  max-width: 720px;
+  margin: 0 auto 46px;
+  text-align: center;
+}
+
+.tg-platform .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(var(--accent-rgb),.35);
+  border-radius: 50px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb),.06);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.tg-platform .eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.tg-platform h1,
+.tg-platform h2,
+.tg-platform h3,
+.tg-platform h4 {
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.tg-platform h1 {
+  font-size: clamp(36px,5.3vw,66px);
+  letter-spacing: -2.6px;
+  margin: 22px 0;
+}
+
+.tg-platform h2 {
+  font-size: clamp(27px,3.5vw,42px);
+  letter-spacing: -1.3px;
+  margin: 18px 0;
+}
+
+.tg-platform p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.tg-platform .gradient-text {
+  background: linear-gradient(100deg,var(--accent),var(--accent2),#a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tg-platform .yellow-mark {
+  display: inline-block;
+  width: 34px;
+  height: 5px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--yellow);
+  box-shadow: 0 0 18px rgba(255,230,0,.25);
+  transition: width .3s, transform .3s, box-shadow .3s;
+}
+
+.tg-platform .yellow-mark:hover,
+.tg-platform .yellow-mark:focus-visible {
+  width: 64px;
+  transform: scaleY(1.5);
+  box-shadow: 0 0 25px rgba(255,230,0,.6);
+  outline: none;
+}
+
+.tg-platform .yellow-mark.active {
+  width: 64px;
+  box-shadow: 0 0 25px rgba(255,230,0,.6);
+}
+
+.tg-platform .btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  transition: .25s ease;
+}
+
+.tg-platform .btn-primary {
+  background: var(--accent);
+  color: #00130f;
+  border-color: var(--accent);
+}
+
+.tg-platform .btn-secondary {
+  background: rgba(255,255,255,.025);
+}
+
+.tg-platform .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow);
+  border-color: var(--accent);
+}
+
+.tg-platform .glass-card {
+  background: linear-gradient(145deg,rgba(13,31,49,.96),rgba(5,15,26,.98));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 35px rgba(0,0,0,.15);
+  transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+
+.tg-platform .glass-card:hover {
+  border-color: rgba(var(--accent-rgb),.45);
+  box-shadow: 0 15px 45px rgba(0,0,0,.28),var(--glow);
+  transform: translateY(-5px);
+}
+
+/* HERO */
+
+.tg-platform .hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  padding: 95px 0 85px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-platform .hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.tg-platform .hero-copy {
+  max-width: 650px;
+}
+
+.tg-platform .hero-copy > p {
+  max-width: 580px;
+  font-size: 15px;
+}
+
+.tg-platform .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 28px 0;
+}
+
+.tg-platform .hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 17px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tg-platform .hero-points span::before {
+  content: "✓";
+  color: var(--accent);
+  margin-right: 7px;
+}
+
+.tg-platform .hero-visual {
+  min-height: 390px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.tg-platform .orbit {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border: 1px solid rgba(var(--accent-rgb),.18);
+  border-radius: 50%;
+  animation: tg-rotate 30s linear infinite;
+}
+
+.tg-platform .orbit::before,
+.tg-platform .orbit::after {
+  content: "";
+  position: absolute;
+  inset: 25px;
+  border: 1px dashed rgba(var(--accent-rgb),.2);
+  border-radius: 50%;
+}
+
+.tg-platform .orbit::after {
+  inset: 55px;
+  border-style: solid;
+}
+
+.tg-platform .core-shield {
+  width: 140px;
+  height: 160px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: 56px;
+  clip-path: polygon(50% 0,92% 17%,85% 65%,50% 100%,15% 65%,8% 17%);
+  background: linear-gradient(145deg,rgba(var(--accent-rgb),.22),rgba(20,60,100,.35));
+  border: 1px solid var(--accent);
+  filter: drop-shadow(0 0 22px rgba(var(--accent-rgb),.3));
+  animation: tg-float 4s ease-in-out infinite;
+}
+
+.tg-platform .orbit-label {
+  position: absolute;
+  padding: 13px 16px;
+  min-width: 145px;
+  background: rgba(7,20,33,.94);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 11px;
+  box-shadow: var(--glow);
+}
+
+.tg-platform .orbit-label strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.tg-platform .orbit-label span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.tg-platform .orbit-label.one { top: 30px; left: 0; }
+.tg-platform .orbit-label.two { top: 75px; right: 0; }
+.tg-platform .orbit-label.three { bottom: 55px; left: 0; }
+.tg-platform .orbit-label.four { bottom: 20px; right: 0; }
+
+/* PURPOSE */
+
+.tg-platform .purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.tg-platform .purpose-card {
+  padding: 28px;
+}
+
+.tg-platform .icon-box {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb),.09);
+  border: 1px solid rgba(var(--accent-rgb),.22);
+  font-size: 20px;
+  margin-bottom: 22px;
+}
+
+.tg-platform .purpose-card h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.tg-platform .purpose-card p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* MODULES */
+
+.tg-platform .module-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.tg-platform .module-card {
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tg-platform .module-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -55px;
+  bottom: -55px;
+  background: var(--accent);
+  filter: blur(70px);
+  opacity: .1;
+  pointer-events: none;
+}
+
+.tg-platform .module-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tg-platform .module-number {
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.tg-platform .module-tag {
+  font-size: 10px;
+  color: var(--muted);
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.tg-platform .module-card h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.tg-platform .module-card p {
+  font-size: 12px;
+}
+
+.tg-platform .tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 18px 0;
+}
+
+.tg-platform .tag-list span {
+  font-size: 10px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: #b6d1e5;
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border);
+}
+
+.tg-platform .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 10px;
+}
+
+/* LEARNING PATH */
+
+.tg-platform .path-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.tg-platform .path-card {
+  padding: 22px;
+}
+
+.tg-platform .path-card .step {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.tg-platform .path-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.tg-platform .path-card p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* SECURITY CONCEPTS */
+
+.tg-platform .concept-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+}
+
+.tg-platform .concept-card {
+  padding: 21px;
+}
+
+.tg-platform .concept-card h3 {
+  font-size: 14px;
+  margin: 14px 0 9px;
+}
+
+.tg-platform .concept-card p {
+  font-size: 11px;
+  margin: 0;
+}
+
+/* HANDS-ON LAB */
+
+.tg-platform .lab-section {
+  background: linear-gradient(180deg,transparent,rgba(var(--accent-rgb),.035),transparent);
+}
+
+.tg-platform .lab-intro {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.tg-platform .lab-intro p {
+  font-size: 14px;
+}
+
+.tg-platform .lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.tg-platform .lab-card {
+  padding: 26px;
+  cursor: pointer;
+}
+
+.tg-platform .lab-card h3 {
+  font-size: 17px;
+  margin: 15px 0 10px;
+}
+
+.tg-platform .lab-card p {
+  font-size: 12px;
+}
+
+.tg-platform .lab-card .lab-details {
+  display: none;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.tg-platform .lab-card.expanded .lab-details {
+  display: block;
+  animation: tg-fade .3s ease;
+}
+
+.tg-platform .lab-details ul {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.tg-platform .lab-toggle {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+/* DETAIL EXPLORER */
+
+.tg-platform .explorer {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.tg-platform .explorer-nav {
+  padding: 15px;
+  position: sticky;
+  top: 100px;
+}
+
+.tg-platform .explorer-nav button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  padding: 13px;
+  margin-bottom: 7px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  transition: .2s;
+}
+
+.tg-platform .explorer-nav button:hover,
+.tg-platform .explorer-nav button.active {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb),.07);
+  border-color: rgba(var(--accent-rgb),.2);
+}
+
+.tg-platform .explorer-content {
+  padding: 30px;
+  min-height: 380px;
+}
+
+.tg-platform .explorer-content h3 {
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.tg-platform .explorer-content p {
+  font-size: 13px;
+}
+
+.tg-platform .detail-points {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.tg-platform .detail-point {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.02);
+}
+
+.tg-platform .detail-point strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.tg-platform .detail-point span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* SIMULATION */
+
+.tg-platform .simulation {
+  padding: 30px;
+  border: 1px solid rgba(var(--accent-rgb),.25);
+  border-radius: 18px;
+  background: linear-gradient(145deg,rgba(var(--accent-rgb),.055),rgba(8,20,33,.95));
+}
+
+.tg-platform .simulation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+
+.tg-platform .terminal {
+  background: #02070b;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: Consolas,monospace;
+}
+
+.tg-platform .terminal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tg-platform .terminal-head i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #526577;
+}
+
+.tg-platform .terminal-body {
+  min-height: 190px;
+  padding: 18px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.tg-platform .simulation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tg-platform .sim-output {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+/* CTA */
+
+.tg-platform .final-cta {
+  text-align: center;
+  padding: 65px 30px;
+  border: 1px solid rgba(var(--accent-rgb),.25);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at top,rgba(var(--accent-rgb),.1),transparent 60%),
+    var(--surface);
+}
+
+.tg-platform .final-cta p {
+  max-width: 650px;
+  margin: 0 auto 25px;
+}
+
+/* THEME PICKER */
+
+.tg-platform .theme-picker {
+  position: fixed;
+  z-index: 999;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(5,14,23,.95);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 35px rgba(0,0,0,.35);
+  backdrop-filter: blur(15px);
+}
+
+.tg-platform .theme-picker-title {
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.tg-platform .theme-options {
+  display: flex;
+  gap: 9px;
+}
+
+.tg-platform .theme-swatch {
+  width: 25px;
+  height: 25px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: var(--swatch);
+  transition: .2s;
+}
+
+.tg-platform .theme-swatch.active {
+  outline: 2px solid white;
+  outline-offset: 3px;
+  transform: scale(1.08);
+}
+
+/* SCROLL REVEAL */
+
+.tg-platform .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.tg-platform .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes tg-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tg-float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes tg-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .tg-platform .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .tg-platform .hero-copy {
+    text-align: center;
+    margin: auto;
+  }
+
+  .tg-platform .hero-copy > p {
+    margin-inline: auto;
+  }
+
+  .tg-platform .hero-actions,
+  .tg-platform .hero-points {
+    justify-content: center;
+  }
+
+  .tg-platform .hero-visual {
+    min-height: 350px;
+  }
+
+  .tg-platform .module-grid,
+  .tg-platform .lab-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .tg-platform .concept-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .tg-platform .path-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .tg-platform .section {
+    padding: 70px 0;
+  }
+
+  .tg-platform .container {
+    width: min(100% - 28px,1160px);
+  }
+
+  .tg-platform .purpose-grid,
+  .tg-platform .module-grid,
+  .tg-platform .lab-grid,
+  .tg-platform .lab-intro,
+  .tg-platform .simulation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-platform .explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-platform .explorer-nav {
+    position: static;
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+  }
+
+  .tg-platform .explorer-nav button {
+    min-width: 145px;
+    margin: 0;
+  }
+
+  .tg-platform .explorer-content {
+    padding: 22px;
+  }
+
+  .tg-platform .detail-points {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-platform .hero {
+    padding: 70px 0 55px;
+    min-height: auto;
+  }
+
+  .tg-platform .hero-visual {
+    transform: scale(.85);
+    margin: -20px 0;
+  }
+
+  .tg-platform .orbit-label {
+    min-width: 125px;
+    padding: 10px;
+  }
+
+  .tg-platform .path-grid,
+  .tg-platform .concept-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tg-platform .theme-picker {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tg-platform .path-grid,
+  .tg-platform .concept-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-platform .hero-visual {
+    transform: scale(.72);
+    margin: -45px 0;
+  }
+
+  .tg-platform h1 {
+    letter-spacing: -1.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-platform *,
+  .tg-platform *::before,
+  .tg-platform *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Keep your existing shared navigation -->
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+        <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+      </svg>
+    </span>
+    <span>VulnHunter<span>AI</span></span>
+  </a>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+
+  <nav class="nav" id="mainNav">
+    <a href="platform.html" class="active">Platform</a>
+    <a href="scanner.html">Scanner</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="academy.html">Academy</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a class="login-link" href="login.html">Log In</a>
+    <a class="nav-cta" href="scanner.html">Start Scan</a>
+  </div>
+</header>
+
+<main class="tg-platform">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-copy reveal">
+      <span class="eyebrow">The ThreatGuard ecosystem</span>
+
+      <h1>
+        One platform.<br>
+        <span class="gradient-text">Complete web security.</span>
+      </h1>
+
+      <p>
+        VulnHunter AI brings website security analysis, cyber threat
+        intelligence, hands-on security simulations, and practical
+        cybersecurity learning together in one unified platform.
+      </p>
+
+      <div class="hero-actions">
+        <a href="scanner.html" class="btn btn-primary">
+          Explore Security Scanner →
+        </a>
+        <a href="lab.html" class="btn btn-secondary">
+          Enter Security Lab
+        </a>
+      </div>
+
+      <div class="hero-points">
+        <span>Website Security Analysis</span>
+        <span>Practical Cyber Learning</span>
+        <span>Actionable Guidance</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="orbit"></div>
+      <div class="core-shield">⬡</div>
+
+      <div class="orbit-label one">
+        <strong>◈ Security Scanner</strong>
+        <span>Analyze website defenses</span>
+      </div>
+
+      <div class="orbit-label two">
+        <strong>◈ Threat Intelligence</strong>
+        <span>Understand cyber threats</span>
+      </div>
+
+      <div class="orbit-label three">
+        <strong>◈ Security Academy</strong>
+        <span>Learn through practice</span>
+      </div>
+
+      <div class="orbit-label four">
+        <strong>◈ AI Security Guidance</strong>
+        <span>Turn findings into action</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PURPOSE -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Why VulnHunter AI</span>
+      <h2>Security should be more than detecting problems.</h2>
+      <p>
+        Our goal is to help users identify security weaknesses,
+        understand real-world threats, learn how vulnerabilities work,
+        and discover practical ways to improve website protection.
+      </p>
+    </div>
+
+    <div class="purpose-grid">
+
+      <article class="glass-card purpose-card reveal">
+        <div class="icon-box">⌕</div>
+        <h3>Identify Security Risks</h3>
+        <p>
+          Analyze website security headers, HTTPS configuration,
+          exposed services, and important protection mechanisms.
+          Understand where a website's defenses need improvement.
+        </p>
+        <button class="yellow-mark" aria-label="Highlight security analysis"></button>
+      </article>
+
+      <article class="glass-card purpose-card reveal">
+        <div class="icon-box">◈</div>
+        <h3>Understand Threats</h3>
+        <p>
+          Explore common web attacks, their technical behavior,
+          potential business impact, and the security principles
+          that help prevent them.
+        </p>
+        <button class="yellow-mark" aria-label="Highlight threat education"></button>
+      </article>
+
+      <article class="glass-card purpose-card reveal">
+        <div class="icon-box">⌘</div>
+        <h3>Learn to Defend</h3>
+        <p>
+          Practice cybersecurity concepts in controlled training
+          environments and build the confidence to improve
+          real-world security.
+        </p>
+        <button class="yellow-mark" aria-label="Highlight defensive learning"></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM MODULES -->
+<section class="section" id="modules">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Platform modules</span>
+      <h2>Everything connected in one ecosystem.</h2>
+      <p>
+        Each module serves a different part of the cybersecurity journey,
+        from discovering weaknesses to building practical defense skills.
+      </p>
+    </div>
+
+    <div class="module-grid">
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">01 / ANALYZE</span>
+          <span class="module-tag">Scanner</span>
+        </div>
+        <h3>Website Security Scanner</h3>
+        <p>
+          Evaluate website security configurations and identify
+          missing security headers, HTTPS issues, and common
+          browser-level protection weaknesses.
+        </p>
+        <div class="tag-list">
+          <span>HTTPS</span><span>CSP</span><span>HSTS</span><span>Security Score</span>
+        </div>
+        <a href="scanner.html" class="text-link">Explore Scanner →</a>
+      </article>
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">02 / DISCOVER</span>
+          <span class="module-tag">Intelligence</span>
+        </div>
+        <h3>Cyber Threat Intelligence</h3>
+        <p>
+          Learn about common web vulnerabilities, attack techniques,
+          threat behavior, business impact, and recommended
+          prevention strategies.
+        </p>
+        <div class="tag-list">
+          <span>SQL Injection</span><span>XSS</span><span>OWASP</span><span>Risk Analysis</span>
+        </div>
+        <a href="threat-intelligence.html" class="text-link">Explore Threat Intel →</a>
+      </article>
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">03 / PRACTICE</span>
+          <span class="module-tag">Security Lab</span>
+        </div>
+        <h3>Interactive Security Lab</h3>
+        <p>
+          Practice vulnerability concepts through controlled,
+          educational simulations designed to demonstrate
+          security weaknesses and defensive techniques.
+        </p>
+        <div class="tag-list">
+          <span>Simulations</span><span>Web Security</span><span>Safe Learning</span>
+        </div>
+        <a href="lab.html" class="text-link">Enter Security Lab →</a>
+      </article>
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">04 / LEARN</span>
+          <span class="module-tag">Academy</span>
+        </div>
+        <h3>Cybersecurity Academy</h3>
+        <p>
+          Build practical cybersecurity knowledge through
+          structured lessons, guided exercises, and
+          defensive security practices.
+        </p>
+        <div class="tag-list">
+          <span>Learning Modules</span><span>Progress</span><span>Beginner Friendly</span>
+        </div>
+        <a href="academy.html" class="text-link">Start Learning →</a>
+      </article>
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">05 / MONITOR</span>
+          <span class="module-tag">Dashboard</span>
+        </div>
+        <h3>Security Dashboard</h3>
+        <p>
+          Review scan history, security scores, findings,
+          risk distributions, and learning progress
+          from one central dashboard.
+        </p>
+        <div class="tag-list">
+          <span>Scan History</span><span>Risk Overview</span><span>Analytics</span>
+        </div>
+        <a href="dashboard.html" class="text-link">View Dashboard →</a>
+      </article>
+
+      <article class="glass-card module-card reveal">
+        <div class="module-top">
+          <span class="module-number">06 / IMPROVE</span>
+          <span class="module-tag">AI Guidance</span>
+        </div>
+        <h3>AI-Assisted Security Guidance</h3>
+        <p>
+          Convert technical findings into understandable
+          explanations, recommended remediation steps,
+          and relevant learning resources.
+        </p>
+        <div class="tag-list">
+          <span>Risk Explanation</span><span>Recommendations</span><span>Learning Guidance</span>
+        </div>
+        <a href="scanner.html" class="text-link">Explore Guidance →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING PATH -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From security analysis to stronger defenses.</h2>
+      <p>
+        VulnHunter AI connects security assessment with
+        understandable findings and practical learning.
+      </p>
+    </div>
+
+    <div class="path-grid">
+
+      <article class="glass-card path-card reveal">
+        <div class="step">01 / ANALYZE</div>
+        <h3>Analyze</h3>
+        <p>
+          Submit a website URL and inspect its security headers,
+          HTTPS configuration, and exposed security indicators.
+        </p>
+        <button class="yellow-mark" aria-label="Analyze step"></button>
+      </article>
+
+      <article class="glass-card path-card reveal">
+        <div class="step">02 / IDENTIFY</div>
+        <h3>Identify</h3>
+        <p>
+          Review missing security controls, findings,
+          and potential risk indicators.
+        </p>
+        <button class="yellow-mark" aria-label="Identify step"></button>
+      </article>
+
+      <article class="glass-card path-card reveal">
+        <div class="step">03 / UNDERSTAND</div>
+        <h3>Understand</h3>
+        <p>
+          Explore vulnerability explanations, technical
+          context, and business impact.
+        </p>
+        <button class="yellow-mark" aria-label="Understand step"></button>
+      </article>
+
+      <article class="glass-card path-card reveal">
+        <div class="step">04 / IMPROVE</div>
+        <h3>Improve</h3>
+        <p>
+          Apply recommended fixes and strengthen
+          your security knowledge.
+        </p>
+        <button class="yellow-mark" aria-label="Improve step"></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY CONCEPTS -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Security coverage</span>
+      <h2>Built around essential web security concepts.</h2>
+      <p>
+        Understand the technologies, vulnerabilities,
+        and defensive practices used to protect modern websites.
+      </p>
+    </div>
+
+    <div class="concept-grid">
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">🔒</div>
+        <h3>HTTPS & TLS</h3>
+        <p>Understand encrypted connections, certificates, and secure transport configuration.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">◈</div>
+        <h3>Security Headers</h3>
+        <p>Explore CSP, HSTS, frame protection, and browser security policies.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">⌘</div>
+        <h3>Web Vulnerabilities</h3>
+        <p>Learn about injection, XSS, access control, and common application weaknesses.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">◉</div>
+        <h3>Risk Awareness</h3>
+        <p>Understand technical severity, business impact, and security prioritization.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">⚙</div>
+        <h3>Secure Configuration</h3>
+        <p>Learn defensive configuration and secure deployment practices.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">⌁</div>
+        <h3>Threat Detection</h3>
+        <p>Explore suspicious behavior, attack patterns, and detection logic.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">▣</div>
+        <h3>Practical Learning</h3>
+        <p>Reinforce security concepts through guided lessons and simulations.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+      <article class="glass-card concept-card reveal">
+        <div class="icon-box">✦</div>
+        <h3>Actionable Guidance</h3>
+        <p>Translate findings into understandable remediation steps.</p>
+        <button class="yellow-mark"></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- HANDS-ON PRACTICE -->
+<section class="section lab-section" id="hands-on">
+  <div class="container">
+
+    <div class="lab-intro reveal">
+      <div>
+        <span class="eyebrow">Hands-on practice</span>
+        <h2>Learn by doing.<br><span class="gradient-text">Think like a defender.</span></h2>
+      </div>
+
+      <p>
+        Instead of only reading a textbook, learners interact with
+        simulated servers, fictional company networks, and intentionally
+        vulnerable training applications. Every exercise is designed
+        for controlled, educational practice with a focus on
+        understanding weaknesses and improving defenses.
+      </p>
+    </div>
+
+    <div class="lab-grid">
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🔴</div>
+        <span class="module-number">RED TEAM</span>
+        <h3>Offensive Security Testing</h3>
+        <p>
+          Learn how ethical security testers identify weaknesses
+          in authorized training environments.
+        </p>
+
+        <div class="tag-list">
+          <span>Reconnaissance</span><span>Web Testing</span><span>Exploitation Concepts</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Identify vulnerable input handling in a lab application.</li>
+            <li>Understand SQL injection and XSS using safe examples.</li>
+            <li>Review authentication and access-control weaknesses.</li>
+            <li>Document findings and explain their impact.</li>
+            <li>Recommend appropriate remediation.</li>
+          </ul>
+          <p><strong>Outcome:</strong> Learn to think like an ethical tester while respecting authorization boundaries.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🔵</div>
+        <span class="module-number">BLUE TEAM</span>
+        <h3>Defensive Monitoring</h3>
+        <p>
+          Practice detecting suspicious activity, investigating
+          logs, and responding to simulated security incidents.
+        </p>
+
+        <div class="tag-list">
+          <span>Log Analysis</span><span>Detection</span><span>Incident Response</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Read simulated web server and authentication logs.</li>
+            <li>Identify unusual login attempts and request patterns.</li>
+            <li>Investigate suspicious events using a timeline.</li>
+            <li>Classify alerts and prioritize security incidents.</li>
+            <li>Recommend containment and recovery actions.</li>
+          </ul>
+          <p><strong>Outcome:</strong> Build practical skills in monitoring, investigation, and defensive response.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🧬</div>
+        <span class="module-number">MALWARE ANALYSIS</span>
+        <h3>Safe Malware Behavior Lab</h3>
+        <p>
+          Understand malware behavior through harmless,
+          simulated samples and isolated analysis exercises.
+        </p>
+
+        <div class="tag-list">
+          <span>Sandbox Concepts</span><span>Indicators</span><span>Behavior Analysis</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Inspect harmless sample files and simulated behaviors.</li>
+            <li>Understand file hashes and indicators of compromise.</li>
+            <li>Review simulated process and network activity.</li>
+            <li>Recognize suspicious persistence patterns.</li>
+            <li>Practice writing a basic analysis report.</li>
+          </ul>
+          <p><strong>Safety:</strong> This educational module uses benign simulations, not live malware execution.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🌐</div>
+        <span class="module-number">NETWORK DEFENSE</span>
+        <h3>Fictional Company Network</h3>
+        <p>
+          Explore a simulated business network and learn
+          how systems communicate and defend themselves.
+        </p>
+
+        <div class="tag-list">
+          <span>Network Maps</span><span>Segmentation</span><span>Firewall Concepts</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Explore fictional hosts and network diagrams.</li>
+            <li>Understand ports, protocols, and service exposure.</li>
+            <li>Review simulated firewall rules.</li>
+            <li>Identify unnecessary network access.</li>
+            <li>Improve segmentation and access policies.</li>
+          </ul>
+          <p><strong>Outcome:</strong> Understand how network architecture supports defense.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🛡️</div>
+        <span class="module-number">INCIDENT RESPONSE</span>
+        <h3>Security Incident Simulation</h3>
+        <p>
+          Respond to a fictional security incident
+          from initial alert through recovery.
+        </p>
+
+        <div class="tag-list">
+          <span>Investigation</span><span>Containment</span><span>Recovery</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Review an incident alert and available evidence.</li>
+            <li>Build an event timeline.</li>
+            <li>Identify affected simulated systems.</li>
+            <li>Choose containment and recovery actions.</li>
+            <li>Prepare lessons learned and recommendations.</li>
+          </ul>
+          <p><strong>Outcome:</strong> Understand the incident response lifecycle.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+      <article class="glass-card lab-card reveal" tabindex="0">
+        <div class="icon-box">🔎</div>
+        <span class="module-number">DIGITAL FORENSICS</span>
+        <h3>Digital Evidence Investigation</h3>
+        <p>
+          Learn how analysts examine simulated evidence
+          and reconstruct security events.
+        </p>
+
+        <div class="tag-list">
+          <span>Evidence</span><span>Timelines</span><span>Forensic Reports</span>
+        </div>
+
+        <div class="lab-details">
+          <strong>What you will practice</strong>
+          <ul>
+            <li>Review fictional log and evidence collections.</li>
+            <li>Correlate events across multiple sources.</li>
+            <li>Identify relevant indicators and timestamps.</li>
+            <li>Build an evidence-based incident timeline.</li>
+            <li>Write clear investigation findings.</li>
+          </ul>
+          <p><strong>Outcome:</strong> Develop structured investigation and analytical skills.</p>
+        </div>
+
+        <div class="lab-toggle">Explore practice details +</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE KNOWLEDGE EXPLORER -->
+<section class="section" id="explorer">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Deep knowledge explorer</span>
+      <h2>Explore cybersecurity from every angle.</h2>
+      <p>
+        Select a topic to discover its technical foundations,
+        common risks, defensive strategies, and practical learning goals.
+      </p>
+    </div>
+
+    <div class="explorer reveal">
+
+      <div class="glass-card explorer-nav" role="tablist" aria-label="Cybersecurity topics">
+        <button class="active" data-topic="web" role="tab">Web Application Security</button>
+        <button data-topic="red" role="tab">Red Team Fundamentals</button>
+        <button data-topic="blue" role="tab">Blue Team Operations</button>
+        <button data-topic="malware" role="tab">Malware Analysis</button>
+        <button data-topic="network" role="tab">Network Security</button>
+        <button data-topic="incident" role="tab">Incident Response</button>
+        <button data-topic="cloud" role="tab">Cloud Security</button>
+        <button data-topic="forensics" role="tab">Digital Forensics</button>
+      </div>
+
+      <div class="glass-card explorer-content" id="explorerContent" role="tabpanel">
+        <span class="eyebrow">01 / Fundamentals</span>
+        <h3>Web Application Security</h3>
+        <p>
+          Web application security focuses on protecting websites,
+          APIs, user accounts, and application data from unauthorized
+          access, manipulation, and disruption.
+        </p>
+
+        <div class="detail-points">
+          <div class="detail-point">
+            <strong>Core concepts</strong>
+            <span>Input validation, authentication, authorization, secure sessions, and security headers.</span>
+          </div>
+          <div class="detail-point">
+            <strong>Common risks</strong>
+            <span>Injection flaws, cross-site scripting, broken access control, and insecure configuration.</span>
+          </div>
+          <div class="detail-point">
+            <strong>Defensive strategies</strong>
+            <span>Parameterized queries, output encoding, least privilege, secure defaults, and testing.</span>
+          </div>
+          <div class="detail-point">
+            <strong>Practical learning</strong>
+            <span>Inspect a training application, identify a weakness, explain its impact, and recommend a fix.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SAFE SIMULATION -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-head reveal">
+      <span class="eyebrow">Interactive learning demo</span>
+      <h2>Experience a simulated security investigation.</h2>
+      <p>
+        Explore how security events can be interpreted
+        and how defensive decisions improve system protection.
+      </p>
+    </div>
+
+    <div class="simulation reveal">
+      <div class="simulation-grid">
+
+        <div>
+          <span class="eyebrow">Training environment</span>
+          <h2>Simulated security console</h2>
+          <p>
+            This demonstration uses fictional events.
+            Choose an exercise to see how an analyst
+            might investigate and respond.
+          </p>
+
+          <div class="simulation-actions">
+            <button class="btn btn-primary" id="runLogDemo">Analyze Logs</button>
+            <button class="btn btn-secondary" id="runIncidentDemo">Investigate Incident</button>
+            <button class="btn btn-secondary" id="resetDemo">Reset</button>
+          </div>
+
+          <p class="sim-output" id="simStatus" aria-live="polite">
+            Ready. Select a training exercise.
+          </p>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-head">
+            <i></i><i></i><i></i>
+            <span>threatguard-training-console</span>
+          </div>
+          <div class="terminal-body" id="terminalOutput">
+&gt; VulnHunter AI Training Console
+&gt; Environment: Fictional / Isolated
+&gt; Status: Waiting for exercise...
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section">
+  <div class="container">
+    <div class="final-cta reveal">
+      <span class="eyebrow">Designed for security growth</span>
+      <h2>Understand the risk.<br><span class="gradient-text">Learn the solution.</span></h2>
+      <p>
+        VulnHunter AI connects website security assessment,
+        understandable findings, practical cybersecurity learning,
+        and defensive knowledge in one unified platform.
+        Start exploring and build stronger security skills.
+      </p>
+
+      <div class="hero-actions" style="justify-content:center">
+        <a href="scanner.html" class="btn btn-primary">Start Security Scan →</a>
+        <a href="academy.html" class="btn btn-secondary">Explore Academy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THEME COLOR CONTROLS -->
+<div class="theme-picker" aria-label="Accent color selector">
+  <div class="theme-picker-title">ACCENT MODE</div>
+  <div class="theme-options">
+    <button class="theme-swatch active" style="--swatch:#00f5d4"
+      data-accent="#00f5d4" data-rgb="0,245,212"
+      aria-label="Cyan theme" title="Cyan"></button>
+
+    <button class="theme-swatch" style="--swatch:#ffe600"
+      data-accent="#ffe600" data-rgb="255,230,0"
+      aria-label="Yellow theme" title="Yellow"></button>
+
+    <button class="theme-swatch" style="--swatch:#a78bfa"
+      data-accent="#a78bfa" data-rgb="167,139,250"
+      aria-label="Purple theme" title="Purple"></button>
+
+    <button class="theme-swatch" style="--swatch:#ff4d8d"
+      data-accent="#ff4d8d" data-rgb="255,77,141"
+      aria-label="Pink theme" title="Pink"></button>
+
+    <button class="theme-swatch" style="--swatch:#42a5ff"
+      data-accent="#42a5ff" data-rgb="66,165,255"
+      aria-label="Blue theme" title="Blue"></button>
+  </div>
+</div>
+
+</main>
+
+<!-- Keep your existing shared footer -->
+<footer class="footer">
+  <div>
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 3 40 10v12c0 10.5-6.7 18.7-16 23C14.7 40.7 8 32.5 8 22V10L24 3Z"/>
+          <path d="M17 24h14M24 16v16M18 18l12 12M30 18 18 30"/>
+        </svg>
+      </span>
+      <span>VulnHunter<span>AI</span></span>
+    </a>
+    <p>Cyber threat intelligence, security awareness, and website protection for the next generation.</p>
+  </div>
+
+  <div>
+    <h4>Platform</h4>
+    <a href="scanner.html">Scanner</a>
+    <a href="lab.html">Security Lab</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+  <div>
+    <h4>Resources</h4>
+    <a href="academy.html">Academy</a>
+    <a href="threat-intelligence.html">Threat Intel</a>
+    <a href="about.html">About</a>
+  </div>
+
+  <div>
+    <h4>Stay Updated</h4>
+    <p>Subscribe for security updates and product news.</p>
+    <input type="email" placeholder="Enter your email" aria-label="Email address">
+  </div>
+</footer>
+
+<script src="assets/script.js"></script>
+<script src="assets/auth-ui.js"></script>
+
+<script>
+/* =====================================================
+   PLATFORM INTERACTIONS
+===================================================== */
+
+/* 1. Theme / Accent color switching */
+document.querySelectorAll(".theme-swatch").forEach(button => {
+  button.addEventListener("click", () => {
+    const accent = button.dataset.accent;
+    const rgb = button.dataset.rgb;
+
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-rgb", rgb);
+
+    document.querySelectorAll(".theme-swatch").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    try {
+      localStorage.setItem("tg-accent", accent);
+      localStorage.setItem("tg-accent-rgb", rgb);
+    } catch (error) {}
+  });
+});
+
+/* Restore selected theme */
+try {
+  const savedAccent = localStorage.getItem("tg-accent");
+  const savedRgb = localStorage.getItem("tg-accent-rgb");
+
+  if (savedAccent && savedRgb) {
+    document.documentElement.style.setProperty("--accent", savedAccent);
+    document.documentElement.style.setProperty("--accent-rgb", savedRgb);
+
+    document.querySelectorAll(".theme-swatch").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.accent === savedAccent
+      );
+    });
+  }
+} catch (error) {}
+
+/* 2. Yellow marker click effects */
+document.querySelectorAll(".yellow-mark").forEach(mark => {
+  mark.addEventListener("click", event => {
+    event.stopPropagation();
+    mark.classList.toggle("active");
+  });
+});
+
+/* 3. Expand hands-on learning cards */
+document.querySelectorAll(".lab-card").forEach(card => {
+  const toggle = card.querySelector(".lab-toggle");
+
+  function toggleCard() {
+    const expanded = card.classList.toggle("expanded");
+
+    toggle.textContent = expanded
+      ? "Hide practice details −"
+      : "Explore practice details +";
+  }
+
+  toggle.addEventListener("click", event => {
+    event.stopPropagation();
+    toggleCard();
+  });
+
+  card.addEventListener("keydown", event => {
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      event.target === card
+    ) {
+      event.preventDefault();
+      toggleCard();
+    }
+  });
+});
+
+/* 4. Deep knowledge explorer */
+const topicData = {
+  web: {
+    label: "01 / Fundamentals",
+    title: "Web Application Security",
+    intro: "Web application security focuses on protecting websites, APIs, user accounts, and application data from unauthorized access, manipulation, and disruption.",
+    points: [
+      ["Core concepts", "Input validation, authentication, authorization, secure sessions, and security headers."],
+      ["Common risks", "Injection flaws, cross-site scripting, broken access control, and insecure configuration."],
+      ["Defensive strategies", "Parameterized queries, output encoding, least privilege, secure defaults, and testing."],
+      ["Practical learning", "Inspect a training application, identify a weakness, explain its impact, and recommend a fix."]
+    ]
+  },
+  red: {
+    label: "02 / Offensive Security",
+    title: "Red Team Fundamentals",
+    intro: "Red Team learning explores how authorized testers assess systems, identify weaknesses, and validate security controls within a defined scope.",
+    points: [
+      ["Core concepts", "Authorization, scope definition, reconnaissance, threat modeling, and testing methodology."],
+      ["Common risks", "Weak authentication, injection vulnerabilities, exposed services, and insecure permissions."],
+      ["Defensive strategies", "Patch management, secure configuration, access controls, and continuous testing."],
+      ["Practical learning", "Assess a fictional vulnerable application and produce a responsible security report."]
+    ]
+  },
+  blue: {
+    label: "03 / Defensive Security",
+    title: "Blue Team Operations",
+    intro: "Blue Team operations focus on monitoring systems, identifying suspicious behavior, investigating alerts, and improving defensive controls.",
+    points: [
+      ["Core concepts", "Security logs, alert triage, detection rules, monitoring, and threat hunting."],
+      ["Common risks", "Credential abuse, suspicious requests, unusual processes, and unauthorized changes."],
+      ["Defensive strategies", "Centralized logging, multi-factor authentication, detection engineering, and incident response."],
+      ["Practical learning", "Analyze fictional event logs and classify suspicious activity."]
+    ]
+  },
+  malware: {
+    label: "04 / Malware Research",
+    title: "Malware Analysis",
+    intro: "Malware analysis examines suspicious software behavior to understand its purpose, indicators, and potential impact using safe, isolated methods.",
+    points: [
+      ["Core concepts", "Static analysis, behavioral indicators, file hashes, and sandbox isolation."],
+      ["Common risks", "Unauthorized persistence, data theft, destructive behavior, and suspicious communications."],
+      ["Defensive strategies", "Endpoint protection, application control, backups, and threat intelligence."],
+      ["Practical learning", "Study benign simulated samples and document their observable behavior."]
+    ]
+  },
+  network: {
+    label: "05 / Infrastructure",
+    title: "Network Security",
+    intro: "Network security protects communication paths, services, devices, and infrastructure through appropriate architecture and access controls.",
+    points: [
+      ["Core concepts", "TCP/IP, DNS, ports, network segmentation, and firewall policies."],
+      ["Common risks", "Unnecessary exposed services, weak network boundaries, and insecure protocols."],
+      ["Defensive strategies", "Segmentation, secure protocols, least privilege, and network monitoring."],
+      ["Practical learning", "Review a fictional network diagram and improve its defensive design."]
+    ]
+  },
+  incident: {
+    label: "06 / Response",
+    title: "Incident Response",
+    intro: "Incident response provides a structured process for detecting, investigating, containing, and recovering from security incidents.",
+    points: [
+      ["Core concepts", "Preparation, detection, analysis, containment, eradication, and recovery."],
+      ["Common risks", "Delayed detection, incomplete evidence, and ineffective containment."],
+      ["Defensive strategies", "Response playbooks, communication plans, backups, and post-incident reviews."],
+      ["Practical learning", "Investigate a fictional incident timeline and recommend response actions."]
+    ]
+  },
+  cloud: {
+    label: "07 / Cloud Protection",
+    title: "Cloud Security",
+    intro: "Cloud security protects hosted applications, storage, identities, and infrastructure through secure configuration and access management.",
+    points: [
+      ["Core concepts", "Shared responsibility, identity management, cloud networking, and storage permissions."],
+      ["Common risks", "Public storage exposure, excessive privileges, leaked credentials, and misconfiguration."],
+      ["Defensive strategies", "Least privilege, encryption, secure defaults, monitoring, and configuration reviews."],
+      ["Practical learning", "Review a fictional cloud architecture and identify configuration risks."]
+    ]
+  },
+  forensics: {
+    label: "08 / Investigation",
+    title: "Digital Forensics",
+    intro: "Digital forensics uses structured evidence collection and analysis to reconstruct events and support security investigations.",
+    points: [
+      ["Core concepts", "Evidence integrity, timelines, file metadata, logs, and chain of custody."],
+      ["Common risks", "Evidence loss, incorrect interpretation, and incomplete event reconstruction."],
+      ["Defensive strategies", "Reliable logging, evidence preservation, documentation, and access controls."],
+      ["Practical learning", "Correlate fictional log entries and prepare an investigation summary."]
+    ]
+  }
+};
+
+const explorerContent = document.getElementById("explorerContent");
+
+function renderTopic(key) {
+  const topic = topicData[key];
+  if (!topic) return;
+
+  explorerContent.innerHTML = `
+    <span class="eyebrow">${topic.label}</span>
+    <h3>${topic.title}</h3>
+    <p>${topic.intro}</p>
+    <div class="detail-points">
+      ${topic.points.map(point => `
+        <div class="detail-point">
+          <strong>${point[0]}</strong>
+          <span>${point[1]}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+document.querySelectorAll(".explorer-nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".explorer-nav button").forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-selected", "false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-selected", "true");
+
+    renderTopic(button.dataset.topic);
+  });
+});
+
+/* 5. Safe simulated security console */
+const terminalOutput = document.getElementById("terminalOutput");
+const simStatus = document.getElementById("simStatus");
+
+document.getElementById("runLogDemo").addEventListener("click", () => {
+  terminalOutput.textContent =
+`> Loading fictional web server logs...
+> Reviewing authentication events...
+> 09:41:12 - Successful login: demo_user
+> 09:42:03 - Multiple failed login attempts detected
+> 09:42:15 - Rate limit activated
+> 09:43:01 - Suspicious activity contained
+>
+> ANALYSIS:
+> Pattern: Repeated authentication failures
+> Severity: Medium
+> Recommended action: Review account activity,
+  enforce MFA, and maintain rate limiting.
+>
+> Simulation complete.`;
+
+  simStatus.textContent =
+    "Log analysis completed. This is a fictional training scenario.";
+});
+
+document.getElementById("runIncidentDemo").addEventListener("click", () => {
+  terminalOutput.textContent =
+`> Loading fictional incident scenario...
+> Alert: Unusual application activity
+> Reviewing event timeline...
+> Step 1: Validate alert and preserve logs
+> Step 2: Identify affected training system
+> Step 3: Apply simulated containment
+> Step 4: Review recovery checklist
+>
+> INVESTIGATION SUMMARY:
+> Incident: Simulated web application compromise
+> Status: Contained in training environment
+> Next step: Patch weakness and verify controls
+>
+> Simulation complete.`;
+
+  simStatus.textContent =
+    "Incident investigation completed. No real system was accessed.";
+});
+
+document.getElementById("resetDemo").addEventListener("click", () => {
+  terminalOutput.textContent =
+`> VulnHunter AI Training Console
+> Environment: Fictional / Isolated
+> Status: Waiting for exercise...`;
+
+  simStatus.textContent = "Training console reset.";
+});
+
+/* 6. Scroll reveal animations */
+const revealElements = document.querySelectorAll(".tg-platform .reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(element => revealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+</script>
+
+</body>
+</html>
