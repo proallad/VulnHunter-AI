@@ -130,3 +130,47 @@ evidence and appropriate human verification.
 - Semantic embedding retrieval is not implemented.
 - LLM generation is not integrated yet.
 - Retrieval score does not represent model accuracy.
+
+## OpenRouter LLM Integration — 06 December 2026
+
+### AI Tool Used
+- ChatGPT
+- OpenRouter LLM API
+
+### Implemented Components
+- OpenRouter API client.
+- Environment-based API key loading.
+- Secure API key input.
+- HTTP error handling.
+- Timeout handling.
+- Response validation.
+- Token usage tracking.
+- Human-in-the-loop review status.
+
+### Debugging and Improvements
+- Increased maximum token budget from 700 to 2048.
+- Increased request timeout from 45 to 60 seconds.
+- Improved incomplete response detection.
+- Improved provider error handling.
+
+### Actual Testing Results
+- Previous unit test run: 27 tests passed.
+- Updated implementation test result: OK.
+- Live OpenRouter inference: Successful.
+- Reasoning tokens: 730.
+- Reported upstream inference cost: $0.
+- Review status: PENDING_HUMAN_REVIEW.
+
+### Developer Activities
+- Integrated AI-assisted Python code.
+- Configured local development credentials.
+- Executed unit tests.
+- Tested live OpenRouter inference.
+- Resolved API response handling issues.
+
+### Current Limitations
+- Full LangGraph and RAG integration is pending.
+- Structured LLM output is pending.
+- Model accuracy evaluation is pending.
+- Free model availability may vary.
+- LLM-generated findings require human verification.
