@@ -1,0 +1,27 @@
+
+[
+  {
+    "id": "KB-001",
+    "title": "Content Security Policy",
+    "category": "Security Misconfiguration",
+    "keywords": "CSP content-security-policy browser script policy XSS",
+    "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+  },
+  {
+    "id": "KB-002",
+    "title": "HTTP Strict Transport Security",
+    "category": "Transport Security",
+    "keywords": "HSTS strict-transport-security HTTPS TLS transport",
+    "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+  },
+  {
+    "id": "KB-003",
+    "title": "MIME Type Protection",
+    "category": "Security Misconfiguration",
+    "keywords": "x-content-type-options nosniff MIME content type browser",
+    "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+    "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+  }
+]

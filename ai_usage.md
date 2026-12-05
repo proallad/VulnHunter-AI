@@ -85,3 +85,48 @@ evidence and appropriate human verification.
 - Interactive human approval is pending.
 - Header observations are not confirmed vulnerabilities.
 - Unit test pass rate does not represent AI model accuracy.
+
+## Knowledge Retrieval Implementation — 06 December 2026
+
+### AI Tool Used
+- ChatGPT
+
+### Purpose of AI Assistance
+- Security knowledge base design.
+- TF-IDF vectorization implementation.
+- Cosine similarity calculation.
+- Top-K document retrieval.
+- Retrieval unit test generation.
+
+### Implemented Components
+- Local JSON-based security knowledge base.
+- Text tokenization.
+- TF-IDF vector representation.
+- Cosine similarity ranking.
+- Source-referenced knowledge retrieval.
+
+### Developer Activities
+- Created the knowledge base and retrieval files.
+- Integrated the AI-assisted Python implementation.
+- Executed local unit tests.
+- Verified actual knowledge retrieval output.
+
+### Actual Retrieval Result
+- Query: Missing CSP header
+- Retrieved document: KB-001
+- Title: Content Security Policy
+- Source: MDN Web Docs
+- Cosine similarity score: 0.284555
+
+### Test Results
+- Existing URL validation tests: 10 passed.
+- LangGraph workflow tests: 6 passed.
+- Knowledge retrieval tests: 6 passed.
+- Total tests: 22 passed.
+
+### Current Limitations
+- Knowledge base contains three reference documents.
+- Retrieval uses sparse TF-IDF vectors.
+- Semantic embedding retrieval is not implemented.
+- LLM generation is not integrated yet.
+- Retrieval score does not represent model accuracy.
