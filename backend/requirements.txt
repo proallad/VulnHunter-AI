@@ -9,3 +9,4 @@ python-multipart
 httpx
 python-dotenv
 email-validator
+langgraph==1.2.25
