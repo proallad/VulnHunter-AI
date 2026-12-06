@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent | VulnHunter AI</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #081421;
+            color: #e6f1ff;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 20px 5%;
+            background: #07111c;
+            border-bottom: 1px solid #20384a;
+        }
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+        .accent { color: #00e8ae; }
+        a { color: #00e8ae; text-decoration: none; }
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .panel {
+            background: #102332;
+            border: 1px solid #20384a;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+        input:not([type="checkbox"]), select {
+            width: 100%;
+            padding: 13px;
+            color: white;
+            background: #081421;
+            border: 1px solid #385064;
+            border-radius: 8px;
+        }
+        button {
+            padding: 13px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #00dfad;
+            color: #071421;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 8px 0 0;
+        }
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .muted { color: #9bb1c5; }
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 15px;
+        }
+        .metric {
+            padding: 16px;
+            background: #081421;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            padding: 20px;
+            background: #07111c;
+            border-radius: 10px;
+        }
+        .warning { color: #fbbf24; }
+        #message { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="brand">
+        VulnHunter<span class="accent">AI</span>
+    </div>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        &nbsp; | &nbsp;
+        <a href="scanner.html">Scanner</a>
+    </div>
+</nav>
+
+<main>
+    <p class="accent">AGENTIC AI SECURITY PLATFORM</p>
+    <h1>AI Security Evidence Analyzer</h1>
+
+    <p class="muted">
+        Analyze supplied HTTP security evidence using
+        AI, knowledge retrieval and evidence validation.
+    </p>
+
+    <section class="panel">
+        <h2>Security Evidence Input</h2>
+
+        <form id="agentForm">
+            <label for="scheme">Protocol</label>
+            <select id="scheme">
+                <option value="https">HTTPS</option>
+                <option value="http">HTTP</option>
+            </select>
+
+            <label for="csp">
+                Content-Security-Policy
+            </label>
+            <input id="csp"
+                   maxlength="4096"
+                   placeholder="Leave empty if not observed">
+
+            <label for="hsts">
+                Strict-Transport-Security
+            </label>
+            <input id="hsts"
+                   maxlength="4096"
+                   placeholder="max-age=31536000">
+
+            <label for="xcto">
+                X-Content-Type-Options
+            </label>
+            <input id="xcto"
+                   maxlength="4096"
+                   placeholder="nosniff">
+
+            <label>
+                <input type="checkbox" id="complete">
+                Evidence collection is complete
+            </label>
+
+            <p class="muted">
+                Use sanitized evidence from authorized
+                assessments or controlled test environments.
+                Do not enter credentials or private tokens.
+            </p>
+
+            <button type="button" id="sampleBtn">
+                Load Demo Evidence
+            </button>
+
+            <button type="submit" id="analyzeBtn">
+                Run AI Analysis
+            </button>
+
+            <p id="message" role="status"
+               aria-live="polite"></p>
+        </form>
+    </section>
+
+    <section class="panel" id="results" hidden>
+        <h2>AI Analysis Results</h2>
+
+        <div class="grid">
+            <div class="metric">
+                <div class="muted">LLM Status</div>
+                <strong id="llmStatus">--</strong>
+            </div>
+            <div class="metric">
+                <div class="muted">Structure Status</div>
+                <strong id="structureStatus">--</strong>
+            </div>
+            <div class="metric">
+                <div class="muted">Evidence Validation</div>
+                <strong id="validationStatus">--</strong>
+            </div>
+            <div class="metric">
+                <div class="muted">Human Review</div>
+                <strong id="reviewStatus">--</strong>
+            </div>
+        </div>
+
+        <h3>AI Summary</h3>
+        <p id="summary"></p>
+
+        
+<section id="humanReview" class="panel">
+    <h2>Human Verification</h2>
+
+    <p class="muted">
+        Review AI observations before accepting them.
+        This does not confirm exploitability.
+    </p>
+
+    <label for="reviewDecision">
+        Researcher Decision
+    </label>
+
+    <select id="reviewDecision">
+        <option value="">Select a decision</option>
+        <option value="ACCEPT_OBSERVATIONS">
+            Accept observations
+        </option>
+        <option value="REJECT_ASSESSMENT">
+            Reject AI assessment
+        </option>
+        <option value="NEEDS_MORE_EVIDENCE">
+            Needs more evidence
+        </option>
+    </select>
+
+    <label for="reviewNotes">Researcher Notes</label>
+
+    <textarea id="reviewNotes"
+        rows="5"
+        maxlength="2000"
+        placeholder="Record your manual review..."
+        style="width:100%;padding:14px;background:#081421;
+        color:white;border:1px solid #385064;
+        border-radius:8px;resize:vertical;">
+    </textarea>
+
+    <button type="button" id="saveReviewBtn">
+        Save Review
+    </button>
+
+    <button type="button" id="exportReportBtn" disabled>
+        Export JSON Report
+    </button>
+
+    <p id="humanReviewMessage" role="status"
+       aria-live="polite"></p>
+
+    <p class="muted">
+        Review is temporary until exported.
+        Do not include credentials or confidential evidence.
+    </p>
+</section>
+
+<h3>Detailed Analysis</h3>
+        <pre id="rawResult"></pre>
+
+        <p class="warning">
+            AI-generated assessments require human review.
+            Header observations alone do not establish
+            an exploitable vulnerability.
+        </p>
+    </section>
+</main>
+
+<script src="assets/api.js"></script>
+<script src="assets/agent-review.js"></script>
+<script src="assets/ai-agent.js"></script>
+
+</body>
+</html>
