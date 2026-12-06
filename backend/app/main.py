@@ -69,3 +69,5 @@ def api_health():
         "status": "ok",
         "service": "vulnhunter-api",
     }
+from app.api import agent as agent_api
+app.include_router(agent_api.router)

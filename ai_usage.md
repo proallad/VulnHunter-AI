@@ -313,3 +313,32 @@ evidence and appropriate human verification.
 - Evidence consistency does not establish
   exploitable vulnerabilities.
 - Commercial production readiness is pending.
+## Authenticated Agent API Integration and LLM Reliability Fix — 07 December 2026
+
+### AI Assistance
+- ChatGPT assisted with REST API integration, debugging,
+  authentication testing, and LLM response troubleshooting.
+
+### Implementation
+- Authenticated FastAPI agent analysis endpoint.
+- JWT-based access control.
+- Security evidence input validation.
+- Integration of LangGraph, TF-IDF retrieval, and LLM inference.
+- Structured AI output and evidence consistency validation.
+- Increased the LLM output token budget from 2048 to 4096.
+
+### Manual Verification
+- Account registration and login tested.
+- Unauthorized API access returned HTTP 401.
+- Invalid input returned HTTP 422.
+- Authenticated analysis returned HTTP 200.
+- Structured output returned VALID.
+- Evidence validation returned CONSISTENT_FOR_REVIEW.
+
+### Current Limitations
+- Model reliability requires repeated evaluation.
+- Higher token budgets may increase latency and cost.
+- Semantic correctness is not independently verified.
+- Missing security headers do not prove exploitability.
+- Human verification remains necessary.
+- Commercial production readiness has not been established.
