@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Threat Intelligence | VulnHunter AI</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?theme=arctic-v5">
   <style>
     :root {
-      --bg: #060a12;
-      --card: #0c1424;
-      --card-hover: #111b30;
-      --border: #1a253c;
-      --border-hover: #00e5a0;
-      --accent: #00e5a0;
-      --accent-soft: rgba(0, 229, 160, 0.12);
-      --text: #eef3fb;
-      --muted: #8b9bb8;
-      --danger: #ff5c7a;
-      --warning: #ffb020;
-      --info: #3b82f6;
-      --purple: #a78bfa;
+      --bg: #F5F7FF;
+      --card: #FFFFFF;
+      --card-hover: #EEF2FF;
+      --border: #D9E1F0;
+      --border-hover: #4338CA;
+      --accent: #4338CA;
+      --accent-soft: rgba(67, 56, 202, 0.12);
+      --text: #172554;
+      --muted: #475569;
+      --danger: #B91C1C;
+      --warning: #B45309;
+      --info: #0369A1;
+      --purple: #7C3AED;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +48,7 @@
       padding: 0.4rem 1rem;
       border-radius: 999px;
       margin-bottom: 1.4rem;
-      border: 1px solid rgba(0,229,160,0.25);
+      border: 1px solid rgba(67, 56, 202,0.25);
     }
     .page-head h1 {
       font-size: clamp(2.1rem, 5vw, 3.2rem);
@@ -92,7 +92,7 @@
       background: var(--card-hover);
       border-color: var(--border-hover);
       transform: translateY(-5px);
-      box-shadow: 0 16px 40px rgba(0, 229, 160, 0.1);
+      box-shadow: 0 16px 40px rgba(67, 56, 202, 0.1);
     }
     .intel-card .severity {
       position: absolute;
@@ -108,7 +108,7 @@
     .sev-critical { background: rgba(255,92,122,0.15); color: var(--danger); }
     .sev-high     { background: rgba(255,176,32,0.15); color: var(--warning); }
     .sev-medium   { background: rgba(59,130,246,0.15); color: var(--info); }
-    .sev-info     { background: rgba(0,229,160,0.12); color: var(--accent); }
+    .sev-info     { background: rgba(67, 56, 202,0.12); color: var(--accent); }
 
     .intel-card strong {
       display: block;
@@ -143,7 +143,7 @@
     }
     .detail-overlay.active { display: flex; }
     .detail-panel {
-      background: #0a1220;
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 20px;
       max-width: 740px;
@@ -310,7 +310,7 @@
       font-size: 0.9rem;
     }
     .matrix-table th {
-      background: #0e1729;
+      background: #EEF2FF;
       color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
@@ -318,7 +318,7 @@
       letter-spacing: 0.06em;
     }
     .matrix-table tr:last-child td { border-bottom: none; }
-    .matrix-table tr:hover td { background: rgba(0,229,160,0.03); }
+    .matrix-table tr:hover td { background: rgba(67, 56, 202,0.03); }
 
     /* ===== PLAYBOOK ===== */
     .playbook-grid {
@@ -339,7 +339,7 @@
       background: var(--card-hover);
       border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,229,160,0.08);
+      box-shadow: 0 12px 32px rgba(67, 56, 202,0.08);
     }
     .play-card h4 {
       display: flex;
@@ -412,7 +412,7 @@
 
     /* ===== CTA ===== */
     .cta-banner {
-      background: linear-gradient(135deg, #0c1a2e 0%, #0a1424 100%);
+      background: linear-gradient(135deg, #EEF2FF 0%, #EDE9FE 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 3rem 2rem;
@@ -428,7 +428,7 @@
       left: -20%;
       width: 60%;
       height: 200%;
-      background: radial-gradient(circle, rgba(0,229,160,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(67, 56, 202,0.07) 0%, transparent 70%);
       pointer-events: none;
     }
     .cta-banner h3 {
@@ -444,7 +444,7 @@
     .cta-banner .btn {
       display: inline-block;
       background: var(--accent);
-      color: #04120c;
+      color: #FFFFFF;
       font-weight: 700;
       padding: 0.85rem 2rem;
       border-radius: 11px;
@@ -453,14 +453,94 @@
       font-size: 0.98rem;
     }
     .cta-banner .btn:hover {
-      background: #00ffb0;
+      background: #5B21B6;
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0,229,160,0.25);
+      box-shadow: 0 8px 24px rgba(67, 56, 202,0.25);
     }
 
     /* ===== FOOTER adjustments if needed ===== */
     .footer { margin-top: 2rem; }
   </style>
+
+<style id="vulnhunter-arctic-v5">
+
+:root {
+  color-scheme: light !important;
+  --bg: #F5F7FF; --bg-soft: #EEF2FF; --panel: #FFFFFF;
+  --panel-2: #EDE9FE; --card: #FFFFFF; --card-hover: #EEF2FF;
+  --border: #D9E1F0; --border-hover: #4338CA; --line: #D9E1F0;
+  --accent: #4338CA; --accent-soft: #EDE9FE; --primary: #4338CA;
+  --ai-accent: #7C3AED; --green: #4338CA; --cyan: #0891B2;
+  --text: #172554; --muted: #475569; --danger: #B91C1C;
+  --warning: #B45309; --info: #0369A1; --purple: #7C3AED;
+}
+html, body { background: #F5F7FF !important; color: #172554 !important; }
+body { font-family: Inter, system-ui, sans-serif; }
+body :is(h1,h2,h3,h4,h5,label,legend) { color: #172554; }
+body :is(p,small,li) { color: #475569; }
+body :is(header, .topbar, .navbar) { background: #FFFFFF !important; color: #172554 !important; border-color: #D9E1F0 !important; }
+body :is(header, .topbar, .navbar) a:not(.nav-cta):not(.btn-primary) { color: #4338CA; }
+body .brand, body .brand > span:not(.brand-mark) { color: #172554 !important; }
+body .brand > span > span { color: #7C3AED !important; }
+body :is(.login-link,.menu-btn) { color: #4338CA !important; background: #FFFFFF !important; border-color: #D9E1F0 !important; }
+body :is(.nav-cta,.btn-primary,.cta-banner .btn) { background: linear-gradient(135deg,#4338CA,#6D28D9) !important; color: #FFFFFF !important; }
+body :is(.page-head .badge,.eyebrow,.kicker,.tagline) { background-color: #EDE9FE; color: #5B21B6 !important; border-color: #D9E1F0; }
+body :is(.intel-card,.life-step,.play-card,.stat-box,.detail-panel,.matrix-table,.card,.panel,.agent-card,.agent-panel,.input-card,.result-card,.analysis-card,.status-card,.review-card,.security-form,.analysis-results,.result-panel,.form-card,.status-box,.result-box,.review-panel,.human-review) { background: #FFFFFF !important; color: #172554 !important; border-color: #D9E1F0 !important; }
+body :is(.intel-card,.life-step,.play-card,.stat-box,.card,.panel,.agent-card,.agent-panel,.input-card,.result-card,.analysis-card,.review-card) { box-shadow: 0 12px 36px rgba(30,41,89,.08); }
+body :is(.intel-card,.life-step,.play-card,.stat-box):hover { background: #EEF2FF !important; border-color: #4338CA !important; }
+body .matrix-table th { background: #EEF2FF !important; color: #475569 !important; }
+body .cta-banner { background: linear-gradient(135deg,#EEF2FF,#EDE9FE) !important; }
+body .detail-panel .close-btn:hover { color: #172554 !important; }
+body :is(.severity,.tag,.status).sev-critical, body .status.critical { color: #991B1B !important; background: #FEE2E2 !important; }
+body :is(.severity,.tag,.status).sev-high, body .status.high { color: #B91C1C !important; background: #FEE2E2 !important; }
+body :is(.severity,.tag,.status).sev-medium, body .status.medium { color: #92400E !important; background: #FEF3C7 !important; }
+body :is(.severity,.tag,.status).sev-info, body .status.low { color: #0369A1 !important; background: #E0F2FE !important; }
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select) { background: #FFFFFF !important; color: #172554 !important; border-color: #A5B4D1 !important; }
+body :is(input,textarea)::placeholder { color: #64748B !important; }
+body :is(input[type=checkbox],input[type=radio]) { accent-color: #4338CA; }
+body :is(button,a,input,textarea,select):focus-visible { outline: 3px solid #6366F1; outline-offset: 3px; }
+body :is(pre,code) { color: #172554; background-color: #EEF2FF; }
+body button:disabled { opacity: .55; cursor: not-allowed; }
+@media(max-width:940px) { body .nav { background: #FFFFFF !important; } }
+
+</style>
+
+<style id="vulnhunter-arctic-polish-v6">
+
+/* Typography and interaction: no visibility or layout overrides. */
+body {font-family: Inter, "Segoe UI", system-ui, sans-serif; font-synthesis: none;}
+body :is(h1,h2,h3,h4) {font-family: "Space Grotesk", Inter, "Segoe UI", sans-serif; letter-spacing: -.025em; text-wrap: balance;}
+body h1 {font-weight: 700; line-height: 1.12;}
+body :is(h2,h3,h4) {line-height: 1.24;}
+body :is(button,input,textarea,select) {font-family: Inter,"Segoe UI",system-ui,sans-serif;}
+body :is(pre,code,kbd,samp) {font-family: "JetBrains Mono",Consolas,monospace;}
+body :is(button,a,input,textarea,select):focus-visible {outline: 3px solid #818CF8;outline-offset: 3px;}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;} }
+
+/* Shared Arctic brand refinement. */
+:root {--vh-ink:#172554;--vh-brand:#4338CA;--vh-violet:#6D28D9;--vh-muted:#475569;--vh-line:#D9E1F0;}
+body :is(.topbar,.navbar) .brand {color:var(--vh-ink)!important;}
+body :is(.topbar,.navbar) .brand span:not(.brand-mark) {color:var(--vh-ink);}
+body :is(.topbar,.navbar) .brand span span {color:var(--vh-violet)!important;text-shadow:none;}
+body :is(.topbar,.navbar) .nav a {color:var(--vh-muted)!important;font-weight:600;}
+body :is(.topbar,.navbar) .nav a:is(:hover,.active,[aria-current=page]) {color:var(--vh-brand)!important;}
+body :is(.topbar,.navbar) .login-link {color:var(--vh-brand)!important;background:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta, body .btn-primary {background:linear-gradient(115deg,#4338CA,#6D28D9)!important;color:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta:hover,body .btn-primary:hover {filter:brightness(.94);}
+body .hero h1 {font-size:clamp(2.25rem,4.7vw,4rem);letter-spacing:-.045em;}
+body .hero h1 span {color:var(--vh-violet);text-shadow:none;}
+body .hero p {line-height:1.65;}
+body :is(.btn,.nav-cta,.login-link) {font-weight:650;}
+body :is(.hero,.page-head) :is(.eyebrow,.badge,.kicker,.tagline) {color:#5B21B6!important;background:#EDE9FE!important;border-color:#DDD6FE!important;box-shadow:none;}
+
+body :is(.intel-card,.life-step,.play-card,.stat-box,.detail-panel,.matrix-table) {background:#fff!important;color:#172554!important;border-color:#D9E1F0!important;}
+body :is(.intel-card,.life-step,.play-card,.stat-box) :is(h2,h3,h4) {color:#172554!important;}
+body :is(.intel-card,.life-step,.play-card,.stat-box) p {color:#475569!important;}
+body :is(.severity,.tag,.status).sev-critical,body .status.critical {color:#991B1B!important;background:#FEE2E2!important;}
+body :is(.severity,.tag,.status).sev-high,body .status.high {color:#B91C1C!important;background:#FEE2E2!important;}
+body :is(.severity,.tag,.status).sev-medium,body .status.medium {color:#92400E!important;background:#FEF3C7!important;}
+body :is(.severity,.tag,.status).sev-info,body .status.low {color:#0369A1!important;background:#E0F2FE!important;}
+</style>
 </head>
 <body>
 

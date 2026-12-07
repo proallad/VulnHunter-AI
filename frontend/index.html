@@ -5,6 +5,35 @@
   <title>Home | VulnHunter AI</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style id="vulnhunter-arctic-polish-v6">
+
+/* Typography and interaction: no visibility or layout overrides. */
+body {font-family: Inter, "Segoe UI", system-ui, sans-serif; font-synthesis: none;}
+body :is(h1,h2,h3,h4) {font-family: "Space Grotesk", Inter, "Segoe UI", sans-serif; letter-spacing: -.025em; text-wrap: balance;}
+body h1 {font-weight: 700; line-height: 1.12;}
+body :is(h2,h3,h4) {line-height: 1.24;}
+body :is(button,input,textarea,select) {font-family: Inter,"Segoe UI",system-ui,sans-serif;}
+body :is(pre,code,kbd,samp) {font-family: "JetBrains Mono",Consolas,monospace;}
+body :is(button,a,input,textarea,select):focus-visible {outline: 3px solid #818CF8;outline-offset: 3px;}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;} }
+
+/* Shared Arctic brand refinement. */
+:root {--vh-ink:#172554;--vh-brand:#4338CA;--vh-violet:#6D28D9;--vh-muted:#475569;--vh-line:#D9E1F0;}
+body :is(.topbar,.navbar) .brand {color:var(--vh-ink)!important;}
+body :is(.topbar,.navbar) .brand span:not(.brand-mark) {color:var(--vh-ink);}
+body :is(.topbar,.navbar) .brand span span {color:var(--vh-violet)!important;text-shadow:none;}
+body :is(.topbar,.navbar) .nav a {color:var(--vh-muted)!important;font-weight:600;}
+body :is(.topbar,.navbar) .nav a:is(:hover,.active,[aria-current=page]) {color:var(--vh-brand)!important;}
+body :is(.topbar,.navbar) .login-link {color:var(--vh-brand)!important;background:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta, body .btn-primary {background:linear-gradient(115deg,#4338CA,#6D28D9)!important;color:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta:hover,body .btn-primary:hover {filter:brightness(.94);}
+body .hero h1 {font-size:clamp(2.25rem,4.7vw,4rem);letter-spacing:-.045em;}
+body .hero h1 span {color:var(--vh-violet);text-shadow:none;}
+body .hero p {line-height:1.65;}
+body :is(.btn,.nav-cta,.login-link) {font-weight:650;}
+body :is(.hero,.page-head) :is(.eyebrow,.badge,.kicker,.tagline) {color:#5B21B6!important;background:#EDE9FE!important;border-color:#DDD6FE!important;box-shadow:none;}
+</style>
 </head>
 <body>
 

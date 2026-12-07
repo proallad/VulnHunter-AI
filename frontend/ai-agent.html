@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="assets/style.css?theme=arctic-v5">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Agent | VulnHunter AI</title>
@@ -9,8 +10,8 @@
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            background: #081421;
-            color: #e6f1ff;
+            background: #FFFFFF;
+            color: #172554;
             font-family: Arial, sans-serif;
             line-height: 1.6;
         }
@@ -21,8 +22,8 @@
             flex-wrap: wrap;
             gap: 16px;
             padding: 20px 5%;
-            background: #07111c;
-            border-bottom: 1px solid #20384a;
+            background: #FFFFFF;
+            border-bottom: 1px solid #D9E1F0;
         }
         .brand {
             font-size: 25px;
@@ -36,8 +37,8 @@
             padding: 20px;
         }
         .panel {
-            background: #102332;
-            border: 1px solid #20384a;
+            background: #FFFFFF;
+            border: 1px solid #D9E1F0;
             border-radius: 16px;
             padding: 24px;
             margin-bottom: 20px;
@@ -51,8 +52,8 @@
             width: 100%;
             padding: 13px;
             color: white;
-            background: #081421;
-            border: 1px solid #385064;
+            background: #FFFFFF;
+            border: 1px solid #D9E1F0;
             border-radius: 8px;
         }
         button {
@@ -69,7 +70,7 @@
             opacity: .5;
             cursor: not-allowed;
         }
-        .muted { color: #9bb1c5; }
+        .muted { color: #475569; }
         .grid {
             display: grid;
             grid-template-columns:
@@ -78,7 +79,7 @@
         }
         .metric {
             padding: 16px;
-            background: #081421;
+            background: #FFFFFF;
             border-radius: 10px;
             overflow-wrap: anywhere;
         }
@@ -86,12 +87,118 @@
             white-space: pre-wrap;
             overflow-wrap: anywhere;
             padding: 20px;
-            background: #07111c;
+            background: #FFFFFF;
             border-radius: 10px;
         }
         .warning { color: #fbbf24; }
         #message { margin-top: 15px; }
     </style>
+
+<style id="vulnhunter-arctic-v5">
+
+:root {
+  color-scheme: light !important;
+  --bg: #F5F7FF; --bg-soft: #EEF2FF; --panel: #FFFFFF;
+  --panel-2: #EDE9FE; --card: #FFFFFF; --card-hover: #EEF2FF;
+  --border: #D9E1F0; --border-hover: #4338CA; --line: #D9E1F0;
+  --accent: #4338CA; --accent-soft: #EDE9FE; --primary: #4338CA;
+  --ai-accent: #7C3AED; --green: #4338CA; --cyan: #0891B2;
+  --text: #172554; --muted: #475569; --danger: #B91C1C;
+  --warning: #B45309; --info: #0369A1; --purple: #7C3AED;
+}
+html, body { background: #F5F7FF !important; color: #172554 !important; }
+body { font-family: Inter, system-ui, sans-serif; }
+body :is(h1,h2,h3,h4,h5,label,legend) { color: #172554; }
+body :is(p,small,li) { color: #475569; }
+body :is(header, .topbar, .navbar) { background: #FFFFFF !important; color: #172554 !important; border-color: #D9E1F0 !important; }
+body :is(header, .topbar, .navbar) a:not(.nav-cta):not(.btn-primary) { color: #4338CA; }
+body .brand, body .brand > span:not(.brand-mark) { color: #172554 !important; }
+body .brand > span > span { color: #7C3AED !important; }
+body :is(.login-link,.menu-btn) { color: #4338CA !important; background: #FFFFFF !important; border-color: #D9E1F0 !important; }
+body :is(.nav-cta,.btn-primary,.cta-banner .btn) { background: linear-gradient(135deg,#4338CA,#6D28D9) !important; color: #FFFFFF !important; }
+body :is(.page-head .badge,.eyebrow,.kicker,.tagline) { background-color: #EDE9FE; color: #5B21B6 !important; border-color: #D9E1F0; }
+body :is(.intel-card,.life-step,.play-card,.stat-box,.detail-panel,.matrix-table,.card,.panel,.agent-card,.agent-panel,.input-card,.result-card,.analysis-card,.status-card,.review-card,.security-form,.analysis-results,.result-panel,.form-card,.status-box,.result-box,.review-panel,.human-review) { background: #FFFFFF !important; color: #172554 !important; border-color: #D9E1F0 !important; }
+body :is(.intel-card,.life-step,.play-card,.stat-box,.card,.panel,.agent-card,.agent-panel,.input-card,.result-card,.analysis-card,.review-card) { box-shadow: 0 12px 36px rgba(30,41,89,.08); }
+body :is(.intel-card,.life-step,.play-card,.stat-box):hover { background: #EEF2FF !important; border-color: #4338CA !important; }
+body .matrix-table th { background: #EEF2FF !important; color: #475569 !important; }
+body .cta-banner { background: linear-gradient(135deg,#EEF2FF,#EDE9FE) !important; }
+body .detail-panel .close-btn:hover { color: #172554 !important; }
+body :is(.severity,.tag,.status).sev-critical, body .status.critical { color: #991B1B !important; background: #FEE2E2 !important; }
+body :is(.severity,.tag,.status).sev-high, body .status.high { color: #B91C1C !important; background: #FEE2E2 !important; }
+body :is(.severity,.tag,.status).sev-medium, body .status.medium { color: #92400E !important; background: #FEF3C7 !important; }
+body :is(.severity,.tag,.status).sev-info, body .status.low { color: #0369A1 !important; background: #E0F2FE !important; }
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select) { background: #FFFFFF !important; color: #172554 !important; border-color: #A5B4D1 !important; }
+body :is(input,textarea)::placeholder { color: #64748B !important; }
+body :is(input[type=checkbox],input[type=radio]) { accent-color: #4338CA; }
+body :is(button,a,input,textarea,select):focus-visible { outline: 3px solid #6366F1; outline-offset: 3px; }
+body :is(pre,code) { color: #172554; background-color: #EEF2FF; }
+body button:disabled { opacity: .55; cursor: not-allowed; }
+@media(max-width:940px) { body .nav { background: #FFFFFF !important; } }
+
+body :is(main,section) { color: #172554; }
+body :is(.agent-header,.agent-topbar,.agent-nav) { background: #FFFFFF !important; border-color: #D9E1F0 !important; color: #172554 !important; }
+body :is(.agent-header,.agent-topbar,.agent-nav) a { color: #4338CA !important; }
+body button:not(.menu-btn):not(.close-btn):not([aria-label="Close"]) { background: linear-gradient(135deg,#4338CA,#6D28D9) !important; color: #FFFFFF !important; border-color: #4338CA !important; }
+body :is(.status-success,.success,.is-success) { color: #047857 !important; }
+body :is(.status-error,.error,.is-error,.invalid) { color: #B91C1C !important; }
+body :is(.status-warning,.warning,.pending) { color: #92400E !important; }
+body :is(pre,.raw-json) { background: #EEF2FF !important; color: #172554 !important; border-color: #D9E1F0 !important; overflow-wrap: anywhere; }
+body :is(.status-card,.status-box,.status-value) { overflow-wrap: anywhere; }
+
+</style>
+
+<style id="vulnhunter-arctic-polish-v6">
+
+/* Typography and interaction: no visibility or layout overrides. */
+body {font-family: Inter, "Segoe UI", system-ui, sans-serif; font-synthesis: none;}
+body :is(h1,h2,h3,h4) {font-family: "Space Grotesk", Inter, "Segoe UI", sans-serif; letter-spacing: -.025em; text-wrap: balance;}
+body h1 {font-weight: 700; line-height: 1.12;}
+body :is(h2,h3,h4) {line-height: 1.24;}
+body :is(button,input,textarea,select) {font-family: Inter,"Segoe UI",system-ui,sans-serif;}
+body :is(pre,code,kbd,samp) {font-family: "JetBrains Mono",Consolas,monospace;}
+body :is(button,a,input,textarea,select):focus-visible {outline: 3px solid #818CF8;outline-offset: 3px;}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;} }
+
+/* Shared Arctic brand refinement. */
+:root {--vh-ink:#172554;--vh-brand:#4338CA;--vh-violet:#6D28D9;--vh-muted:#475569;--vh-line:#D9E1F0;}
+body :is(.topbar,.navbar) .brand {color:var(--vh-ink)!important;}
+body :is(.topbar,.navbar) .brand span:not(.brand-mark) {color:var(--vh-ink);}
+body :is(.topbar,.navbar) .brand span span {color:var(--vh-violet)!important;text-shadow:none;}
+body :is(.topbar,.navbar) .nav a {color:var(--vh-muted)!important;font-weight:600;}
+body :is(.topbar,.navbar) .nav a:is(:hover,.active,[aria-current=page]) {color:var(--vh-brand)!important;}
+body :is(.topbar,.navbar) .login-link {color:var(--vh-brand)!important;background:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta, body .btn-primary {background:linear-gradient(115deg,#4338CA,#6D28D9)!important;color:#fff!important;}
+body :is(.topbar,.navbar) .nav-cta:hover,body .btn-primary:hover {filter:brightness(.94);}
+body .hero h1 {font-size:clamp(2.25rem,4.7vw,4rem);letter-spacing:-.045em;}
+body .hero h1 span {color:var(--vh-violet);text-shadow:none;}
+body .hero p {line-height:1.65;}
+body :is(.btn,.nav-cta,.login-link) {font-weight:650;}
+body :is(.hero,.page-head) :is(.eyebrow,.badge,.kicker,.tagline) {color:#5B21B6!important;background:#EDE9FE!important;border-color:#DDD6FE!important;box-shadow:none;}
+
+/* Agent: strong contrast and brand accents, leave semantic status colors alone. */
+html,body {background:#F5F7FF!important;color:#172554!important;}
+body :is(header,.agent-header,.agent-topbar,.agent-nav,.topbar,.navbar) {background:#fff!important;color:#172554!important;border-color:#D9E1F0!important;}
+body :is(header,nav,.agent-header,.agent-topbar,.agent-nav,.topbar,.navbar) a:not(.btn):not(.nav-cta) {color:#4338CA!important;font-weight:600;text-decoration:none;}
+body :is(header,nav,.agent-header,.agent-topbar,.agent-nav,.topbar,.navbar) a:not(.btn):not(.nav-cta):hover {color:#5B21B6!important;text-decoration:underline;text-underline-offset:4px;}
+body :is(header,.agent-header,.agent-topbar,.topbar,.navbar) :is(.brand,.logo) {color:#172554!important;}
+body :is(header,.agent-header,.agent-topbar,.topbar,.navbar) :is(.brand,.logo) span {color:#6D28D9!important;}
+body :is(.eyebrow,.kicker,.tagline,.agent-eyebrow,.hero-eyebrow,.agent-kicker,.section-kicker,.section-label,.agent-label,.hero-label,.agent-badge,.hero-badge,.page-kicker,.page-eyebrow),
+body :is(p,div,span):not(:has(*)):has(+ h1) {color:#5B21B6!important;background:#EDE9FE!important;border:1px solid #DDD6FE;border-radius:999px;display:inline-block;padding:.38rem .8rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;line-height:1.5;}
+body h1 {font-size:clamp(2rem,3.4vw,3rem);margin-block:.75rem .6rem;}
+body h1 + p {color:#475569!important;line-height:1.65;margin-bottom:1.5rem;max-width:85ch;}
+body :is(.panel,.card,.agent-card,.agent-panel,.form-card,.input-card,.result-card,.analysis-card,.review-card,.result-panel,.review-panel,.human-review) {border-radius:18px;box-shadow:0 12px 38px rgba(30,41,89,.07)!important;}
+body :is(input:not([type=checkbox]):not([type=radio]),textarea,select) {border-color:#A5B4D1!important;border-radius:12px;background:#fff!important;color:#172554!important;}
+body :is(input:not([type=checkbox]):not([type=radio]),textarea,select):focus {border-color:#6366F1!important;box-shadow:0 0 0 3px rgba(99,102,241,.13);}
+body :is(input,textarea)::placeholder {color:#64748B!important;}
+body button:not(.menu-btn):not(.close-btn):not([aria-label=Close]) {font-weight:650;border-radius:12px;}
+body :is(#sampleBtn,#sample-btn,#loadDemoBtn,#load-demo-btn,#demoBtn,#demo-btn,.btn-secondary,.btn-ghost) {background:#fff!important;color:#4338CA!important;border:1px solid #A5B4D1!important;}
+body button:disabled {opacity:.55;cursor:not-allowed;}
+body :is(.status-card,.status-box,.status-value) {overflow-wrap:anywhere;}
+body :is(.status-success,.is-success,.success) {color:#047857!important;}
+body :is(.status-error,.is-error,.error,.invalid) {color:#B91C1C!important;}
+body :is(.status-warning,.warning,.pending) {color:#92400E!important;}
+@media(max-width:650px){body h1 {font-size:clamp(1.75rem,7vw,2.25rem);} }
+</style>
 </head>
 <body>
 

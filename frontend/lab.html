@@ -1052,6 +1052,19 @@ a:focus-visible {
   color: #fff;
 }
 </style>
+
+<style id="vulnhunter-arctic-polish-v6">
+
+/* Typography and interaction: no visibility or layout overrides. */
+body {font-family: Inter, "Segoe UI", system-ui, sans-serif; font-synthesis: none;}
+body :is(h1,h2,h3,h4) {font-family: "Space Grotesk", Inter, "Segoe UI", sans-serif; letter-spacing: -.025em; text-wrap: balance;}
+body h1 {font-weight: 700; line-height: 1.12;}
+body :is(h2,h3,h4) {line-height: 1.24;}
+body :is(button,input,textarea,select) {font-family: Inter,"Segoe UI",system-ui,sans-serif;}
+body :is(pre,code,kbd,samp) {font-family: "JetBrains Mono",Consolas,monospace;}
+body :is(button,a,input,textarea,select):focus-visible {outline: 3px solid #818CF8;outline-offset: 3px;}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important;} }
+</style>
 </head>
 
 <body>
