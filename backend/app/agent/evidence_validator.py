@@ -19,6 +19,7 @@ SUPPORTED_HEADERS = {
         "x content type options",
         "content type options",
         "mime sniffing",
+        "mime type protection",
         "nosniff",
     ),
 }
