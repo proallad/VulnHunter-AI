@@ -55,3 +55,12 @@ secrets/
 # Test coverage
 .coverage
 htmlcov/
+
+# VulnHunter Docker local secrets and databases
+/.env
+/backend/.env
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+!/.env.docker.example

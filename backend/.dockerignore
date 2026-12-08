@@ -1,0 +1,15 @@
+**
+!app/
+!app/**
+!tests/
+!tests/**
+!requirements.docker.txt
+!active_config.json
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/__pycache__/
+**/*.pyc
+**/*.pem
+**/*.key
+**/*.bak

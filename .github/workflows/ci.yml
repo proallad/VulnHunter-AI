@@ -1,0 +1,39 @@
+name: VulnHunter AI - Docker CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure ephemeral CI secret
+        shell: bash
+        run: |
+          secret=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
+          echo "::add-mask::$secret"
+          echo "JWT_SECRET=$secret" >> "$GITHUB_ENV"
+      - name: Validate Compose and build images
+        run: |
+          docker compose version
+          docker compose config --quiet
+          docker compose build
+      - name: Run backend unit tests
+        run: docker compose run --rm --no-deps backend python -m unittest discover -s tests -v
+      - name: Start application
+        run: docker compose up -d --wait --wait-timeout 150
+      - name: Smoke tests through frontend proxy
+        run: python3 docker/smoke_test.py
+      - name: Verify database volume contains SQLite file
+        run: docker compose exec -T backend test -s /app/data/vulnhunter.db
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose ps && docker compose logs --no-color --tail=100
+      - name: Cleanup disposable CI resources
+        if: always()
+        run: docker compose down -v --remove-orphans

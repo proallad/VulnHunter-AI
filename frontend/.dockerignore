@@ -1,0 +1,14 @@
+**
+!*.html
+!assets/
+!assets/**
+!nginx.conf
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/*.bak
+**/*.backup
+**/__pycache__/
+**/node_modules/
