@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vulnhunter-ai-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.demo
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////app/data/vulnhunter.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_EMAIL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: VULNHUNTER_LLM_API_KEY
+        sync: false

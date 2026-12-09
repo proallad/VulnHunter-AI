@@ -1,0 +1,34 @@
+name: VulnHunter AI - Restricted Demo CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build demo image
+        run: docker build -f Dockerfile.demo -t vulnhunter-demo:ci .
+      - name: Start restricted demo
+        shell: bash
+        run: |
+          secret=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
+          password=$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')
+          echo "::add-mask::$secret"
+          echo "::add-mask::$password"
+          echo "DEMO_PASSWORD=$password" >> "$GITHUB_ENV"
+          docker run -d --name vulnhunter-demo -p 127.0.0.1:10000:10000 \
+            -e DATABASE_URL=sqlite:////app/data/vulnhunter.db -e JWT_SECRET="$secret" \
+            -e DEMO_EMAIL=reviewer@example.com -e DEMO_PASSWORD="$password" vulnhunter-demo:ci
+      - name: Verify authentication and restricted routes
+        run: python3 deployment/test_demo.py
+      - name: Logs on failure
+        if: failure()
+        run: docker logs vulnhunter-demo || true
+      - name: Cleanup
+        if: always()
+        run: docker rm -f vulnhunter-demo || true
