@@ -1,0 +1,378 @@
+[
+  {
+    "case_id": "VH-001",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": []
+  },
+  {
+    "case_id": "VH-002",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": "max-age=31536000"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-003",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-004",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-005",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-006",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-007",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": "",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-008",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-009",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'",
+      "strict-transport-security": "",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-010",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy"
+    ]
+  },
+  {
+    "case_id": "VH-011",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "max-age=31536000"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-012",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-013",
+    "scheme": "https",
+    "headers": {
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-014",
+    "scheme": "https",
+    "headers": {},
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-015",
+    "scheme": "https",
+    "headers": {
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-016",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-017",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-018",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-019",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy"
+    ]
+  },
+  {
+    "case_id": "VH-020",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": "max-age=31536000"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-021",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": "max-age=31536000",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-022",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-023",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-024",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-025",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": "",
+      "x-content-type-options": "nosniff"
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ]
+  },
+  {
+    "case_id": "VH-026",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-027",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "",
+      "strict-transport-security": "",
+      "x-content-type-options": ""
+    },
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ]
+  },
+  {
+    "case_id": "VH-028",
+    "scheme": "https",
+    "headers": {
+      "content-security-policy": "default-src 'self'"
+    },
+    "complete": false,
+    "expected_assessments": null
+  },
+  {
+    "case_id": "VH-029",
+    "scheme": "https",
+    "headers": {
+      "strict-transport-security": "max-age=31536000"
+    },
+    "complete": false,
+    "expected_assessments": null
+  },
+  {
+    "case_id": "VH-030",
+    "scheme": "https",
+    "headers": {
+      "x-content-type-options": "nosniff"
+    },
+    "complete": false,
+    "expected_assessments": null
+  }
+]

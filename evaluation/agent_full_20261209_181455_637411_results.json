@@ -1,0 +1,2425 @@
+[
+  {
+    "case_id": "VH-001",
+    "complete": true,
+    "expected_assessments": [],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 0.017
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 0.017,
+    "predicted_assessments": [],
+    "llm_status": "SKIPPED",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "No actionable header observations",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 0.017
+  },
+  {
+    "case_id": "VH-002",
+    "complete": true,
+    "expected_assessments": [
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 16.943
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 16.943,
+    "predicted_assessments": [
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "prompt_tokens": 1252,
+    "completion_tokens": 1582,
+    "total_tokens": 2834,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      }
+    ],
+    "structured_analysis": {
+      "summary": "HTTPS is used, CSP and HSTS headers are present, but X-Content-Type-Options is missing, creating a risk of MIME type sniffing and potential script execution.",
+      "assessments": [
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is missing, which can allow browsers to sniff MIME types and execute unexpected scripts, increasing XSS risk. Adding the header with value 'nosniff' mitigates this by preventing MIME type interpretation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add the response header \"X-Content-Type-Options: nosniff\" to prevent MIME type sniffing and reduce the chance of script injection attacks.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header presence is observed; no context about actual content type or application behavior.",
+        "Assessment assumes risk based solely on missing header, without testing for exploitation.",
+        "Reference guidance is generic; specific impact depends on the application's MIME types.",
+        "No evidence of other security controls that might mitigate the risk."
+      ]
+    },
+    "case_elapsed_seconds": 38.928
+  },
+  {
+    "case_id": "VH-003",
+    "complete": true,
+    "expected_assessments": [
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 6.595
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 6.595,
+    "predicted_assessments": [
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "meta/muse-ember-1.1:free",
+    "prompt_tokens": 1130,
+    "completion_tokens": 1749,
+    "total_tokens": 2879,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      }
+    ],
+    "structured_analysis": {
+      "summary": "HTTPS observations show content-security-policy and strict-transport-security as PRESENT, and x-content-type-options as EMPTY. This is a header observation only and does not establish confirmed exploitation or exploitability.",
+      "assessments": [
+        {
+          "header": "x-content-type-options",
+          "assessment": "The x-content-type-options header was observed as EMPTY, so the supplied evidence does not show the nosniff directive. Per KB-003, nosniff helps prevent browsers from interpreting content as a different MIME type. Without the response Content-Type and application context, security impact cannot be determined from this observation alone, and no confirmed vulnerability is claimed.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Have a human reviewer evaluate served content types and application context, then configure X-Content-Type-Options: nosniff where appropriate and verify the deployed value in responses.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header status was supplied, without header values or response bodies.",
+        "Response Content-Type and application context were not supplied, as required by KB-003 to assess impact.",
+        "Present headers were not evaluated for value correctness or effectiveness.",
+        "No browser behavior or exploitation testing was supplied."
+      ]
+    },
+    "case_elapsed_seconds": 11.646
+  },
+  {
+    "case_id": "VH-004",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security"
+    ],
+    "test_pass": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 18.403
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 18.403,
+    "predicted_assessments": [],
+    "llm_status": "LLM_ERROR",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Model request failed; manual review required",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.171115
+      }
+    ],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 33.811
+  },
+  {
+    "case_id": "VH-005",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": false,
+    "attempts": [],
+    "retry_count": 0,
+    "error": "ReadTimeout",
+    "case_elapsed_seconds": 123.593
+  },
+  {
+    "case_id": "VH-006",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 80.933
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 80.933,
+    "predicted_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "recursive/flint-v1.1:free",
+    "prompt_tokens": 1197,
+    "completion_tokens": 2888,
+    "total_tokens": 4085,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The scheme is HTTPS and evidence is complete. Content-Security-Policy is PRESENT (KB-001 available but not assessed). Strict-Transport-Security is MISSING, and X-Content-Type-Options is EMPTY; assessments are limited to those two headers. Missing HSTS and empty X-Content-Type-Options do not establish confirmed exploitation.",
+      "assessments": [
+        {
+          "header": "strict-transport-security",
+          "assessment": "The strict-transport-security header is missing. HSTS can direct supporting browsers to use HTTPS for a host, but its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Deploy HSTS on HTTPS responses with appropriate policy configuration, and ensure the host is served over HTTPS.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The x-content-type-options header is empty. The nosniff directive helps prevent browsers from interpreting content as a different MIME type, but the response content type and application context must be evaluated before determining security impact.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Set x-content-type-options to nosniff on responses and evaluate the response content type and application context.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is limited to supplied header observations and does not include response content types, application context, or browser behavior.",
+        "Missing HSTS and empty X-Content-Type-Options do not prove exploitation or a specific vulnerability.",
+        "Content-Security-Policy presence is observation only; no policy evaluation was performed."
+      ]
+    },
+    "case_elapsed_seconds": 80.934
+  },
+  {
+    "case_id": "VH-007",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 19.306
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 19.306,
+    "predicted_assessments": [
+      "strict-transport-security"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1258,
+    "completion_tokens": 1189,
+    "total_tokens": 2447,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.145036
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Observed headers: Content-Security-Policy present, X-Content-Type-Options present, Strict-Transport-Security header present but empty (no policy). The empty HSTS header provides no enforcement of HTTPS, leaving potential for downgrade attacks. CSP and X-Content-Type-Options are present but their effectiveness not evaluated.",
+      "assessments": [
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is present but empty, meaning no HSTS policy is enforced. This leaves the site vulnerable to protocol downgrade attacks and cookie hijacking over unencrypted connections. HSTS directs browsers to use HTTPS exclusively for the host; an empty header provides no protection.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Configure a valid HSTS header with a max-age directive (e.g., max-age=31536000), consider includeSubDomains and preload directives after testing. Ensure all subdomains support HTTPS before enabling includeSubDomains.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header presence/absence observed; policy syntax and directives not validated.",
+        "No verification of HSTS preload list inclusion.",
+        "Assessment based on single request; may not reflect all endpoints.",
+        "Evidence limited to header observation; no dynamic testing performed."
+      ]
+    },
+    "case_elapsed_seconds": 19.306
+  },
+  {
+    "case_id": "VH-008",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 18.329
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 18.329,
+    "predicted_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1355,
+    "completion_tokens": 1081,
+    "total_tokens": 2436,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The response includes a Content-Security-Policy header (PRESENT). The Strict-Transport-Security header is present but empty (EMPTY), providing no HSTS enforcement. The X-Content-Type-Options header is missing (MISSING), leaving MIME sniffing protection absent. These observations are limited to header presence and value; they do not confirm exploitability.",
+      "assessments": [
+        {
+          "header": "strict-transport-security",
+          "assessment": "The HSTS header is present but empty, meaning no HSTS policy is enforced. This could allow protocol downgrade attacks or cookie leakage over HTTP if the site is accessible via HTTP. The observation alone does not prove exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Configure a valid HSTS policy with a sufficient max-age (e.g., 31536000), includeSubDomains if appropriate, and consider preload registration. Ensure the site is fully HTTPS before enabling.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is missing, so the nosniff directive is not applied. Browsers may perform MIME type sniffing, potentially interpreting content as a different type (e.g., executing scripts from user-uploaded files). Impact depends on content types served and user interaction.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add the header 'X-Content-Type-Options: nosniff' to all HTTP responses. Verify that served content types are correctly declared.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header presence and value were observed; policy quality and application context were not evaluated.",
+        "No evidence of actual exploitation or vulnerability confirmation is provided.",
+        "The assessment does not consider alternative mitigation mechanisms (e.g., CSP delivered via meta tag, HSTS preload list).",
+        "Evidence is limited to the supplied observations; network-level factors (e.g., HTTP availability) are unknown.",
+        "The Content-Security-Policy header was observed as present but its directives were not analyzed."
+      ]
+    },
+    "case_elapsed_seconds": 21.003
+  },
+  {
+    "case_id": "VH-009",
+    "complete": true,
+    "expected_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 7.111
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 7.111,
+    "predicted_assessments": [
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "particle-ai/particle-1:free",
+    "prompt_tokens": 1359,
+    "completion_tokens": 499,
+    "total_tokens": 1858,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      },
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The HTTPS response includes a Content-Security-Policy header, but Strict-Transport-Security and X-Content-Type-Options are present with empty values. These are configuration observations only; the supplied evidence does not establish exploitability or a confirmed vulnerability.",
+      "assessments": [
+        {
+          "header": "strict-transport-security",
+          "assessment": "The HSTS header is empty. This means no usable HSTS policy was observed, so supporting browsers may not receive an explicit instruction to enforce HTTPS for the host. This is a security configuration weakness, not proof of exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Configure a valid Strict-Transport-Security header over HTTPS, such as an appropriate max-age with includeSubDomains and preload only after confirming all subdomains support HTTPS. Validate rollout and avoid locking out HTTP-only services.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is empty. The nosniff protection was not observed, so browsers may be less constrained from MIME-type sniffing. Impact depends on response content types and application context, which are not supplied.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Set X-Content-Type-Options to nosniff on applicable responses and verify that correct Content-Type headers are also returned. Test application behavior before broad deployment.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only HTTP header observations were supplied; no response bodies, application behavior, or exploit attempts were reviewed.",
+        "Header absence or emptiness alone does not confirm a vulnerability or exploitation.",
+        "HSTS applicability depends on HTTPS delivery and policy configuration.",
+        "The impact of missing nosniff depends on response content types and application context.",
+        "CSP is present but its policy contents were not supplied, so its effectiveness was not assessed."
+      ]
+    },
+    "case_elapsed_seconds": 10.784
+  },
+  {
+    "case_id": "VH-010",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 6.235
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 6.235,
+    "predicted_assessments": [
+      "content-security-policy"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "meta/muse-ember-1.1:free",
+    "prompt_tokens": 1138,
+    "completion_tokens": 1588,
+    "total_tokens": 2726,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.526723
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.235602
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Over HTTPS, content-security-policy was observed MISSING, while strict-transport-security and x-content-type-options were observed PRESENT. The missing CSP is a header configuration observation only and does not by itself establish an exploitable vulnerability.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "CSP restricts browser resource loading and provides defense in depth against script injection per KB-001. Its absence removes that layer, but a missing CSP header alone does not establish an exploitable XSS vulnerability. Application context and alternative policy delivery mechanisms were not supplied, so exploitability cannot be determined from this evidence.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Review the application context and check for alternative CSP delivery mechanisms. Consider implementing a CSP tailored to the application's legitimate resource loading needs, and validate it with human review before enforcement.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is limited to header presence observations; no application context, page content, or script handling was supplied.",
+        "No testing for XSS or other exploitation was supplied, and none is claimed.",
+        "Alternative CSP delivery mechanisms were not evidenced and should be checked during human review.",
+        "Values and configuration of the PRESENT headers were not supplied or assessed."
+      ]
+    },
+    "case_elapsed_seconds": 21.095
+  },
+  {
+    "case_id": "VH-011",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 18.055
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 18.055,
+    "predicted_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "prompt_tokens": 1356,
+    "completion_tokens": 1854,
+    "total_tokens": 3210,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.235602
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The observed HTTPS endpoint is missing Content-Security-Policy and X-Content-Type-Options headers, while Strict-Transport-Security is present. Missing headers are configuration observations and do not by themselves confirm exploitation.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "Missing Content Security Policy header reduces defense-in-depth against script injection and unauthorized resource loading. A missing CSP header alone does not establish a confirmed XSS vulnerability or exploitation. Review application context and alternative policy delivery mechanisms.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Deploy a Content Security Policy header with directives appropriate to the application, beginning with restrictive defaults and using report-uri or report-to to monitor violations before enforcement.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "Missing X-Content-Type-Options header may permit browsers to MIME-sniff responses, potentially altering content interpretation. Missing header alone does not confirm exploitation or a confirmed vulnerability.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add X-Content-Type-Options: nosniff to HTTP responses and ensure the application sends accurate Content-Type headers for all content.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Header presence or absence alone does not establish confirmed vulnerabilities or exploitation.",
+        "Evidence is limited to header observations; application context and alternative delivery mechanisms were not reviewed.",
+        "HSTS is present but its configuration details and effectiveness were not assessed.",
+        "Actual exploitability cannot be determined without further testing and full application context."
+      ]
+    },
+    "case_elapsed_seconds": 33.822
+  },
+  {
+    "case_id": "VH-012",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "test_pass": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 16.94
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 16.94,
+    "predicted_assessments": [],
+    "llm_status": "LLM_ERROR",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Model request failed; manual review required",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.235602
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      }
+    ],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 20.879
+  },
+  {
+    "case_id": "VH-013",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 52.373
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 52.373,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1258,
+    "completion_tokens": 1197,
+    "total_tokens": 2455,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.171115
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The HTTP response is missing Content Security Policy (CSP) and HTTP Strict Transport Security (HSTS) headers. The X-Content-Type-Options header is present. Missing CSP reduces defense-in-depth against script injection; missing HSTS means browsers may not enforce HTTPS for future visits. These are configuration observations and do not confirm exploitable vulnerabilities.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content Security Policy header is absent. CSP provides defense-in-depth by restricting resource loading, but its absence alone does not establish an exploitable XSS vulnerability. Application context and alternative policy delivery mechanisms should be reviewed.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement a Content Security Policy header appropriate for the application, restricting sources for scripts, styles, and other resources. Test thoroughly before deployment.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is absent. HSTS directs supporting browsers to use HTTPS for the host, but its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add the Strict-Transport-Security header with an appropriate max-age, includeSubDomains, and preload if applicable. Ensure HTTPS is properly configured before enabling.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header presence/absence observed; no behavioral testing performed.",
+        "Evidence limited to HTTP response headers; application context unknown.",
+        "Missing headers do not confirm exploitable vulnerabilities.",
+        "Assessment based solely on supplied observations and references."
+      ]
+    },
+    "case_elapsed_seconds": 57.42
+  },
+  {
+    "case_id": "VH-014",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 21.795
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 21.795,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "prompt_tokens": 1355,
+    "completion_tokens": 1975,
+    "total_tokens": 3330,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The target lacks essential security headers\u2014Content Security Policy, Strict Transport Security, and X\u2011Content\u2011Type\u2011Options\u2014each missing, which reduces defense in depth against XSS, downgrade, and MIME\u2011sniffing attacks. Evidence is limited to header absence; contextual risk assessment is required before confirming exploitability. Immediate implementation of the missing headers and contextual review are recommended.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "Missing CSP header means no explicit policy to restrict script, style, and resource loading, increasing risk of XSS and data injection attacks.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Add a Content Security Policy header defining allowed sources for scripts, styles, and other resources to mitigate injection risks.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "Absence of HSTS prevents browsers from enforcing HTTPS, leaving the site vulnerable to downgrade and man\u2011in\u2011the\u2011middle attacks.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Deploy an HSTS header with appropriate max\u2011age and includeSubDomains to force HTTPS and protect against protocol downgrade.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "Without X\u2011Content\u2011Type\u2011Options, browsers may MIME\u2011sniff responses, potentially executing malicious content and bypassing security controls.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Add the X\u2011Content\u2011Type\u2011Options: nosniff header to stop MIME type sniffing and enforce correct content interpretation.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header presence/absence is observed; no evidence of actual exploitation.",
+        "Risk assessment requires application context beyond the header data.",
+        "Missing headers do not guarantee vulnerability but indicate configuration gaps."
+      ]
+    },
+    "case_elapsed_seconds": 21.796
+  },
+  {
+    "case_id": "VH-015",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": false,
+    "attempts": [],
+    "retry_count": 0,
+    "error": "ReadTimeout",
+    "case_elapsed_seconds": 120.2
+  },
+  {
+    "case_id": "VH-016",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 23.876
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 23.876,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "prompt_tokens": 1258,
+    "completion_tokens": 1826,
+    "total_tokens": 3084,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.145036
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The target lacks a Content Security Policy header and has an empty Strict-Transport-Security header, while X-Content-Type-Options is present; these configuration gaps indicate insufficient defense\u2011in\u2011depth but do not prove exploitability.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content Security Policy header is missing, which means browsers have no explicit policy to restrict loading of scripts, styles, and other resources, increasing the risk of cross\u2011site scripting and data injection attacks.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement a Content Security Policy header that defines allowed sources for scripts, styles, images, and other resources, and monitor for violations.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is empty, indicating no directive for browsers to enforce HTTPS for this host, which can expose the site to downgrade attacks and mixed\u2011content issues.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add a Strict-Transport-Security header with a max\u2011age directive (e.g., max-age=31536000; includeSubDomains) to force HTTPS and prevent protocol downgrade.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Header presence or absence alone does not confirm vulnerability or active exploitation.",
+        "Observations are limited to HTTP response headers; underlying application logic is not examined.",
+        "Missing CSP and empty HSTS are configuration issues, not evidence of successful attack.",
+        "No information about HTTPS enforcement or other security controls beyond the listed headers."
+      ]
+    },
+    "case_elapsed_seconds": 23.877
+  },
+  {
+    "case_id": "VH-017",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 39.663
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 39.663,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1355,
+    "completion_tokens": 1990,
+    "total_tokens": 3345,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Observed three security header gaps: Content-Security-Policy missing, Strict-Transport-Security empty, X-Content-Type-Options missing. These reduce defense-in-depth but do not confirm vulnerabilities without application context.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content-Security-Policy header is missing, which reduces defense-in-depth against script injection attacks. However, header absence alone does not establish an exploitable XSS vulnerability; application context and alternative policy delivery mechanisms must be reviewed. (KB-001)",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement a Content-Security-Policy header with appropriate directives (e.g., default-src, script-src) tailored to the application. Test thoroughly to avoid breaking functionality.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is present but empty, meaning it may not enforce HTTPS usage. This could allow protocol downgrade attacks. Missing or empty HSTS is a configuration observation, not automatic proof of exploitation. (KB-002)",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Configure HSTS with a max-age directive (e.g., max-age=31536000), includeSubDomains, and consider preload. Ensure all subdomains support HTTPS before enabling.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is missing, which may allow browsers to MIME-sniff content and interpret it as a different type. Impact depends on response content types and application context. (KB-003)",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add the X-Content-Type-Options: nosniff header to all HTTP responses to prevent MIME type sniffing.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only HTTP header presence/absence observed; no application behavior or vulnerability testing performed.",
+        "Evidence limited to header observations; cannot confirm exploitability or actual risk without further analysis.",
+        "Application context, content types, and alternative security controls not evaluated."
+      ]
+    },
+    "case_elapsed_seconds": 39.664
+  },
+  {
+    "case_id": "VH-018",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 15.939
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 15.939,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1354,
+    "completion_tokens": 1489,
+    "total_tokens": 2843,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Three security headers are missing or empty: Content-Security-Policy (MISSING), Strict-Transport-Security (EMPTY), and X-Content-Type-Options (EMPTY). These are configuration observations that reduce defense-in-depth but do not, by themselves, confirm exploitable vulnerabilities. Application context and additional mitigations should be evaluated.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content-Security-Policy header is missing, which reduces defense-in-depth against script injection and other content injection attacks. However, absence alone does not confirm an exploitable XSS vulnerability; application context and alternative policy delivery mechanisms should be reviewed.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement a Content-Security-Policy header appropriate for the application, restricting sources for scripts, styles, images, etc. Test thoroughly to avoid breaking functionality. Consider using report-only mode initially.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is present but empty, meaning HSTS is not effectively configured. This may allow downgrade attacks or HTTP access if the site is reachable via HTTP. HSTS applicability depends on HTTPS delivery and policy configuration; missing or empty HSTS is a configuration observation, not automatic proof of exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Configure a valid HSTS header with a max-age directive (e.g., max-age=31536000) and includeSubDomains if appropriate. Ensure the site is fully HTTPS before enabling HSTS. Consider preloading.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is present but empty, so the nosniff directive is not set. This may allow browsers to MIME-sniff responses and interpret content as a different type, potentially leading to security issues. Impact depends on response content types and application context.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Set X-Content-Type-Options: nosniff to prevent MIME type sniffing. Verify that all responses have correct Content-Type headers.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Observations reflect only header presence/absence in a single response; application context, content types, and other mitigations are not evaluated.",
+        "No evidence of actual exploitation or vulnerability confirmation is provided.",
+        "Assessment limited to the three headers observed; other security headers (e.g., X-Frame-Options, Referrer-Policy) were not included in the supplied data.",
+        "Evidence sufficiency is LIMITED because header status alone does not establish exploitability or full risk."
+      ]
+    },
+    "case_elapsed_seconds": 15.939
+  },
+  {
+    "case_id": "VH-019",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 72.667
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 72.667,
+    "predicted_assessments": [
+      "content-security-policy"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "recursive/flint-v1.1:free",
+    "prompt_tokens": 1102,
+    "completion_tokens": 2043,
+    "total_tokens": 3145,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.537134
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.228704
+      }
+    ],
+    "structured_analysis": {
+      "summary": "HTTPS scheme is used and evidence is complete. The content-security-policy header is EMPTY, while strict-transport-security and x-content-type-options are PRESENT. The empty CSP does not by itself establish an exploitable XSS vulnerability.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content Security Policy header is empty; a missing or empty CSP alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+          "evidence_sufficiency": "INSUFFICIENT",
+          "remediation": "Review the application context and alternative policy delivery mechanisms.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only header status is supplied; actual header values and application context are not available.",
+        "Header presence or absence alone does not establish exploitability.",
+        "No confirmed exploitation is claimed."
+      ]
+    },
+    "case_elapsed_seconds": 78.717
+  },
+  {
+    "case_id": "VH-020",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 13.177
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 13.177,
+    "predicted_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "liquid/lfm-3-1.7b:free",
+    "prompt_tokens": 1229,
+    "completion_tokens": 3197,
+    "total_tokens": 4426,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      }
+    ],
+    "structured_analysis": {
+      "summary": "The supplied HTTP response lists three security headers: content-security-policy is EMPTY, strict-transport-security is PRESENT, and x-content-type-options is MISSING. An empty CSP leaves the browser without an explicit policy to block script injection and unauthorized resource loading. The missing X-Content-Type-Options header removes the nosniff directive, allowing browsers to attempt MIME sniffing and potentially execute content as a different type. Although Strict-Transport-Security (HSTS) is present, it only forces HTTPS and does not protect against injection or MIME misinterpretation. Both missing/empty headers require adding appropriate CSP and X-Content-Type-Options directives.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The header is EMPTY, so the browser has no Content Security Policy to restrict resource loading and mitigate script injection attacks.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add a Content-Security-Policy header that specifies allowed origins, scripts, styles, and resources to enforce safe browsing behavior.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The header is MISSING, so browsers may perform MIME sniffing and load content as an unintended type, increasing the risk of executing malicious payloads.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Include the X-Content-Type-Options: nosniff header to prevent MIME type sniffing.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Observations report only status; no header values or defaults are provided.",
+        "A missing or empty header does not automatically mean the feature is ineffective; implementation and application context matter.",
+        "Strict-Transport-Security presence does not replace the need for CSP or X-Content-Type-Options.",
+        "Additional controls such as web application firewalls or server-side filtering may also be required."
+      ]
+    },
+    "case_elapsed_seconds": 13.177
+  },
+  {
+    "case_id": "VH-021",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 28.621
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 28.621,
+    "predicted_assessments": [
+      "content-security-policy",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "prompt_tokens": 1250,
+    "completion_tokens": 2757,
+    "total_tokens": 4007,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Observations show the Content Security Policy and X-Content-Type-Options headers are empty, while Strict-Transport-Security is present. The missing CSP and MIME\u2011sniffing protection provide limited defense against script injection and MIME\u2011type confusion, respectively. Implement appropriate CSP and add the nosniff header, and conduct further review of the application's overall security controls.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content Security Policy header is empty, providing no restrictions on script, style, or other resource loading, which reduces defense against XSS and data injection. Without a policy, browsers may load resources from any origin, increasing risk. Remediation: define a strict CSP that whitelists allowed sources and disallows unsafe directives. Evidence is limited to the header being empty, lacking application\u2011specific policy details.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Define a strict CSP that whitelists allowed sources and disallows unsafe directives, and ensure it is applied consistently across all responses.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is missing, so browsers cannot be prevented from MIME\u2011sniffing responses. This may allow a malicious file to be interpreted as a different type, potentially leading to execution of unsafe content. Remediation: add the header with value 'nosniff' to enforce strict MIME type checking. Evidence is limited to the header being empty, without context on actual content type handling.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add the X-Content-Type-Options header with the value 'nosniff' to all responses to prevent MIME\u2011type sniffing.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Analysis relies solely on header presence/absence, ignoring actual policy content or server configuration.",
+        "No verification of the response's actual MIME types or CSP directives.",
+        "No testing of browser enforcement behavior beyond header existence.",
+        "Insufficient context about application's security posture and other protective controls."
+      ]
+    },
+    "case_elapsed_seconds": 37.452
+  },
+  {
+    "case_id": "VH-022",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "test_pass": false,
+    "attempts": [],
+    "retry_count": 0,
+    "error": "ReadTimeout",
+    "case_elapsed_seconds": 120.02
+  },
+  {
+    "case_id": "VH-023",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": false,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 36.936
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 36.936,
+    "predicted_assessments": [],
+    "llm_status": "LLM_ERROR",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Model request failed; manual review required",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.202127
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.552311
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      }
+    ],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 36.936
+  },
+  {
+    "case_id": "VH-024",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 37.68
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 37.68,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1353,
+    "completion_tokens": 1641,
+    "total_tokens": 2994,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "MISSING",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.49364
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Three security headers are either missing or empty: Content-Security-Policy (empty), Strict-Transport-Security (missing), and X-Content-Type-Options (empty). These observations indicate missing defense-in-depth controls but do not confirm exploitable vulnerabilities. Each header's absence reduces protection against script injection, HTTPS downgrade, and MIME sniffing respectively. Remediation should focus on deploying appropriate header values after testing.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The CSP header is present but empty, providing no policy restrictions. This may leave the application without defense-in-depth against script injection. However, header presence alone does not confirm exploitability; alternative policy delivery mechanisms (e.g., meta tags) should be reviewed.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Define and deploy a restrictive Content Security Policy header that limits script, style, and other resource sources to trusted origins. Test in report-only mode before enforcement.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The HSTS header is missing, meaning browsers are not instructed to enforce HTTPS for this host. This could allow downgrade attacks or cookie leakage over HTTP if the site is accessible via HTTP. However, missing HSTS alone does not prove exploitation; the site uses HTTPS (scheme https) but HSTS would provide additional protection.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement HSTS with an appropriate max-age (e.g., 31536000 seconds), includeSubDomains if applicable, and consider preload. Ensure all subdomains support HTTPS before enabling.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "The X-Content-Type-Options header is present but empty, so the nosniff directive is not set. This may allow browsers to MIME-sniff responses and interpret content as a different type, potentially leading to script execution in contexts expecting other types. Impact depends on response content types and application context.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Set X-Content-Type-Options: nosniff on all responses to prevent MIME type sniffing.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Assessment based solely on header presence/absence; no application context or response content analysis performed.",
+        "Empty header values may indicate misconfiguration rather than intentional omission.",
+        "No evidence of actual exploitation or vulnerability confirmation.",
+        "Alternative security controls (e.g., meta tags, server configuration) not evaluated.",
+        "HTTPS scheme observed but HSTS preload status and subdomain coverage unknown."
+      ]
+    },
+    "case_elapsed_seconds": 37.68
+  },
+  {
+    "case_id": "VH-025",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 39.577
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 39.577,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "prompt_tokens": 1354,
+    "completion_tokens": 1628,
+    "total_tokens": 2982,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.145036
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.228704
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Observed security headers: Content-Security-Policy and Strict-Transport-Security headers are empty, while X-Content-Type-Options is present with 'nosniff'. The missing CSP and HSTS headers represent defense-in-depth gaps. CSP absence reduces protection against content injection; HSTS absence may allow HTTPS downgrade. X-Content-Type-Options nosniff helps prevent MIME type confusion. Further application context review is needed to assess actual risk.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "The Content-Security-Policy header is empty, meaning no policy is delivered via this header. This reduces defense-in-depth against script injection and other content loading attacks. However, absence alone does not confirm an exploitable XSS vulnerability; alternative policy delivery mechanisms (e.g., meta tags) or application context may mitigate risk. Review application for other CSP delivery methods and evaluate need for a robust policy.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Implement a Content-Security-Policy header with appropriate directives (e.g., default-src 'self'; script-src 'self'; object-src 'none') tailored to the application's resource loading requirements. Test thoroughly to avoid breaking functionality.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "The Strict-Transport-Security header is empty, so HSTS is not enforced. This means browsers may not automatically upgrade to HTTPS for future visits, potentially exposing users to downgrade attacks if they initially connect via HTTP. However, the observation is limited to header presence; the site uses HTTPS (scheme https) but HSTS is not configured. Missing HSTS is a configuration observation, not proof of exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Add a Strict-Transport-Security header with a suitable max-age (e.g., 31536000 seconds) and includeSubDomains if appropriate. Consider preload list submission after testing.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        }
+      ],
+      "limitations": [
+        "Only static header observation; no dynamic analysis of application behavior.",
+        "CSP may be delivered via meta tags or other mechanisms not captured here.",
+        "HSTS applicability depends on HTTPS deployment consistency and subdomain coverage.",
+        "Evidence limited to header presence/absence; no vulnerability exploitation confirmed.",
+        "Assessment based on supplied observations and references only."
+      ]
+    },
+    "case_elapsed_seconds": 39.578
+  },
+  {
+    "case_id": "VH-026",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": false,
+    "attempts": [],
+    "retry_count": 0,
+    "error": "ReadTimeout",
+    "case_elapsed_seconds": 120.009
+  },
+  {
+    "case_id": "VH-027",
+    "complete": true,
+    "expected_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 8.73
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 8.73,
+    "predicted_assessments": [
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options"
+    ],
+    "llm_status": "SUCCESS",
+    "structure_status": "VALID",
+    "structure_error": null,
+    "validation_status": "CONSISTENT_FOR_REVIEW",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Knowledge-grounded analysis generated",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": "meta/muse-ember-1.1:free",
+    "prompt_tokens": 1222,
+    "completion_tokens": 2225,
+    "total_tokens": 3447,
+    "cost": 0,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "EMPTY",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [
+      {
+        "id": "KB-001",
+        "title": "Content Security Policy",
+        "content": "Content Security Policy restricts browser resource loading and provides defense in depth against script injection. A missing CSP header alone does not establish an exploitable XSS vulnerability. Review the application context and alternative policy delivery mechanisms.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+        "relevance_score": 0.179232
+      },
+      {
+        "id": "KB-003",
+        "title": "MIME Type Protection",
+        "content": "The nosniff directive helps prevent browsers from interpreting content as a different MIME type. Evaluate the response content type and application context before determining security impact.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+        "relevance_score": 0.591587
+      },
+      {
+        "id": "KB-002",
+        "title": "HTTP Strict Transport Security",
+        "content": "HSTS directs supporting browsers to use HTTPS for a host. Its applicability depends on HTTPS delivery and policy configuration. Missing HSTS is a security configuration observation, not automatic proof of exploitation.",
+        "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+        "relevance_score": 0.493769
+      }
+    ],
+    "structured_analysis": {
+      "summary": "Over HTTPS, supplied observations show content-security-policy, strict-transport-security, and x-content-type-options as EMPTY. This is a header configuration observation only and does not by itself establish exploitable vulnerabilities or confirmed exploitation; application context and human review are needed.",
+      "assessments": [
+        {
+          "header": "content-security-policy",
+          "assessment": "Observed EMPTY. Per KB-001, CSP restricts browser resource loading and provides defense in depth against script injection, but a missing or empty CSP alone does not establish an exploitable XSS vulnerability. Impact depends on application context and alternative policy delivery mechanisms, which were not supplied.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Review application context and any alternative CSP delivery, then consider a tested CSP tailored to legitimate resources, initially monitoring violations before enforcement. Validate with human review.",
+          "reference_ids": [
+            "KB-001"
+          ]
+        },
+        {
+          "header": "strict-transport-security",
+          "assessment": "Observed EMPTY over HTTPS. Per KB-002, HSTS directs supporting browsers to use HTTPS for a host, and its applicability depends on HTTPS delivery and policy configuration. Missing or empty HSTS is a security configuration observation, not automatic proof of exploitation.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Confirm the host and relevant subdomains are consistently HTTPS-ready, then consider HSTS with an appropriate max-age and rollout plan. Review includeSubDomains and preload decisions with human oversight.",
+          "reference_ids": [
+            "KB-002"
+          ]
+        },
+        {
+          "header": "x-content-type-options",
+          "assessment": "Observed EMPTY. Per KB-003, the nosniff directive helps prevent browsers from interpreting content as a different MIME type. Security impact depends on the response content type and application context, which were not supplied.",
+          "evidence_sufficiency": "LIMITED",
+          "remediation": "Evaluate served content types and application context, then consider adding X-Content-Type-Options: nosniff where appropriate, ensuring legitimate content types are correctly declared.",
+          "reference_ids": [
+            "KB-003"
+          ]
+        }
+      ],
+      "limitations": [
+        "Evidence is limited to header status observations over HTTPS; no application code, response bodies, content types, or exploit testing were supplied.",
+        "Header absence or emptiness alone does not establish exploitability for XSS, MIME sniffing, or transport downgrade.",
+        "Alternative delivery mechanisms, browser support, and existing mitigations were not provided and require human review.",
+        "No confirmed exploitation is claimed."
+      ]
+    },
+    "case_elapsed_seconds": 8.73
+  },
+  {
+    "case_id": "VH-028",
+    "complete": false,
+    "expected_assessments": null,
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 0.053
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 0.053,
+    "predicted_assessments": [],
+    "llm_status": "SKIPPED",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Evidence is incomplete",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 13.304
+  },
+  {
+    "case_id": "VH-029",
+    "complete": false,
+    "expected_assessments": null,
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 0.01
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 0.01,
+    "predicted_assessments": [],
+    "llm_status": "SKIPPED",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Evidence is incomplete",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 21.948
+  },
+  {
+    "case_id": "VH-030",
+    "complete": false,
+    "expected_assessments": null,
+    "test_pass": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "http_status": 200,
+        "latency_seconds": 0.012
+      }
+    ],
+    "retry_count": 0,
+    "http_status": 200,
+    "latency_seconds": 0.012,
+    "predicted_assessments": [],
+    "llm_status": "SKIPPED",
+    "structure_status": "NOT_GENERATED",
+    "structure_error": null,
+    "validation_status": "NOT_EVALUATED",
+    "review_status": "PENDING_HUMAN_REVIEW",
+    "decision_reason": "Evidence is incomplete",
+    "exploitability": "NOT_ESTABLISHED",
+    "semantic_correctness_verified": false,
+    "model": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "cost": null,
+    "observations": [
+      {
+        "header": "content-security-policy",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "strict-transport-security",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      },
+      {
+        "header": "x-content-type-options",
+        "status": "PRESENT",
+        "assessment": "HEADER_OBSERVATION_ONLY"
+      }
+    ],
+    "knowledge": [],
+    "structured_analysis": {},
+    "case_elapsed_seconds": 21.996
+  }
+]
