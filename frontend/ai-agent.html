@@ -222,6 +222,33 @@ body :is(.status-warning,.warning,.pending) {color:#92400E!important;}
         AI, knowledge retrieval and evidence validation.
     </p>
 
+    <!-- Owned research integration: fixed same-origin academic target. -->
+    <section class="panel" id="ownedResearch">
+        <h2>Owned Website Research</h2>
+        <p class="muted">Collect three public HTTP response headers from the approved homepage in your browser, then analyze the supplied evidence with the existing AI Agent. No arbitrary targets or active exploitation.</p>
+        <label for="ownedTarget">Approved HTTPS URL</label>
+        <input id="ownedTarget" type="url" value="https://vulnhunter-ai.onrender.com/" readonly>
+        <button type="button" id="ownedRun">Collect Evidence &amp; Analyze</button>
+        <p id="ownedStatus" role="status" aria-live="polite">Reviewer login required.</p>
+        <p id="ownedLocal" hidden><a href="http://127.0.0.1:8002/">Open local research preview</a> (start the local preview separately).</p>
+        <p class="muted">Browser-collected evidence is client-supplied, not independent server verification. Duplicate headers may be combined. Missing headers do not establish exploitability.</p>
+        <pre id="ownedOutput" hidden></pre>
+        <div id="ownedReview" hidden>
+            <h3>Researcher Review &amp; Draft Export</h3>
+            <label for="ownedDecision">Researcher decision</label>
+            <select id="ownedDecision">
+                <option value="">Select a decision</option>
+                <option value="NEEDS_MORE_EVIDENCE">Needs more evidence</option>
+                <option value="REJECT_ASSESSMENT">Reject AI assessment</option>
+                <option id="ownedAccept" value="ACCEPT_OBSERVATIONS">Accept observations only</option>
+            </select>
+            <label for="ownedNotes">Review notes (no credentials)</label>
+            <textarea id="ownedNotes" rows="4" maxlength="2000" style="width:100%;padding:12px;resize:vertical"></textarea>
+            <button type="button" id="ownedExport" disabled>Export JSON Research Draft</button>
+            <p class="muted">Review is temporary and nothing is submitted automatically.</p>
+        </div>
+    </section>
+
     <section class="panel">
         <h2>Security Evidence Input</h2>
 
@@ -370,6 +397,7 @@ body :is(.status-warning,.warning,.pending) {color:#92400E!important;}
 <script src="assets/api.js"></script>
 <script src="assets/agent-review.js"></script>
 <script src="assets/ai-agent.js"></script>
+<script src="assets/owned-research.js?v=1"></script>
 
 </body>
 </html>
