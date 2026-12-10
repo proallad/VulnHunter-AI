@@ -381,3 +381,32 @@ evidence and appropriate human verification.
 - Model reliability requires systematic evaluation.
 - Evidence consistency does not prove exploitability.
 - Commercial production readiness is not established.
+## Final capstone AI usage and verification record
+
+This addendum supplements the existing AI usage log. It should be reviewed by the author for accuracy and should not replace earlier disclosures.
+
+### AI-assisted development
+
+ChatGPT was used during iterative development to help design the evidence workflow, propose and revise code, structured schemas, retrieval/validation logic, tests, deployment configuration, frontend integration, evaluation scripts, notebooks and documentation. The project developer executed commands, reviewed outputs, tested the local and deployed interfaces, managed credentials and committed changes. AI suggestions were treated as drafts, not independent proof that the application was correct or secure.
+
+The codebase includes a reused project foundation. Earlier reuse and contributions are documented in `REUSE_AND_ATTRIBUTION.md`; this disclosure does not claim that the entire repository was written from scratch or that all contributions were solely human-authored. Add any other AI tools actually used and retain their existing attribution.
+
+### AI inside the application
+
+The application uses pretrained OpenRouter-routed LLMs with a LangGraph-based workflow and retrieval from a local security knowledge base. Deterministic header classification supplies observations, and the model generates structured explanations and remediation suggestions for actionable evidence. JSON schema and evidence consistency checks constrain the returned output. No foundation model was trained or fine-tuned for this evaluation. Model routing can vary. Human review and local draft export remain separate from exploit verification or submission.
+
+### Verification and corrective actions
+
+- Recorded local backend test run: 62 tests passed, including regression tests for MIME evidence reference matching.
+- Recorded 30-case evaluation: 23 workflow passes, seven failures (three LLM errors and four read timeouts). The end-to-end header-level accuracy was 80.25%, precision 100%, recall 70.37%, and F1 82.61%. The deterministic rule-based baseline reached 100% on this synthetic task.
+- Colab was used to reproduce the recorded-run metrics and visualize failures without sending new inference requests.
+- A restricted cloud demo successfully generated structured analysis using supplied demo evidence; the researcher selected `NEEDS_MORE_EVIDENCE` and exported a draft.
+- A separate local owned-target preview was tested. Browser-collected cloud evidence is client-supplied; it is not independent server-side proof.
+- Docker and restricted demo CI passed on the recorded evaluation commit. The local `/health` benchmark passed 90/90 requests across 1, 5 and 10 workers. These do not prove production security or end-to-end inference scalability.
+
+### Responsible AI and known limitations
+
+The positive class in the evaluation is a missing/empty header requiring assessment, not a confirmed vulnerability. A rule-based baseline, rather than AI alone, can classify this synthetic task accurately. Generated explanations may overstate impact; semantic correctness has not been independently established. Failed cases are retained rather than omitted. No controlled LLM-only ablation or comprehensive vulnerability benchmark has been performed. Credentials must remain outside Git and evidence inputs. Public active scanning and automatic bounty submission are outside the verified release scope. Human review is required before any real report is considered.
+
+The author should confirm this disclosure and any course-specific AI usage requirements before submission.
+
